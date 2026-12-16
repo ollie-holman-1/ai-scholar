@@ -36,24 +36,24 @@ def create_summary_of_document_page(text, word_count=100):
     return response['message']['content']
 
 def convert_document_to_json(document_dict):
-    file_name = document_dict["name"]
+    file_name = document_dict["id"]
     document_to_json = json.dumps(document_dict, ensure_ascii=False, indent=4)
-    with open(f"{file_name}.json", "w", encoding="utf-8") as json_file:
-        json_file.write(f"jsons/{document_to_json}")
+    with open(f"jsons/{file_name}.json", "w", encoding="utf-8") as json_file:
+        json_file.write(f"{document_to_json}")
 
-def extract_document(filepath):
+def extract_document(filepath, document_id, name):
     reader = PdfReader(filepath)
     document_length = len(reader.pages)
 
-    document_dict = {"name": filepath, "page_count" : document_length, "pages": []}
+    document_dict = {"id": document_id, "name": name, "path": filepath, "page_count" : document_length, "pages": []}
 
     for page_number, page in enumerate(reader.pages, start=1):
-        page_summary = create_summary_of_document_page(extract_page(page), 150)
+        # page_summary = create_summary_of_document_page(extract_page(page), 150)
 
         page_data = {
             "page_number": page_number,
             "text": extract_page(page),
-            "summary": page_summary
+            # "summary": page_summary
         }
 
         document_dict["pages"].append(page_data)
@@ -105,6 +105,6 @@ def extract_page(page):
 
 # print(extract_page(page))
 
-document_dict = extract_document("pdfs/equiv-relations-1.pdf")
-convert_document_to_json(document_dict)
+# document_dict = extract_document("pdfs/equiv-relations-1.pdf")
+# convert_document_to_json(document_dict)
 
