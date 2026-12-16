@@ -1,5 +1,8 @@
 from fastapi import FastAPI, UploadFile, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import FileResponse
+
+from pathlib import Path
 
 import uuid
 
@@ -12,6 +15,8 @@ app.add_middleware(
     allow_methods=["*"],
     allow_headers=["*"],
 )
+
+# Handles File Uploads
 
 # We use UploadFile as it handles bigger file sizes without taking up too much memory. Also holds on to metadata
 # To-do:
@@ -39,3 +44,37 @@ async def upload_pdf(file: UploadFile):
     convert_document_to_json(document_dict)
 
     return HTTPException(status_code=200, detail=f"File uploaded successfully. Document ID: {document_id}")
+
+# Returns a list of all documents in the jsons directory
+@app.get('/documents')
+async def documents():
+    json_directory = Path("jsons")
+    formatted_documents = []
+
+    for file in json_directory.glob("*.json"):
+        with open(file, "r") as json_file:
+            json_data = json.load(json_file)
+
+            document_info = {
+                "id": json_data["id"],
+                "name": json_data["name"]
+            }
+
+            formatted_documents.append(document_info)
+
+    return formatted_documents
+
+# Returns a speific document based on the provided document_id
+@app.get('/documents/{document_id}')
+async def get_document(document_id: str):
+    json_file_path = Path(f"jsons/{document_id}.json")
+
+    if not json_file_path.exists():
+        return HTTPException(status_code=404, detail="Document not found.")
+
+    with open(json_file_path, "r") as json_file:
+        document_data = json.load(json_file)
+
+    document_file_path = document_data["path"]
+
+    return FileResponse(document_file_path, media_type="application/pdf", filename=document_data["name"])

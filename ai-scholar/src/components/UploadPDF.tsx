@@ -1,7 +1,8 @@
 import { useRef } from 'react';
 import { useState } from 'react';
+import type { UploadPDFProps } from '../types';
 
-function UploadPDFButton() {
+function UploadPDFButton({onUploadSuccess}: UploadPDFProps) {
     const fileInputRef = useRef<HTMLInputElement | null>(null);
     const [selectedFile, setSelectedFile] = useState<File | undefined>(undefined);
     const [hasUploaded, setHasUploaded] = useState(false);
@@ -31,6 +32,7 @@ function UploadPDFButton() {
             const data = await response.json();
             setHasUploaded(true);
             setSelectedFile(undefined);
+            await onUploadSuccess();
             console.log('File uploaded successfully:', data);
         } catch (error) {
             console.error('Error uploading file:', error);
@@ -76,10 +78,10 @@ function UploadPDFButton() {
     )
 }
 
-export default function UploadPDF() {
+export default function UploadPDF({ onUploadSuccess }: UploadPDFProps) {
     return (
         <div>
-            <UploadPDFButton />
+            <UploadPDFButton onUploadSuccess={onUploadSuccess} />
         </div>
     );
 }

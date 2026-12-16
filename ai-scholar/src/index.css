@@ -141,7 +141,6 @@ body {
   @media (max-width: 1024px) {
     padding: 24px 20px;
   }
-  background: blue;
   width: 300px;
   flex-shrink: 0;
   justify-content: center;
@@ -170,6 +169,7 @@ body {
 }
 
 /* UploadPDF.tsx */
+
 .upload-pdf-container {
   display: inline-block;
   padding: 18px 16px;
@@ -237,4 +237,21 @@ body {
 
 .upload-pdf-container > .action-buttons > #cancel-upload-button {
   background: none;
+}
+
+/* GetPDFs.tsx */
+
+.pdf-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px;
+  border-bottom: 1px solid #ccc;
+}
+
+.pdf-item > button {
+  border: none;
+  background: none;
+  color: black;
+  cursor: pointer;
 }
