@@ -20,7 +20,16 @@ import json
 SUPERSCRIPTS = str.maketrans("0123456789+-=()n", "⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻⁼⁽⁾ⁿ")
 SUBSCRIPTS = str.maketrans("0123456789+-=()nij", "₀₁₂₃₄₅₆₇₈₉₊₋₌₍₎ₙᵢⱼ") 
 
+# Creates summary of a document given a page number
 def create_summary_of_document_page(text, word_count=100):
+
+    # Basic prompt for speed, consider upgrading to more advanced model
+    qwen_prompt = """
+    Generate a concise revision summary of the supplied academic material in approximately {word_count} words. The summary should be clear, accurate, and suitable for revision purposes. Ensure that all mathematical expressions are preserved in LaTeX format.
+
+    Sumarise Below:
+    {text}
+    """
 
     response = chat(
         model='qwen3.5:4b',
@@ -28,12 +37,22 @@ def create_summary_of_document_page(text, word_count=100):
         messages=[
             {
                 'role': 'user',
-                'content': f"Please summarize the following page into {word_count} words: {text}"
+                'content': qwen_prompt.format(text=text, word_count=word_count)
             },
         ],
     )
 
     return response['message']['content']
+
+# Update the summary of a speciifc page in documents JSON file
+def update_document_summary(path, page_number, summary):
+    with open(path, "r") as json_file:
+        document_data = json.load(json_file)
+
+    document_data["pages"][page_number - 1]["summary"] = summary
+
+    with open(path, "w", encoding="utf-8") as json_file:
+        json.dump(document_data, json_file, ensure_ascii=False, indent=4)
 
 def convert_document_to_json(document_dict):
     file_name = document_dict["id"]
@@ -48,12 +67,9 @@ def extract_document(filepath, document_id, name):
     document_dict = {"id": document_id, "name": name, "path": filepath, "page_count" : document_length, "pages": []}
 
     for page_number, page in enumerate(reader.pages, start=1):
-        # page_summary = create_summary_of_document_page(extract_page(page), 150)
-
         page_data = {
             "page_number": page_number,
             "text": extract_page(page),
-            # "summary": page_summary
         }
 
         document_dict["pages"].append(page_data)
@@ -99,12 +115,3 @@ def extract_page(page):
     page.extract_text(visitor_text=visitor)
 
     return "".join(parts)
-
-# reader = PdfReader("equiv-relations-1.pdf")
-# page = reader.pages[4]
-
-# print(extract_page(page))
-
-# document_dict = extract_document("pdfs/equiv-relations-1.pdf")
-# convert_document_to_json(document_dict)
-

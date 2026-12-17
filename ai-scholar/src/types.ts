@@ -3,6 +3,11 @@ export type PDFDocument = {
     name: string;
 }
 
+export type PDFSelection = {
+    document: PDFDocument;
+    pageNumber: number;
+}
+
 export type UploadPDFProps = {
     onUploadSuccess: () => Promise<void>;
 };

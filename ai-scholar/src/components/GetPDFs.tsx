@@ -1,13 +1,14 @@
-import type {PDFDocument} from '../types';
+import type {PDFDocument, PDFSelection} from '../types';
 
-function getPDFs({ pdfs, onPdfSelect }: {pdfs: PDFDocument[], onPdfSelect: (pdf: PDFDocument) => void}) {
+// Retrieves and displays all PDFs from the backend
+function getPDFs({ pdfs, onPdfSelect }: {pdfs: PDFDocument[], onPdfSelect: (pdf: PDFSelection) => void}) {
 
     return <>
     <h3>Your documents</h3>
 
     {pdfs.map((pdf: any) => (
         <div className="pdf-item" key={pdf.id}>
-            <button onClick={() => onPdfSelect(pdf)}>{pdf.name}</button>
+            <button onClick={() => onPdfSelect({ document: pdf, pageNumber: 1 })}>{pdf.name}</button>
         </div>
     ))}
     </>

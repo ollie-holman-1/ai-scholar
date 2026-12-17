@@ -113,7 +113,8 @@ code {
 /* Main */
 
 :root {
-  --gray-background: #f5f5f5;
+  --gray-background: #f8f9fa;
+  --border-colour: #e5e7eb;
 }
 
 * {
@@ -169,7 +170,6 @@ body {
   @media (max-width: 1024px) {
     padding: 24px 20px;
   }
-  background: red;
   width: 380px;
   flex-shrink: 0;
 }
@@ -180,6 +180,7 @@ body {
   display: inline-block;
   padding: 18px 16px;
   background-color: var(--gray-background);
+  border: 1px solid var(--border-colour);
   width: 100%;
   text-align: center;
   border-radius: 4px;
@@ -269,6 +270,8 @@ body {
   flex-direction: column;
   padding: 15px;
   background-color: var(--gray-background);
+  border: 1px solid var(--border-colour);
+  border-radius: 4px;
 }
 
 .page-navigation {
@@ -280,5 +283,33 @@ body {
   background:#eee;
   width: 100%;
   margin-top: 10px;
-  border-radius: 5px;
+  border-radius: 4px;
+}
+
+/* SummaryPDF.tsx */ 
+
+.summary-container {
+  background: var(--gray-background);
+    border: 1px solid var(--border-colour);
+    border-radius: 4px;
+    padding: 20px;
+    font-size: 14px;
+    line-height: 1.65;
+    overflow-wrap: break-word;
+}
+
+.summary-container h1 {
+    font-size: 20px;
+}
+
+.summary-container h2 {
+    font-size: 18px;
+}
+
+.summary-container li {
+    margin-bottom: 10px;
+}
+
+.summary-container .katex-display {
+    overflow-x: auto;
 }

@@ -2,10 +2,16 @@ import { useRef } from 'react';
 import { useState } from 'react';
 import type { UploadPDFProps } from '../types';
 
-function UploadPDFButton({onUploadSuccess}: UploadPDFProps) {
+// Component to handle the upload of PDF files to the backend
+export default function UploadPDF({onUploadSuccess}: UploadPDFProps) {
+
+    // Stores the reference to the file input element
     const fileInputRef = useRef<HTMLInputElement | null>(null);
+
+    // Tracks state for design changes
     const [selectedFile, setSelectedFile] = useState<File | undefined>(undefined);
     const [hasUploaded, setHasUploaded] = useState(false);
+
     const selectedFileText = selectedFile ? selectedFile.name : 'No file selected';
     
     async function handleFileUpload() {
@@ -30,9 +36,13 @@ function UploadPDFButton({onUploadSuccess}: UploadPDFProps) {
             }
 
             const data = await response.json();
+
             setHasUploaded(true);
             setSelectedFile(undefined);
+
+            // Calls prop function to refresh the list of PDFs in parent component
             await onUploadSuccess();
+
             console.log('File uploaded successfully:', data);
         } catch (error) {
             console.error('Error uploading file:', error);
@@ -76,12 +86,4 @@ function UploadPDFButton({onUploadSuccess}: UploadPDFProps) {
             
         </>
     )
-}
-
-export default function UploadPDF({ onUploadSuccess }: UploadPDFProps) {
-    return (
-        <div>
-            <UploadPDFButton onUploadSuccess={onUploadSuccess} />
-        </div>
-    );
 }
