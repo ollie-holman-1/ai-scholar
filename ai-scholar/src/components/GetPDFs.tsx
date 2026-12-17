@@ -3,7 +3,7 @@ import type {PDFDocument} from '../types';
 function getPDFs({ pdfs, onPdfSelect }: {pdfs: PDFDocument[], onPdfSelect: (pdf: PDFDocument) => void}) {
 
     return <>
-    <h1>Uploaded PDFs</h1>
+    <h3>Your documents</h3>
 
     {pdfs.map((pdf: any) => (
         <div className="pdf-item" key={pdf.id}>
