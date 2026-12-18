@@ -44,22 +44,6 @@ def create_summary_of_document_page(text, word_count=100):
 
     return response['message']['content']
 
-# Update the summary of a speciifc page in documents JSON file
-def update_document_summary(path, page_number, summary):
-    with open(path, "r") as json_file:
-        document_data = json.load(json_file)
-
-    document_data["pages"][page_number - 1]["summary"] = summary
-
-    with open(path, "w", encoding="utf-8") as json_file:
-        json.dump(document_data, json_file, ensure_ascii=False, indent=4)
-
-def convert_document_to_json(document_dict):
-    file_name = document_dict["id"]
-    document_to_json = json.dumps(document_dict, ensure_ascii=False, indent=4)
-    with open(f"jsons/{file_name}.json", "w", encoding="utf-8") as json_file:
-        json_file.write(f"{document_to_json}")
-
 def extract_document(filepath, document_id, name):
     reader = PdfReader(filepath)
     document_length = len(reader.pages)
