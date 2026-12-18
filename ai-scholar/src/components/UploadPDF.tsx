@@ -15,7 +15,7 @@ export default function UploadPDF({onUploadSuccess}: UploadPDFProps) {
     const selectedFileText = selectedFile ? selectedFile.name : 'No file selected';
     
     async function handleFileUpload() {
-        const url = 'http://localhost:8000/upload_pdf';
+        const url = 'http://localhost:8000/upload_document';
 
         if (!selectedFile) {
             console.error('No file selected for upload.');

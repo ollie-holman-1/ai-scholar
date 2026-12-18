@@ -3,13 +3,19 @@ from fastapi.middleware.cors import CORSMiddleware
 
 from routers import documents, summaries
 
+from database import Database
+
 app = FastAPI()
+
 app.add_middleware(
     CORSMiddleware,
     allow_origins=["http://localhost:5173", "http://localhost:5174"],
     allow_methods=["*"],
     allow_headers=["*"],
 )
+
+# A state allows the database to be accessible to routers
+app.state.db = Database("scholar.db")
 
 # Register routers
 app.include_router(documents.document_router)

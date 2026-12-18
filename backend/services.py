@@ -64,7 +64,7 @@ def extract_document(filepath, document_id, name):
     reader = PdfReader(filepath)
     document_length = len(reader.pages)
 
-    document_dict = {"id": document_id, "name": name, "path": filepath, "page_count" : document_length, "pages": []}
+    document_dict = {"id": document_id, "name": name, "path": filepath, "page_count" : document_length, "file_type": "pdf", "pages": []}
 
     for page_number, page in enumerate(reader.pages, start=1):
         page_data = {
