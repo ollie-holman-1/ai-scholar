@@ -6,7 +6,7 @@ from pathlib import Path
 
 import uuid
 
-from main import *
+from services import *
 
 app = FastAPI()
 app.add_middleware(
