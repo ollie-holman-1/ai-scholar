@@ -4,6 +4,9 @@ import uuid
 from services.extraction import extract_document
 from fastapi.responses import FileResponse
 
+from services.validation import validate_file
+from services.conversion import convert_to_pdf
+
 document_router = APIRouter()
 
 # File Uploads
@@ -12,28 +15,32 @@ document_router = APIRouter()
 # To-do:
 # 1) Proper file validation (check if it's a PDF)
 # 2) Better logging
-# 3) Change to upload_document
 
 async def upload_document(file: UploadFile, request: Request):
-    # Rough check to see if PDF based on extension
-    file_extension = file.filename.split(".")[-1].lower()
+    file_type = await validate_file(file)
 
-    if (file_extension != "pdf"):
-        raise HTTPException(status_code=400, detail="Invalid file type. Please upload a PDF file.")
+    if file_type is None:
+        raise HTTPException(status_code=400, detail="File type not supported")
 
     # Generate a unique id for the uploaded file
     document_id = str(uuid.uuid4())
-    file_path = f"pdfs/{document_id}.pdf"
+
+    # Determines and constructs directory based on file_type
+    directory = "pdfs" if file_type == "pdf" else "originals"
+    file_path = f"{directory}/{document_id}.{file_type}"
 
     # Save the uploaded PDF
     with open(file_path, "wb") as pdf_file:
         pdf_file.write(await file.read())
 
-    # Hardcoded PDF for now
+    if file_type != 'pdf': 
+        # Process file conversion here
+        file_path = convert_to_pdf(file_path, "pdfs")
+
     db = request.app.state.db
 
     # Extracts key info from document
-    document_dict = extract_document(file_path, document_id, file.filename)
+    document_dict = extract_document(file_path, document_id, file.filename, file_type)
    
     # Imports to db
     db.import_document(document_dict)

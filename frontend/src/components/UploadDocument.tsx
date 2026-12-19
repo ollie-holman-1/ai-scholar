@@ -3,7 +3,7 @@ import { useState } from 'react';
 import type { UploadPDFProps } from '../types';
 
 // Component to handle the upload of PDF files to the backend
-export default function UploadPDF({onUploadSuccess}: UploadPDFProps) {
+export default function UploadDocument({onUploadSuccess}: UploadPDFProps) {
 
     // Stores the reference to the file input element
     const fileInputRef = useRef<HTMLInputElement | null>(null);

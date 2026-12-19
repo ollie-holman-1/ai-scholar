@@ -1,10 +1,10 @@
-export type PDFDocument = {
+export type Document = {
     id: string;
     name: string;
 }
 
-export type PDFSelection = {
-    document: PDFDocument;
+export type DocumentSelection = {
+    document: Document;
     pageNumber: number;
 }
 

@@ -4,11 +4,11 @@ from pypdf import PdfReader
 SUPERSCRIPTS = str.maketrans("0123456789+-=()n", "⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻⁼⁽⁾ⁿ")
 SUBSCRIPTS = str.maketrans("0123456789+-=()nij", "₀₁₂₃₄₅₆₇₈₉₊₋₌₍₎ₙᵢⱼ") 
 
-def extract_document(filepath, document_id, name):
+def extract_document(filepath, document_id, name, file_type):
     reader = PdfReader(filepath)
     document_length = len(reader.pages)
 
-    document_dict = {"id": document_id, "name": name, "path": filepath, "page_count" : document_length, "file_type": "pdf", "pages": []}
+    document_dict = {"id": document_id, "name": name, "path": filepath, "page_count" : document_length, "file_type": file_type, "pages": []}
 
     for page_number, page in enumerate(reader.pages, start=1):
         page_data = {

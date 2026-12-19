@@ -3,21 +3,21 @@ import './App.css'
 import { useState, useEffect } from 'react';
 
 // Custom Types
-import type { PDFDocument, PDFSelection } from './types';
+import type { Document, DocumentSelection } from './types';
 
 // Custom Components from /components
-import UploadPDF from './components/UploadPDF';
-import GetPDFs from './components/GetPDFs';
+import UploadDocument from './components/UploadDocument';
+import GetDocuments from './components/GetDocuments';
 import DisplayPDF from './components/DisplayPDF';
-import SummaryPDF from './components/SummaryPDF';
+import SummaryDocument from './components/SummaryDocument';
 
 // Entry point of application
 function App() {
   // Stores the list of PDFs fetched from the backend
-  const [pdfs, setPdfs] = useState<PDFDocument[]>([]);
+  const [pdfs, setPdfs] = useState<Document[]>([]);
 
   // Stores the currently selected PDF and its page number
-  const [pdfSelection, setPdfSelection] = useState<PDFSelection | null>(null);
+  const [pdfSelection, setPdfSelection] = useState<DocumentSelection | null>(null);
 
   // Function which is passed into the UploadPDF component
   // Refreshes list of PDFs for live updates, removes need for polling/refreshes
@@ -41,14 +41,14 @@ function App() {
         </div>
         <div className="panel-container">
           <div className="left-panel">
-            <UploadPDF onUploadSuccess={refreshPDFs} />
-            <GetPDFs pdfs={pdfs} onPdfSelect={setPdfSelection}/>
+            <UploadDocument onUploadSuccess={refreshPDFs} />
+            <GetDocuments pdfs={pdfs} onPdfSelect={setPdfSelection}/>
           </div>
         <div className="middle-panel">
           <DisplayPDF selectedPdf={pdfSelection} onNumberChange={setPdfSelection} />
         </div>
         <div className="right-panel">
-          <SummaryPDF selectedPdf={pdfSelection} />
+          <SummaryDocument selectedPdf={pdfSelection} />
         </div>
         </div>
         

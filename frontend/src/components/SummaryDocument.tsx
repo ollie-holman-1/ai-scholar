@@ -1,4 +1,4 @@
-import type { PDFSelection } from '../types';
+import type { DocumentSelection } from '../types';
 
 import { useEffect, useState } from 'react';
 
@@ -9,7 +9,7 @@ import remarkMath from 'remark-math';
 import 'katex/dist/katex.min.css';
 
 // Component to display the summary of the selected PDF page
-export default function SuummaryPDF({ selectedPdf }: { selectedPdf: PDFSelection | null }) {
+export default function SummaryDocument({ selectedPdf }: { selectedPdf: DocumentSelection | null }) {
     
     const [pageSummary, setPageSummary] = useState<string | null>(null);
     const [loading, setLoading] = useState<boolean>(false);
