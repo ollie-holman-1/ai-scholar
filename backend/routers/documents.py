@@ -1,7 +1,7 @@
 from fastapi import APIRouter, UploadFile, HTTPException, Request
 from pathlib import Path
 import uuid
-from services import *
+from services.extraction import extract_document
 from fastapi.responses import FileResponse
 
 document_router = APIRouter()

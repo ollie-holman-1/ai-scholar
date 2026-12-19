@@ -1,12 +1,12 @@
 from fastapi import APIRouter, HTTPException, Request
+
 from pathlib import Path
+
 import uuid
-from services import *
+
+from services.generation import create_summary_of_document_page
 
 summary_router = APIRouter()
-
-# TODO:
-# Change from /documents to /summaries to match routing convention
 
 # Creates a summary of a specific page in a document and updates its JSON
 @summary_router.post('/documents/{document_id}/summary/{page_number}')
