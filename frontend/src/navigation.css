@@ -1,0 +1,24 @@
+.nav-container {
+    padding: 15px;
+    width: 150px;
+    border-right: 1px solid #ccc;
+
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+
+    height: 100vh;
+}
+
+.nav-container > .nav-logo {
+    text-transform: capitalize;
+    font-size: 20px;
+}
+
+.nav-container > .nav-section {
+    cursor: pointer;
+}
+
+.nav-container > .nav-section:hover {
+    background: blue;
+}
