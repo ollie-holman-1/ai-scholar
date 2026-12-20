@@ -1,19 +1,30 @@
 from ollama import chat
 
-from pydantic import BaseModel
-
 # Todo:
 # turn summary into its own class similar to how it is done for flashcard
 
-class Flashcard(BaseModel):
-    question: str
-    answer: str
+from models import FlashcardList
 
-def create_flashcard(text):
+def create_flashcards(text, maximum_count):
     flashcard_prompt = """
-    Generate an accurate flashcard from the content provided, including a question and an answer. Allow answers to be represented in latex where necessary.
+    Generate revision flashcards from the academic material below.
 
-    Content: {text}
+    Identify the important concepts and create one flashcard per concept.
+
+    Requirements:
+    - Generate as many useful, distinct flashcards as possible,
+    up to a maximum of {maximum_count}.
+    - Generate fewer only if there are insufficient distinct concepts.
+    - Keep questions focused and answers concise.
+    - Prioritise mathematical and factual accuracy.
+    - Base questions and answers on the supplied material.
+    - Avoid duplicate questions and unnecessary detail.
+    - Use LaTeX for mathematics ($...$ or $$...$$).
+
+    Return only the requested structured output.
+
+    Content:
+    {text}
     """
 
     # Format allows responses to be structured
@@ -23,15 +34,16 @@ def create_flashcard(text):
         messages=[
             {
                 'role': 'user',
-                'content': flashcard_prompt.format(text=text)
+                'content': flashcard_prompt.format(maximum_count=maximum_count, text=text)
             }
         ],
-        format=Flashcard.model_json_schema()
+        format=FlashcardList.model_json_schema()
     )
 
-    flashcard = Flashcard.model_validate_json(response.message.content)
+    generated_flashcards = FlashcardList.model_validate_json(response.message.content)
+    generated_flashcards.flashcards = generated_flashcards.flashcards[:maximum_count]
 
-    return flashcard
+    return generated_flashcards
 
 # Creates summary of a document given a page number
 def create_summary_of_document_page(text, word_count=100):

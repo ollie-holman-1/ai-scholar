@@ -3,6 +3,8 @@ import sqlite3
 # Todo:
 # Update all get queries to return id for consistency
 
+from models import FlashcardList
+
 class Database:
     def __init__(self, db_file):
         self.db_file = db_file
@@ -142,6 +144,16 @@ class Database:
 
         return self.query_database(get_document_page_query, document_page_data, 'Get single document page', method='select_single')
 
+    def get_page_from_id(self, page_id):
+        page_from_id_data = (page_id,)
+
+        get_page_from_id_query = """
+            SELECT * FROM pages
+            WHERE id = ?
+        """
+
+        return self.query_database(get_page_from_id_query, page_from_id_data, 'Get page from ID', method='select_single')
+
     # Summary Methods
 
     def add_summary(self, page_id, summary):
@@ -183,6 +195,21 @@ class Database:
         """
 
         return self.query_database(get_all_flashcard_decks_query, (), 'Get all flashcard decks', method='select_multiple')
+
+    # Checks if flashcard deck exists or not
+    def flashcard_deck_exists(self, flashcard_deck_id):
+        flashcard_deck_data = (flashcard_deck_id,)
+
+        get_flashcard_deck_query = """
+            SELECT * FROM flashcard_deck WHERE id = ?
+        """
+
+        return self.query_database(
+            get_flashcard_deck_query, 
+            flashcard_deck_data, 
+            'Flashcard deck exists', 
+            method='select_single'
+            ) is not None
     
     def add_flashcard(self, flashcard_deck_id, question, answer):
         add_flashcard_data = (flashcard_deck_id, question, answer)
@@ -192,7 +219,55 @@ class Database:
             VALUES (?, ?, ?)
         """
 
-        self.query_database(add_flashcard_query, add_flashcard_data, 'Add flashcard')
+        return self.query_database(add_flashcard_query, add_flashcard_data, 'Add flashcard')
+
+    # Adds multiple flashcards. 
+    # TODO: Potentially makes add_flashcard and add_flashcard_source redundant
+    def add_multiple_flashcards(self, flashcard_deck_id, page_id, flashcards: FlashcardList):
+        connection = self.connect();
+
+        add_flashcard_query = """
+            INSERT INTO flashcard (flashcard_deck_id, question, answer)
+            VALUES (?, ?, ?)
+        """
+
+        add_flashcard_source_query = """
+            INSERT INTO flashcard_source (flashcard_id, page_id)
+            VALUES (?, ?)
+        """
+
+        new_flashcard_list = []
+
+        try:
+            cursor = connection.cursor()
+
+            # Loop through flashcards, make an entry per flashcard
+            for flashcard in flashcards.flashcards:
+                add_flashcard_data = (flashcard_deck_id, flashcard.question, flashcard.answer)
+
+                cursor.execute(add_flashcard_query, add_flashcard_data)
+
+                # Retrieve and add new flashcard id to the source table
+                new_flashcard_id = cursor.lastrowid
+                cursor.execute(add_flashcard_source_query, (new_flashcard_id, page_id))
+
+                new_flashcard = {
+                    "id": new_flashcard_id,
+                    "question": flashcard.question,
+                    "answer": flashcard.answer
+                }
+
+                new_flashcard_list.append(new_flashcard)
+
+            connection.commit()
+
+            return new_flashcard_list
+        except sqlite3.Error as e:
+            connection.rollback()
+            print(f"Error committing changes to the database: {e}")
+            raise
+        finally:
+            connection.close()
 
     def get_flashcards_from_deck(self, flashcard_deck_id):
         flashcard_from_deck_data = (flashcard_deck_id,)
@@ -213,6 +288,15 @@ class Database:
         """
 
         self.query_database(add_flashcard_source_query, flashcard_source_data, 'Add flashcard source')
+
+    def get_flashcard_source(self, page_id):
+        get_flashcard_source_data = (page_id,)
+
+        get_flashcard_source_query = """
+            SELECT * FROM flashcard_source WHERE page_id = ?
+        """
+
+        return self.query_database(get_flashcard_source_query, get_flashcard_source_data, 'Get flashcard source', method='select_multiple')
 
     # Creates the tables needed for the application
     def create_tables(self):

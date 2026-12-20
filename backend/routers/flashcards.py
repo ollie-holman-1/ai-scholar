@@ -1,6 +1,6 @@
 from fastapi import APIRouter, HTTPException, Request
 
-from services.generation import create_flashcard
+from services.generation import create_flashcards
 
 flashcard_router = APIRouter()
 
@@ -30,51 +30,41 @@ async def all_flashcard_decks(request: Request):
 
     return flashcard_decks
 
-# # Creates a summary of a specific page in a document and updates its JSON
-# @summary_router.post('/documents/{document_id}/summary/{page_number}')
-# async def create_summary(document_id: uuid.UUID, page_number: int, request: Request):
-#     db = request.app.state.db
+# Generate flashcard
+@flashcard_router.post('/flashcard-decks/{deck_id}/flashcards/generate')
+async def generate_flashcard(deck_id: int, page_id: int, maximum_flashcards: int, request: Request):
+    db = request.app.state.db
 
-#     document_page = db.get_document_page(document_id, page_number)
-    
-#     if document_page is None:
-#         raise HTTPException(status_code=404, detail="Page not found.")
+    # Fetch the page content from the page_id
+    page_from_id = db.get_page_from_id(page_id)
 
-#     # Obtains page id and text for summary generation
-#     document_page_id = document_page["id"]
-#     document_page_text = document_page["text"]
+    if page_from_id is None:
+        raise HTTPException(status_code=404, detail='Page does not exist')
 
-#     # Checks if summary already exists to save unnecessary requests
-#     existing_summary = db.get_summary(document_page_id)
+    if not db.flashcard_deck_exists(deck_id):
+        raise HTTPException(status_code=404, detail='Deck ID does not exist')
 
-#     if existing_summary is not None:
-#         return {"page-summary": existing_summary["summary"]}
+    if maximum_flashcards <= 0:
+        raise HTTPException(status_code=400, detail='Invalid Flashcard Number')
+        
+    page_content = page_from_id["text"]
 
-#     # Generates summary
-#     summary = create_summary_of_document_page(document_page_text)
+    # Generate Flashcards
+    generated_flashcards = create_flashcards(page_content, maximum_flashcards)
 
-#     db.add_summary(document_page_id, summary)
+    # Add Flashcards to DB
+    new_flashcards = db.add_multiple_flashcards(deck_id, page_id, generated_flashcards)
 
-#     return {"page-summary": summary}
+    return new_flashcards
 
-# # Returns the summary of a specific document based on the provided document_id
-# @summary_router.get('/documents/{document_id}/summary/{page_number}')
-# async def get_document_summary(document_id: uuid.UUID, page_number: int, request: Request):
-#     db = request.app.state.db
+# Get flashcards belonging to deck
+@flashcard_router.get('/flashcard-decks/{deck_id}/flashcards')
+async def get_flashcards_from_deck(deck_id: int, request: Request):
+    db = request.app.state.db
 
-#     # Obtains page and checks if exists
-#     document_page = db.get_document_page(document_id, page_number)
+    if not db.flashcard_deck_exists(deck_id):
+        raise HTTPException(status_code=404, detail='Deck ID does not exist')
 
-#     if document_page is None:
-#         raise HTTPException(status_code=404, detail="Page not found.")
+    flashcards_from_deck = db.get_flashcards_from_deck(deck_id)
 
-#     document_page_id = document_page["id"]
-
-#     # Searches for a summary under said page_id
-#     document_summary = db.get_summary(document_page_id)
-
-#     # Returns summary status, helps dictate whether to generate
-#     if document_summary is None:
-#         return {"cached": False}
-
-#     return {"cached": True, "page-summary": document_summary["summary"]}
+    return flashcards_from_deck
