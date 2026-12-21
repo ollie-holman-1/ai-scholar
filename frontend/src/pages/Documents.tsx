@@ -6,10 +6,10 @@ import { useState, useEffect } from 'react';
 import type { Document, DocumentSelection } from '../types';
 
 // Custom Components from /components
-import UploadDocument from '../components/UploadDocument';
-import GetDocuments from '../components/GetDocuments';
-import DisplayPDF from '../components/DisplayPDF';
-import SummaryDocument from '../components/SummaryDocument';
+import UploadDocument from '../components/documents/UploadDocument';
+import GetDocuments from '../components/documents/GetDocuments';
+import DisplayPDF from '../components/documents/DisplayPDF';
+import SummaryDocument from '../components/documents/SummaryDocument';
 
 // Entry point of application
 function Documents() {

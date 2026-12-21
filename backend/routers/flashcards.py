@@ -62,9 +62,17 @@ async def generate_flashcard(deck_id: int, page_id: int, maximum_flashcards: int
 async def get_flashcards_from_deck(deck_id: int, request: Request):
     db = request.app.state.db
 
-    if not db.flashcard_deck_exists(deck_id):
+    flashcard_deck_from_id = db.get_flashcard_deck(deck_id)
+
+    if flashcard_deck_from_id == []:
         raise HTTPException(status_code=404, detail='Deck ID does not exist')
 
     flashcards_from_deck = db.get_flashcards_from_deck(deck_id)
 
-    return flashcards_from_deck
+    response_data = {
+        "id": deck_id,
+        "name": flashcard_deck_from_id["name"],
+        "flashcards": flashcards_from_deck
+    }
+
+    return response_data

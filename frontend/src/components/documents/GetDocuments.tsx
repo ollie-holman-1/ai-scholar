@@ -1,4 +1,4 @@
-import type {Document, DocumentSelection} from '../types';
+import type {Document, DocumentSelection} from '../../types';
 
 // Retrieves and displays all PDFs from the backend
 export default function GetDocuments({ pdfs, onPdfSelect }: {pdfs: Document[], onPdfSelect: (pdf: DocumentSelection) => void}) {

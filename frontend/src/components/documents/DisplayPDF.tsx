@@ -8,7 +8,7 @@ import { Document, Page, pdfjs } from 'react-pdf';
 pdfjs.GlobalWorkerOptions.workerSrc = workerUrl;
 
 // Custom Types
-import type { DocumentSelection } from '../types';
+import type { DocumentSelection } from '../../types';
 
 import { ErrorBoundary } from 'react-error-boundary';
 import { useEffect, useState, useRef } from 'react';

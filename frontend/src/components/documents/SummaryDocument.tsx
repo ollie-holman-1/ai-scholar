@@ -1,4 +1,4 @@
-import type { DocumentSelection } from '../types';
+import type { DocumentSelection } from '../../types';
 
 import { useEffect, useState } from 'react';
 

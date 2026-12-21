@@ -1,6 +1,6 @@
 import { useRef } from 'react';
 import { useState } from 'react';
-import type { UploadPDFProps } from '../types';
+import type { UploadPDFProps } from '../../types';
 
 // Component to handle the upload of PDF files to the backend
 export default function UploadDocument({onUploadSuccess}: UploadPDFProps) {

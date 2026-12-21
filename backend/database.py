@@ -190,14 +190,21 @@ class Database:
         return self.query_database(add_flashcard_deck_query, flashcard_deck_data, 'Add flashcard deck')
 
     def get_all_flashcard_decks(self):
+        # This query selects all flashcard decks as well as flashcards with matching ids
+        # Data returned as rows, so grouped together by their id
+        # Finally ids are counted
         get_all_flashcard_decks_query = """
-            SELECT * FROM flashcard_deck
+            SELECT flashcard_deck.*, COUNT(flashcard.id) AS flashcard_count
+            FROM flashcard_deck
+            LEFT JOIN flashcard
+            ON flashcard_deck.id = flashcard.flashcard_deck_id
+            GROUP BY flashcard_deck.id
         """
 
         return self.query_database(get_all_flashcard_decks_query, (), 'Get all flashcard decks', method='select_multiple')
 
     # Checks if flashcard deck exists or not
-    def flashcard_deck_exists(self, flashcard_deck_id):
+    def get_flashcard_deck(self, flashcard_deck_id):
         flashcard_deck_data = (flashcard_deck_id,)
 
         get_flashcard_deck_query = """
@@ -209,7 +216,7 @@ class Database:
             flashcard_deck_data, 
             'Flashcard deck exists', 
             method='select_single'
-            ) is not None
+            )
     
     def add_flashcard(self, flashcard_deck_id, question, answer):
         add_flashcard_data = (flashcard_deck_id, question, answer)
