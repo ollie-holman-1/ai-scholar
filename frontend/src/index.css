@@ -58,6 +58,10 @@ body {
   }
   width: 380px;
   flex-shrink: 0;
+
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
 }
 
 /* UploadPDF.tsx */
@@ -487,21 +491,32 @@ body {
   margin-top: 20px;
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 15px;
   width: 100%;
 }
 
-.modal-input > form > label {
+.form-section {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.form-section > label {
   font-size: 16px;
 }
 
-.modal-input > form > input {
+.form-section > input, select {
   width: 100%;
   height: 50px;
   border-radius: 5px;
   border: 1px solid var(--border-colour);
   padding: 8px;
   font-size: 16px;
+}
+
+.form-section > .section-detail {
+  color: var(--secondary-text);
+  font-size: 13px;
 }
 
 .modal-input > form > .modal-action-buttons {
@@ -519,4 +534,49 @@ body {
 
 .cancel-button:hover {
   background: rgb(188, 188, 188);
+}
+
+.selected-page {
+  padding: 15px;
+  background: var(--gray-background);
+  border-radius: 10px;
+  display: flex;
+  flex-direction: row;
+  gap: 10px;
+  align-items: center;
+  height: 75px;
+}
+
+.selected-page > .selected-page-icon {
+  width: 25px;
+  height: 25px;
+  background: yellow;
+  border-radius: 5px;
+}
+
+.selected-page > .selected-page-details {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.selected-page-details > .selected-page-title {
+  font-weight: 600;
+  font-size: 17px;
+}
+
+.selected-page-details > .selected-page-number {
+  color: var(--secondary-text);
+  font-size: 14px;
+}
+
+
+/* Flashcard Actions  */
+
+.flashcard-actions {
+  width: 100%;
+}
+
+.flashcard-actions > button {
+  width: 100%;
 }

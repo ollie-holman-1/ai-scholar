@@ -1,6 +1,6 @@
 import '../App.css'
 
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 
 // Custom Types
 import type { Document, DocumentSelection } from '../types';
@@ -10,6 +10,7 @@ import UploadDocument from '../components/documents/UploadDocument';
 import GetDocuments from '../components/documents/GetDocuments';
 import DisplayPDF from '../components/documents/DisplayPDF';
 import SummaryDocument from '../components/documents/SummaryDocument';
+import GenerateFlashcardModal from '../components/flashcards/GenerateFlashcardModal';
 
 // Entry point of application
 function Documents() {
@@ -18,6 +19,8 @@ function Documents() {
 
   // Stores the currently selected PDF and its page number
   const [pdfSelection, setPdfSelection] = useState<DocumentSelection | null>(null);
+
+  const flashcardModalRef = useRef<HTMLDialogElement>(null);
 
   // Function which is passed into the UploadPDF component
   // Refreshes list of PDFs for live updates, removes need for polling/refreshes
@@ -35,6 +38,8 @@ function Documents() {
 
   return (
     <>
+      <GenerateFlashcardModal ref={flashcardModalRef} selectedPdf={pdfSelection}/>
+
       <div className="page-container">
         <div className="panel-container">
           <div className="left-panel">
@@ -46,6 +51,11 @@ function Documents() {
         </div>
         <div className="right-panel">
           <SummaryDocument selectedPdf={pdfSelection} />
+
+        {/* TODO: Create a component */}
+          <div className="flashcard-actions">
+            <button className="action-button" onClick={() => flashcardModalRef.current?.showModal()}>Generate Flashcards</button>
+          </div>
         </div>
         </div>
         

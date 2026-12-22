@@ -2,6 +2,8 @@ from fastapi import APIRouter, HTTPException, Request
 
 from services.generation import create_flashcards
 
+import uuid
+
 flashcard_router = APIRouter()
 
 # Todo:
@@ -32,22 +34,22 @@ async def all_flashcard_decks(request: Request):
 
 # Generate flashcard
 @flashcard_router.post('/flashcard-decks/{deck_id}/flashcards/generate')
-async def generate_flashcard(deck_id: int, page_id: int, maximum_flashcards: int, request: Request):
+async def generate_flashcard(deck_id: int, document_id: uuid.UUID, page_number: int, maximum_flashcards: int, request: Request):
     db = request.app.state.db
 
-    # Fetch the page content from the page_id
-    page_from_id = db.get_page_from_id(page_id)
+    document_page = db.get_document_page(document_id, page_number)
 
-    if page_from_id is None:
+    if document_page is None:
         raise HTTPException(status_code=404, detail='Page does not exist')
 
-    if not db.flashcard_deck_exists(deck_id):
+    if db.get_flashcard_deck(deck_id) == []:
         raise HTTPException(status_code=404, detail='Deck ID does not exist')
 
     if maximum_flashcards <= 0:
         raise HTTPException(status_code=400, detail='Invalid Flashcard Number')
-        
-    page_content = page_from_id["text"]
+
+    page_id = document_page["id"]
+    page_content = document_page["text"]
 
     # Generate Flashcards
     generated_flashcards = create_flashcards(page_content, maximum_flashcards)
