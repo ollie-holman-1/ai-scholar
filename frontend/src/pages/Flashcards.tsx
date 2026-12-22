@@ -1,35 +1,34 @@
+// TODO:
+// Better and consistent design and styling pattern
+// Proper input logo and placeholder design
+
 import '../App.css'
+
+import { useEffect, useState, useRef } from 'react';
 
 import DeckCard from '../components/flashcards/DeckCard.tsx';
 import CreateDeckModal from '../components/flashcards/CreateDeckModal.tsx';
 
-import { useEffect, useState, useRef } from 'react';
-
 import type { FlashcardDeck } from '../types';
-
-// Todo:
-// Better and consistent design and styling pattern
-// Proper input logo and placeholder design
+import { getFlashcardDecks } from '../api/flashcards';
 
 function Flashcards() {
 
   const [flashcardDecks, setFlashcardDecks] = useState<FlashcardDeck[]>()
+  const createDeckModal = useRef<HTMLDialogElement>(null);
 
-  const dialogRef = useRef<HTMLDialogElement>(null);
-
-  async function getFlashcardDecks() {
-    const response = await fetch('http://localhost:8000/all-flashcard-decks');
-    const data = await response.json()
-    setFlashcardDecks(data)
+  async function refreshFlashcardDecks() {
+    const data = await getFlashcardDecks();
+    setFlashcardDecks(data);
   }
 
   useEffect(() => {
-    getFlashcardDecks()
-  }, [])
+      refreshFlashcardDecks();
+  }, []);
 
   return (
     <>
-    <CreateDeckModal dialogRef={dialogRef} getFlashcardDecks={getFlashcardDecks}/>
+    <CreateDeckModal createDeckModal={createDeckModal} refreshFlashcardDecks={refreshFlashcardDecks}/>
 
     <div className="page-container">
       <div className="content">
@@ -40,7 +39,7 @@ function Flashcards() {
           </div>
 
           <div className="actions">
-            <button className="action-button" onClick={() => dialogRef.current?.showModal()}>+ New Deck</button>
+            <button className="action-button" onClick={() => createDeckModal.current?.showModal()}>+ New Deck</button>
           </div>
         </div>
 

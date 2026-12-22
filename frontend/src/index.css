@@ -17,6 +17,13 @@ body {
   font-family: Arial, Helvetica, sans-serif;
 }
 
+fieldset {
+  border: none;
+  padding: 0;
+  margin: 0;
+  min-width: 0;
+}
+
 /* App.tsx */
 
 .page-container {
@@ -489,6 +496,9 @@ body {
 
 .modal-input > form {
   margin-top: 20px;
+}
+
+form > fieldset {
   display: flex;
   flex-direction: column;
   gap: 15px;
@@ -519,7 +529,7 @@ body {
   font-size: 13px;
 }
 
-.modal-input > form > .modal-action-buttons {
+.modal-action-buttons {
   margin-left: auto;
   display: flex;
   flex-direction: row;
@@ -570,6 +580,27 @@ body {
   font-size: 14px;
 }
 
+.modal-error {
+  padding: 10px;
+  display: flex;
+  flex-direction: row;
+  gap: 8px;
+  border-radius: 10px;
+  background: #FECACA;
+  border: 1px solid #FECACA;
+  align-items: center;
+}
+
+.modal-error > .modal-error-icon {
+  width: 15px;
+  height: 15px;
+  background: #B91C1C;
+}
+
+.modal-error > .modal-error-text {
+  font-size: 15px;
+  color: #B91C1C;
+}
 
 /* Flashcard Actions  */
 

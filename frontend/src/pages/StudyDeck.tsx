@@ -1,9 +1,12 @@
+// TODO:
+// Fix markdown/latex styling and content glitches
+
 import '../App.css';
 
 import { useParams, NavLink } from 'react-router';
-
 import { useState, useEffect } from 'react';
 
+import { getStudyDeckFromId } from '../api/flashcards.ts';
 import type { StudyDeck } from '../types.ts';
 
 // Important markdown and latex libraries
@@ -18,29 +21,15 @@ export default function StudyDeck() {
     const [studyDeck, setStudyDeck] = useState<StudyDeck>();
     const [selectedFlashcard, setSelectedFlashcard] = useState<number>(1)
 
-    // Handles Flashcard Flipping Logic
     const [isFlipped, setIsFlipped] = useState<boolean>(false);
 
     const flashcardCount = studyDeck?.flashcards.length ?? 0;
-
     const currentFlashcard = studyDeck?.flashcards[selectedFlashcard - 1];
-
     const progress = flashcardCount > 0 ? (selectedFlashcard / flashcardCount) * 100 : 0
 
     const flashcardText = isFlipped
         ? currentFlashcard?.answer
         : currentFlashcard?.question;
-
-    async function getStudyDeckFromId() {
-        const response = await fetch(`http://localhost:8000/flashcard-decks/${deckId}/flashcards`);
-
-        if (!response.ok) {
-            throw new Error(`Error whilst fetching StudyDeck. Status: ${response.status}`);
-        }
-
-        const data = await response.json();
-        setStudyDeck(data);
-    }
 
     function prevFlashcard() {
         if ((selectedFlashcard) > 1) {
@@ -63,9 +52,16 @@ export default function StudyDeck() {
     useEffect(() => {
         setIsFlipped(false);
         setSelectedFlashcard(1);
-        getStudyDeckFromId();
-    }, [deckId])
 
+        async function loadStudyDeck() {
+            if (!deckId) return;
+
+            const data = await getStudyDeckFromId(deckId);
+            setStudyDeck(data);
+        }
+
+        loadStudyDeck();
+    }, [deckId])
 
     return (
         <div className="page-container">

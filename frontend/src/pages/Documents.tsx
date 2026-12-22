@@ -12,45 +12,47 @@ import DisplayPDF from '../components/documents/DisplayPDF';
 import SummaryDocument from '../components/documents/SummaryDocument';
 import GenerateFlashcardModal from '../components/flashcards/GenerateFlashcardModal';
 
+// API
+import { getDocuments } from '../api/documents';
+
 // Entry point of application
 function Documents() {
   // Stores the list of PDFs fetched from the backend
-  const [pdfs, setPdfs] = useState<Document[]>([]);
+  const [documents, setDocuments] = useState<Document[]>([]);
 
   // Stores the currently selected PDF and its page number
-  const [pdfSelection, setPdfSelection] = useState<DocumentSelection | null>(null);
+  const [documentSelection, setDocumentSelection] = useState<DocumentSelection | null>(null);
 
   const flashcardModalRef = useRef<HTMLDialogElement>(null);
 
   // Function which is passed into the UploadPDF component
   // Refreshes list of PDFs for live updates, removes need for polling/refreshes
-  async function refreshPDFs() {
-    const response = await fetch('http://localhost:8000/documents');
-    const data = await response.json();
+  async function refreshDocuments() {
+    const documents = await getDocuments();
 
-    setPdfs(data);
+    setDocuments(documents);
   }
 
   // Refreshes PDFs on initial load of application
   useEffect(() => {
-    refreshPDFs();
+    refreshDocuments();
   }, []);
 
   return (
     <>
-      <GenerateFlashcardModal ref={flashcardModalRef} selectedPdf={pdfSelection}/>
+      <GenerateFlashcardModal ref={flashcardModalRef} selectedPdf={documentSelection}/>
 
       <div className="page-container">
         <div className="panel-container">
           <div className="left-panel">
-            <UploadDocument onUploadSuccess={refreshPDFs} />
-            <GetDocuments pdfs={pdfs} onPdfSelect={setPdfSelection}/>
+            <UploadDocument onUploadSuccess={refreshDocuments} />
+            <GetDocuments documents={documents} onDocumentSelect={setDocumentSelection}/>
           </div>
         <div className="middle-panel">
-          <DisplayPDF selectedPdf={pdfSelection} onNumberChange={setPdfSelection} />
+          <DisplayPDF selectedPdf={documentSelection} onNumberChange={setDocumentSelection} />
         </div>
         <div className="right-panel">
-          <SummaryDocument selectedPdf={pdfSelection} />
+          <SummaryDocument selectedDocument={documentSelection} />
 
         {/* TODO: Create a component */}
           <div className="flashcard-actions">

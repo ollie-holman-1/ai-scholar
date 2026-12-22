@@ -18,6 +18,8 @@ export type FlashcardDeck = {
     flashcard_count: number;
 }
 
+export type CreatedFlashcardDeck = Pick<FlashcardDeck, "id" | "name">
+
 export type Flashcard = {
     id: number;
     flashcard_deck_id: number,

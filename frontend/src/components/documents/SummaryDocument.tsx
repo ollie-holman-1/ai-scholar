@@ -9,16 +9,16 @@ import remarkMath from 'remark-math';
 import 'katex/dist/katex.min.css';
 
 // Component to display the summary of the selected PDF page
-export default function SummaryDocument({ selectedPdf }: { selectedPdf: DocumentSelection | null }) {
+export default function SummaryDocument({ selectedDocument }: { selectedDocument: DocumentSelection | null }) {
     
     const [pageSummary, setPageSummary] = useState<string | null>(null);
     const [loading, setLoading] = useState<boolean>(false);
 
     // Fetches the page summary from backend cache if one exists
     async function fetchPageSummaryFromCache(): Promise<string | null> {
-        if (selectedPdf) {
+        if (selectedDocument) {
             try {
-                const response = await fetch ("http://localhost:8000/documents/" + selectedPdf.document.id + "/summary/" + selectedPdf.pageNumber);
+                const response = await fetch ("http://localhost:8000/documents/" + selectedDocument.document.id + "/summary/" + selectedDocument.pageNumber);
             
                 if (!response.ok) {
                     throw new Error(`Error whilst fetching page summary from cache. Status: ${response.status}`);
@@ -41,9 +41,9 @@ export default function SummaryDocument({ selectedPdf }: { selectedPdf: Document
 
     // Generates a page summary if there is not a cached one available
     async function generatePageSummary(): Promise<string | null> {
-        if (selectedPdf) {
+        if (selectedDocument) {
             try {
-                const response = await fetch ('http://localhost:8000/documents/' + selectedPdf.document.id + '/summary/' + selectedPdf.pageNumber, {
+                const response = await fetch ('http://localhost:8000/documents/' + selectedDocument.document.id + '/summary/' + selectedDocument.pageNumber, {
                     method: 'POST',
                 });
 
@@ -72,7 +72,7 @@ export default function SummaryDocument({ selectedPdf }: { selectedPdf: Document
         setPageSummary(null);
 
         async function checkAndFetchSummary() {
-            if (selectedPdf) {
+            if (selectedDocument) {
                 const cachedSummary = await fetchPageSummaryFromCache();
 
                 if (cancelled) return;
@@ -102,7 +102,7 @@ export default function SummaryDocument({ selectedPdf }: { selectedPdf: Document
 
         // Cleanup function to clear the timeout if the component unmounts or selectedPdf changes
         return () => { cancelled = true; clearTimeout(timeout); }; 
-    }, [selectedPdf]);
+    }, [selectedDocument]);
     
     return (
         <>

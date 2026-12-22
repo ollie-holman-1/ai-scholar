@@ -1,62 +1,67 @@
+// TODO:
+// Modal validation - preventing close, escape on generation
+
 import type { RefObject, SubmitEvent } from 'react';
 import { useEffect, useState } from 'react';
 
 import type { FlashcardDeck, DocumentSelection } from '../../types';
-
-// Check to make sure there is a page selected before showing selected pdf 
-// Turn api calls into some helpers to avoid repetition
+import { generateFlashcards, getFlashcardDecks } from '../../api/flashcards';
 
 export default function GenerateFlashcardModal({ref, selectedPdf} : {ref: RefObject<HTMLDialogElement | null>, selectedPdf: DocumentSelection | null}) {
     
     const [flashcardDecks, setFlashcardDecks] = useState<FlashcardDeck[]>()
     const [isGenerating, setIsGenerating] = useState<boolean>(false);
 
-    async function generateFlashcards(event: SubmitEvent<HTMLFormElement>) {
-        setIsGenerating(true);
+    const [error, setError] = useState<string | null>(null);
 
+    async function beginGenerateFlashcards(event: SubmitEvent<HTMLFormElement>) {
         event.preventDefault();
 
         const form = event.currentTarget;
         const formData = new FormData(form);
 
-        const deckId = formData.get("deckId");
-        const maxFlashcards = formData.get("maxFlashcards");
+        const deckId = Number(formData.get("deckId"));
         const documentId = selectedPdf?.document.id;
         const pageNumber = selectedPdf?.pageNumber;
+        const maxFlashcards = Number(formData.get("maxFlashcards"));
 
-        // Add proper validation 
+        if (
+            !documentId ||
+            !pageNumber ||
+            !Number.isInteger(deckId) ||
+            deckId <= 0 ||
+            !Number.isInteger(maxFlashcards) ||
+            maxFlashcards <= 0
+        ) {
+            setIsGenerating(false);
+            setError('Please enter valid values.');
+            return;
+        }
+
+        setIsGenerating(true);
+        setError(null);
 
         try {
-            const response = await fetch(
-                `http://localhost:8000/flashcard-decks/${deckId}/flashcards/generate?document_id=${documentId}&page_number=${pageNumber}&maximum_flashcards=${maxFlashcards}`,
-                {
-                    method: "POST"
-                }
-            );
-
-            if (!response.ok) {
-                throw new Error(`Error whilst generating flashcard. Status: ${response.status}`);
-            }
-
-            const data = await response.json()
-            console.log(data);
+            await generateFlashcards(deckId, documentId, pageNumber, maxFlashcards);
 
             form.reset();
             ref?.current?.close()
+        } catch (error) {
+            setError("Unable to generate flashcards. Please try again.");
+            console.error(error);
         } finally {
             setIsGenerating(false);
         }
     }
 
-    async function getFlashcardDecks() {
-        const response = await fetch('http://localhost:8000/all-flashcard-decks');
-        const data = await response.json()
-        setFlashcardDecks(data)
-      }
-    
+    async function refreshFlashcardDecks() {
+        const data = await getFlashcardDecks();
+        setFlashcardDecks(data);
+    }
+
     useEffect(() => {
-        getFlashcardDecks()
-    }, [])
+        refreshFlashcardDecks();
+    }, []);
 
     return (
         <dialog className="modal" ref={ref}>
@@ -68,48 +73,55 @@ export default function GenerateFlashcardModal({ref, selectedPdf} : {ref: RefObj
 
                 <div className="modal-middle">
                     <p className="modal-text">Generate revision material from your document.</p>
-
-                    { isGenerating ? (
-                    <p>Generating...</p>
-                    ) : (
+                   
                     <div className="modal-input">
-                        <form onSubmit={generateFlashcards}>
-                            <div className="form-section">
-                                <label>Source Material</label>
-                                <div className="selected-page">
-                                    <div className="selected-page-icon"></div>
-                                    <div className="selected-page-details">
-                                        <span className="selected-page-title">{selectedPdf?.document.name}</span>
-                                        <span className="selected-page-number">Current Page - Page {selectedPdf?.pageNumber}</span>
+                        <form onSubmit={beginGenerateFlashcards}>
+                            <fieldset disabled={isGenerating}>
+                                <div className="form-section">
+                                    <label>Source Material</label>
+                                    <div className="selected-page">
+                                        <div className="selected-page-icon"></div>
+                                        <div className="selected-page-details">
+                                            <span className="selected-page-title">{selectedPdf?.document.name}</span>
+                                            <span className="selected-page-number">Current Page - Page {selectedPdf?.pageNumber}</span>
+                                        </div>
                                     </div>
                                 </div>
-                            </div>
 
-                            <div className="form-section">
-                                <label>Destination Deck</label>
-                                <select name="deckId">
-                                    <option disabled>Select a flashcard deck</option>
-                                    { flashcardDecks?.map((deck) => {
-                                        return <option key={deck.id} value={deck.id}>{deck.name}</option>
-                                    })}
-                                </select>
-                            </div>
+                                <div className="form-section">
+                                    <label>Destination Deck</label>
+                                    <select name="deckId" defaultValue="" required>
+                                        <option disabled>Select a flashcard deck</option>
+                                        { flashcardDecks?.map((deck) => {
+                                            return <option key={deck.id} value={deck.id}>{deck.name}</option>
+                                        })}
+                                    </select>
+                                </div>
 
-                            <div className="form-section">
-                                <label>Maximum Flashcards</label>
-                                <input name="maxFlashcards" placeholder="e.g 5" />
-                                <label className="section-detail">AI may generate fewer cards depending on the content.</label>
-                            </div>
-                            
-                            <div className="modal-action-buttons">
-                                <button type="button" className="action-button cancel-button" onClick={() => {ref?.current?.close()}}>Cancel</button>
-                                <button type="submit" className="action-button" disabled={isGenerating}>
-                                    {isGenerating ? "Generating..." : "Generate"}
-                                </button>
-                            </div>
+                                <div className="form-section">
+                                    <label>Maximum Flashcards</label>
+                                    <input type="number" min={1} name="maxFlashcards" placeholder="e.g 5" required />
+                                    <label className="section-detail">AI may generate fewer cards depending on the content.</label>
+                                </div>
+
+                                { error && (
+                                <div className="modal-error" role="alert">
+                                    <div className="modal-error-icon"></div>
+                                    <div className="modal-error-text">
+                                        { error }
+                                    </div>
+                                </div>
+                                )}
+                                   
+                                <div className="modal-action-buttons">
+                                    <button type="button" className="action-button cancel-button" onClick={() => {ref?.current?.close()}}>Cancel</button>
+                                    <button type="submit" className="action-button" disabled={isGenerating}>
+                                        {isGenerating ? "Generating..." : "Generate"}
+                                    </button>
+                                </div>
+                            </fieldset>
                         </form>
                     </div>
-                     )}
                 </div>
             </div>
             
