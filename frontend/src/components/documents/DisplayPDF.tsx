@@ -5,6 +5,8 @@ import workerUrl from 'pdfjs-dist/build/pdf.worker.min.mjs?url';
 
 import { Document, Page, pdfjs } from 'react-pdf';
 
+import { getDocumentUrl } from '../../api/documents';
+
 pdfjs.GlobalWorkerOptions.workerSrc = workerUrl;
 
 // Custom Types
@@ -77,7 +79,7 @@ export default function DisplayPDF({selectedPdf, onNumberChange}: {selectedPdf: 
             <div className="pdf-container">
                 <div className="pdf-display" ref={containerRef}>
                     <ErrorBoundary fallback={<p>Error loading PDF.</p>}>
-                        <Document file={`http://localhost:8000/documents/${selectedPdf.document.id}`} onLoadSuccess={({ numPages }) => onDocumentLoad(numPages)}>
+                        <Document file={getDocumentUrl(selectedPdf.document.id)} onLoadSuccess={({ numPages }) => onDocumentLoad(numPages)}>
                             <Page pageNumber={selectedPdf.pageNumber} width={documentContainerWidth} />
                         </Document>
                     </ErrorBoundary>

@@ -1,9 +1,11 @@
 import { useRef } from 'react';
 import { useState } from 'react';
-import type { UploadPDFProps } from '../../types';
+import type { UploadDocumentProps } from '../../types';
+
+import { uploadDocument } from '../../api/documents';
 
 // Component to handle the upload of PDF files to the backend
-export default function UploadDocument({onUploadSuccess}: UploadPDFProps) {
+export default function UploadDocument({onUploadSuccess}: UploadDocumentProps) {
 
     // Stores the reference to the file input element
     const fileInputRef = useRef<HTMLInputElement | null>(null);
@@ -15,8 +17,6 @@ export default function UploadDocument({onUploadSuccess}: UploadPDFProps) {
     const selectedFileText = selectedFile ? selectedFile.name : 'No file selected';
     
     async function handleFileUpload() {
-        const url = 'http://localhost:8000/upload_document';
-
         if (!selectedFile) {
             console.error('No file selected for upload.');
             return;
@@ -26,16 +26,7 @@ export default function UploadDocument({onUploadSuccess}: UploadPDFProps) {
         formData.append('file', selectedFile);
 
         try {
-            const response = await fetch(url, {
-                method: 'POST',
-                body: formData
-            });
-
-            if (!response.ok) {
-                throw new Error(`HTTP error! status: ${response.status}`);
-            }
-
-            const data = await response.json();
+            const uploadedDocument = await uploadDocument(formData);
 
             setHasUploaded(true);
             setSelectedFile(undefined);
@@ -43,7 +34,7 @@ export default function UploadDocument({onUploadSuccess}: UploadPDFProps) {
             // Calls prop function to refresh the list of PDFs in parent component
             await onUploadSuccess();
 
-            console.log('File uploaded successfully:', data);
+            console.log('File uploaded successfully:', uploadedDocument.document_id);
         } catch (error) {
             console.error('Error uploading file:', error);
         }
@@ -65,14 +56,14 @@ export default function UploadDocument({onUploadSuccess}: UploadPDFProps) {
 
                 {!selectedFile && 
                 <button className="upload-pdf-button"onClick={() => fileInputRef.current?.click()}>
-                    Upload PDF
+                    Upload Document
                 </button>
                 }
 
                 { selectedFile && 
                 <div className="action-buttons">
                     <button id="confirm-upload-button" onClick={handleFileUpload}>
-                        Submit PDF
+                        Submit Document
                     </button>
 
                     <button id="cancel-upload-button" onClick={() => setSelectedFile(undefined)}>

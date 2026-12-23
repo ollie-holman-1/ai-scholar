@@ -1,4 +1,5 @@
 import type { DocumentSelection } from '../../types';
+import { getPageSummary, generatePageSummary } from '../../api/documents';
 
 import { useEffect, useState } from 'react';
 
@@ -14,22 +15,17 @@ export default function SummaryDocument({ selectedDocument }: { selectedDocument
     const [pageSummary, setPageSummary] = useState<string | null>(null);
     const [loading, setLoading] = useState<boolean>(false);
 
-    // Fetches the page summary from backend cache if one exists
+    // Fetches the page summary from backend cache f one exists
     async function fetchPageSummaryFromCache(): Promise<string | null> {
         if (selectedDocument) {
             try {
-                const response = await fetch ("http://localhost:8000/documents/" + selectedDocument.document.id + "/summary/" + selectedDocument.pageNumber);
+                const summary = await getPageSummary(selectedDocument.document.id, selectedDocument.pageNumber);
             
-                if (!response.ok) {
-                    throw new Error(`Error whilst fetching page summary from cache. Status: ${response.status}`);
+                if (summary.cached) {
+                    console.log("Summary fetched from cache.");
+                    return summary['page-summary']
                 }
 
-                const data = await response.json();
-
-                if (data['cached']) {
-                    console.log("Summary fetched from cache.");
-                    return data['page-summary'];
-                } 
             } catch (error) {
                 console.error('Error fetching page summary from cache:', error);
                 return null;
@@ -40,19 +36,11 @@ export default function SummaryDocument({ selectedDocument }: { selectedDocument
     }
 
     // Generates a page summary if there is not a cached one available
-    async function generatePageSummary(): Promise<string | null> {
+    async function beginPageSummaryGeneration(): Promise<string | null> {
         if (selectedDocument) {
             try {
-                const response = await fetch ('http://localhost:8000/documents/' + selectedDocument.document.id + '/summary/' + selectedDocument.pageNumber, {
-                    method: 'POST',
-                });
-
-                if (!response.ok) {
-                    throw new Error(`Error whilst generating page summary. Status: ${response.status}`);
-                }
-
-                const data = await response.json();
-                return data['page-summary'];
+                const summary = await generatePageSummary(selectedDocument.document.id, selectedDocument.pageNumber);
+                return summary['page-summary'];
             } catch (error) {
                 console.error('Error generating page summary:', error);
                 return null;
@@ -83,7 +71,7 @@ export default function SummaryDocument({ selectedDocument }: { selectedDocument
                     // Creates a delay before generating the summary
                     // Prevents unneccesary calls if user is rapidly moving between pages
                     timeout = setTimeout(async function() {
-                        const page_summary = await generatePageSummary();
+                        const page_summary = await beginPageSummaryGeneration();
 
                         if (cancelled) return;
 

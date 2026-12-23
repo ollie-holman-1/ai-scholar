@@ -10,6 +10,18 @@ export type DocumentSelection = {
     pageNumber: number;
 }
 
+export type UploadedDocumentResponse = {
+    detail: string;
+    document_id: string;
+}
+
+export type Summary = {
+    cached: boolean;
+    "page-summary": string
+}
+
+export type GeneratedSummary = Pick<Summary, "page-summary">
+
 // Flashcards 
 
 export type FlashcardDeck = {
@@ -33,6 +45,6 @@ export type StudyDeck = {
     flashcards: Flashcard[]
 }
 
-export type UploadPDFProps = {
+export type UploadDocumentProps = {
     onUploadSuccess: () => Promise<void>;
 };
