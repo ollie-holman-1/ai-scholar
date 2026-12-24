@@ -1,24 +1,68 @@
 .nav-container {
     padding: 15px;
-    width: 150px;
+    width: 200px;
     border-right: 1px solid #ccc;
 
     display: flex;
     flex-direction: column;
-    gap: 15px;
+    gap: 10px;
 
     height: 100vh;
 }
 
-.nav-container > .nav-logo {
+.nav-container > .nav-header {
+    display: flex;
+    flex-direction: row;
+    gap: 8px;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+
+.nav-link.active .nav-section {
+    background-color: #eeebfa;
+    color: #493eae;
+}
+
+.nav-container > .nav-header > .nav-logo {
+    width: 35px;
+    height: 35px;
+    border-radius: 10px;
+    background: rgb(73, 62, 174);
+}
+
+.nav-container > .nav-header > span {
     text-transform: capitalize;
     font-size: 20px;
+    font-weight: 600;
 }
 
-.nav-container > .nav-section {
-    cursor: pointer;
+.nav-section {
+    display: flex;
+    align-items: center;
+    padding: 10px;
+    height: 50px;
+    flex-direction: row;
+    gap: 10px;
+    border-radius: 8px;
 }
 
-.nav-container > .nav-section:hover {
-    background: blue;
+.nav-section:hover {
+  transition: 0.2s all ease-in-out;
+  background: #F5F5F5;
+  cursor: pointer;
+}
+
+.nav-options > a {
+    text-decoration: none;
+    color: #555555; 
+}
+
+
+.nav-icon {
+  width: 15px;
+  height: 15px;
+  background: #ccc;
+  border-radius: 10px;
+  flex-shrink: 0;
 }

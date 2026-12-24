@@ -6,6 +6,7 @@ import workerUrl from 'pdfjs-dist/build/pdf.worker.min.mjs?url';
 import { Document, Page, pdfjs } from 'react-pdf';
 
 import { getDocumentUrl } from '../../api/documents';
+import  SelectionToolbar  from './SelectionToolbar';
 
 pdfjs.GlobalWorkerOptions.workerSrc = workerUrl;
 
@@ -17,6 +18,14 @@ import { useEffect, useState, useRef } from 'react';
 
 // TODO: Ensure minimum document width can be set, responsive design
 
+// Stores the text selection for select to clarify functionality.
+type TextSelection = {
+    text: string;
+    coordinates: DOMRect;
+    // x: number;
+    // y: number;
+}
+
 // Component to display the selected PDF document and allow page navigation
 export default function DisplayPDF({selectedPdf, onNumberChange}: {selectedPdf: DocumentSelection | null, onNumberChange: (pdf: DocumentSelection) => void}) {
 
@@ -25,6 +34,29 @@ export default function DisplayPDF({selectedPdf, onNumberChange}: {selectedPdf: 
 
     const [numPages, setNumPages] = useState<number | null>(null);
     const [documentContainerWidth, setDocumentContainerWidth] = useState<number | undefined>(undefined)
+
+    // Holds text selection state
+    const [textSelection, setTextSelection] = useState<TextSelection | null>(null);
+
+    function checkSelection() {
+        setTextSelection(null);
+
+        const selection = window.getSelection();
+        const selectedText = selection?.toString();
+
+        if (selection && selectedText && selectedText != '') {
+            const selectionCoordinates = selection.getRangeAt(0).getBoundingClientRect()
+
+            console.log(selectionCoordinates);
+
+            setTextSelection({
+                text: selectedText,
+                coordinates: selectionCoordinates
+            })
+        }
+
+        
+    }
 
     // Page navigation function on increment/decrement
     function incrementPage() {
@@ -75,12 +107,17 @@ export default function DisplayPDF({selectedPdf, onNumberChange}: {selectedPdf: 
 
     return (
         <>
+
+        {textSelection && (
+            <SelectionToolbar textSelection={textSelection} />
+        )}
+
         {selectedPdf && (
             <div className="pdf-container">
                 <div className="pdf-display" ref={containerRef}>
                     <ErrorBoundary fallback={<p>Error loading PDF.</p>}>
                         <Document file={getDocumentUrl(selectedPdf.document.id)} onLoadSuccess={({ numPages }) => onDocumentLoad(numPages)}>
-                            <Page pageNumber={selectedPdf.pageNumber} width={documentContainerWidth} />
+                            <Page onMouseUp={checkSelection} pageNumber={selectedPdf.pageNumber} width={documentContainerWidth} />
                         </Document>
                     </ErrorBoundary>
                 </div>

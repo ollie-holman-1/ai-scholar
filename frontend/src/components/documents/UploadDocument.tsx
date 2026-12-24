@@ -12,9 +12,8 @@ export default function UploadDocument({onUploadSuccess}: UploadDocumentProps) {
 
     // Tracks state for design changes
     const [selectedFile, setSelectedFile] = useState<File | undefined>(undefined);
-    const [hasUploaded, setHasUploaded] = useState(false);
 
-    const selectedFileText = selectedFile ? selectedFile.name : 'No file selected';
+    const selectedFileText = selectedFile ? selectedFile.name : '';
     
     async function handleFileUpload() {
         if (!selectedFile) {
@@ -28,7 +27,6 @@ export default function UploadDocument({onUploadSuccess}: UploadDocumentProps) {
         try {
             const uploadedDocument = await uploadDocument(formData);
 
-            setHasUploaded(true);
             setSelectedFile(undefined);
 
             // Calls prop function to refresh the list of PDFs in parent component
@@ -46,30 +44,35 @@ export default function UploadDocument({onUploadSuccess}: UploadDocumentProps) {
                 <input ref={fileInputRef} type="file" name="pdf" accept=".pdf" onChange={(e) => {
                     const file = e.target.files?.[0];
 
-                    setHasUploaded(false);
                     setSelectedFile(file);
                 }} />
 
-                <span>{selectedFileText}</span>
-
-                {hasUploaded && <p>File uploaded successfully!</p>}
-
                 {!selectedFile && 
-                <button className="upload-pdf-button"onClick={() => fileInputRef.current?.click()}>
+                <button className="action-button" onClick={() => fileInputRef.current?.click()}>
                     Upload Document
                 </button>
                 }
 
                 { selectedFile && 
+                <>
+                <div className="selected-page" id="selected-document">
+                    <div className="selected-page-icon"></div>
+                    <div className="selected-page-details">
+                        <span className="selected-page-title">{selectedFileText}</span>
+                        <span className="selected-page-number">Ready for upload</span>
+                    </div>
+                </div>
+
                 <div className="action-buttons">
-                    <button id="confirm-upload-button" onClick={handleFileUpload}>
-                        Submit Document
+                    <button className="action-button" id="confirm-upload-button" onClick={handleFileUpload}>
+                        Upload
                     </button>
 
-                    <button id="cancel-upload-button" onClick={() => setSelectedFile(undefined)}>
+                    <button className="action-button" id="cancel-upload-button" onClick={() => setSelectedFile(undefined)}>
                         Cancel Upload
                     </button>
                 </div>
+                </>
             }
             </div>
 

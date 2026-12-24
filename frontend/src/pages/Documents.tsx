@@ -45,8 +45,9 @@ function Documents() {
       <div className="page-container">
         <div className="panel-container">
           <div className="left-panel">
+            <h3>Documents</h3>
             <UploadDocument onUploadSuccess={refreshDocuments} />
-            <GetDocuments documents={documents} onDocumentSelect={setDocumentSelection}/>
+            <GetDocuments documents={documents} onDocumentSelect={setDocumentSelection} selectedDocumentId={documentSelection?.document.id}/>
           </div>
         <div className="middle-panel">
           <DisplayPDF selectedPdf={documentSelection} onNumberChange={setDocumentSelection} />

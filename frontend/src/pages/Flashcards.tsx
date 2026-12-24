@@ -48,7 +48,7 @@ function Flashcards() {
         </div>
 
         <div className="flashcard-decks">
-          <span>YOUR DECKS</span>
+          <span className="secondary-text">YOUR DECKS</span>
 
           <div className="flashcard-deck-grid">
             {flashcardDecks?.map((fDeck: any) => {
