@@ -44,49 +44,89 @@ fieldset {
   flex-direction: row;
 }
 
-.left-panel {
-  background: white;
-  flex: 0 0 auto;
+.panel {
   padding: 16px;
-  @media (max-width: 1024px) {
-    padding: 24px 20px;
-  }
-  width: 300px;
-  flex-shrink: 0;
-  justify-content: center;
-  align-items: center;
-}
-
-.left-panel > h3 {
-  margin: 0;
-  height: 35px;
-  font-weight: 600;
-  display: flex;
-  align-items: center;
-  margin-bottom: 10px;
-}
-
-.middle-panel {
-  flex: 1;
-  padding: 16px;
-  @media (max-width: 1024px) {
-    padding: 24px 20px;
-  }
   min-width: 0;
 }
 
-.right-panel {
-  flex: 0 0 auto;
-  padding: 16px;
-  @media (max-width: 1024px) {
-    padding: 24px 20px;
-  }
-  width: 380px;
-  flex-shrink: 0;
-
+.panel.left,
+.panel.right {
   display: flex;
   flex-direction: column;
-  gap: 20px;
+  gap: 16px;
+  background: white;
+  flex-shrink: 0;
+}
+
+.panel.left {
+  width: 300px;
+}
+
+.panel.middle {
+  flex: 1;
+}
+
+.panel.right {
+  width: 300px;
+}
+
+.panel.right {
+    height: 100dvh;
+    overflow: hidden;
+}
+
+.panel.right .panel-content {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+}
+
+.panel.right .panel-title,
+.panel.right .panel-controls {
+    flex-shrink: 0;
+}
+
+
+.panel-title {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 28px;
+}
+
+.panel-controls {
+  width: 100%;
+}
+
+.panel-content {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.panel-subtitle {
+  margin: 0;
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 18px;
+  color: var(--secondary-text);
+  text-transform: uppercase;
+}
+
+.panel-controls .upload-pdf-container > .action-button,
+.panel-controls .assistant-tabs {
+  height: 46px;
+  width: 100%;
+}
+
+.panel-controls .upload-pdf-container > .action-button {
+  padding: 0 12px;
+  font-size: 14px;
+}
+
+.assistant-tabs > .tab {
+  padding: 0 10px;
+  background: transparent;
 }
 
 /* UploadPDF.tsx */
@@ -147,10 +187,6 @@ fieldset {
   border-radius: 8px;
 }
 
-.document-list {
-  margin-top: 10px;
-}
-
 .document:hover {
   transition: 0.2s all ease-in-out;
   background: #F5F5F5;
@@ -186,10 +222,6 @@ fieldset {
   cursor: pointer;
 }
 
-.document-list-container {
-  margin-top: 20px;
-}
-
 /* DisplayPDF.tsx */
 
 .pdf-container {
@@ -215,6 +247,36 @@ fieldset {
 
 /* SummaryPDF.tsx */ 
 
+.assistant-tabs {
+  display: flex;
+  flex-direction: row; 
+  gap: 5px;
+  background: #F3F3F5;
+  border-radius: 8px;
+  padding: 4px;
+}
+
+.assistant-tabs .tab:hover:not(.active) {
+    background-color: #e8e8ed;
+    color: #493eae;
+}
+
+.assistant-tabs > .tab {
+  flex: 1;
+  padding: 10px;
+  border-radius: 6px;
+  font-size: 14px;
+  color: #777777;
+  border: none;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+
+.assistant-tabs > .tab.active {
+  background: #FFFFFF;
+  color: #493EAE;
+}
+
 .summary-container {
   background: var(--gray-background);
     border: 1px solid var(--border-colour);
@@ -223,6 +285,14 @@ fieldset {
     font-size: 14px;
     line-height: 1.65;
     overflow-wrap: break-word;
+}
+
+.summary-container > :first-child {
+  margin-top: 0;
+}
+
+.summary-container > :last-child {
+  margin-bottom: 0;
 }
 
 .summary-container h1 {
@@ -669,3 +739,93 @@ form > fieldset {
     background: #484848;
 }
 
+/* clarification panel  */
+
+.no-clarification {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  align-items: center;
+  justify-content: center;
+}
+
+.no-clarification-header {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  align-items: center;
+}
+
+.no-clarification-header > .no-clarification-icon {
+  width: 35px;
+  height: 35px;
+  border-radius: 10px;
+  background-color: #493EAE;
+}
+
+.no-clarification-header > span {
+  font-weight: 500;
+  font-size: 16px;
+}
+
+.no-clarification > .no-clarification-text {
+  text-align: center;
+  font-size: 14px;
+  color: var(--secondary-text);
+  line-height: 21px;
+}
+
+.clarification-result {
+    background: var(--gray-background);
+    border: 1px solid var(--border-colour);
+    border-radius: 8px;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.clarification-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #493eae;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.clarification-icon {
+    width: 30px;
+    height: 30px;
+    background: #eeebfa;
+    border-radius: 6px;
+    flex-shrink: 0;
+}
+
+.clarification-body {
+    font-size: 14px;
+    line-height: 1.65;
+    color: #333333;
+    overflow-wrap: break-word;
+}
+
+.clarification-body > :first-child {
+    margin-top: 0;
+}
+
+.clarification-body > :last-child {
+    margin-bottom: 0;
+}
+
+.clarification-body h1,
+.clarification-body h2 {
+    font-size: 18px;
+}
+
+.clarification-body h3 {
+    font-size: 16px;
+}
+
+.clarification-body .katex-display {
+    overflow-x: auto;
+}

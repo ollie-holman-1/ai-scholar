@@ -68,3 +68,34 @@ def create_summary_of_document_page(text, word_count=100):
     )
 
     return response['message']['content']
+
+# Generates a clarification of highlighted text given page context
+def create_clarification_of_text(page_content: str, highlighted_text: str):
+    clarification_prompt = """
+    Context: {page_content}
+
+    - Explain the selected text in the context of the supplied page.
+    - Focus specifically on the highlighted concept.
+    - Aim for 100–150 words.
+    - Use a simple example where it aids understanding.
+    - Avoid unnecessary introductions, repetition and summaries.
+    - Use Markdown and LaTeX where appropriate.
+    - Prioritise mathematical accuracy.
+
+    Given the context provided, please clarify the following highlighted text in around 100-150 words: {highlighted_text}
+    """
+
+    clarification_stream_response = chat(
+        model='qwen3.5:4b',
+        think=False,
+        messages=[
+            {
+                'role': 'user',
+                'content': clarification_prompt.format(page_content=page_content, highlighted_text=highlighted_text)
+            }
+        ],
+        stream=True
+    )
+
+    for chunk in clarification_stream_response:
+        yield chunk['message']['content']

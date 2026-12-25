@@ -48,3 +48,9 @@ export type StudyDeck = {
 export type UploadDocumentProps = {
     onUploadSuccess: () => Promise<void>;
 };
+
+// Clarifications 
+
+export type Clarification = {
+    text: string
+}

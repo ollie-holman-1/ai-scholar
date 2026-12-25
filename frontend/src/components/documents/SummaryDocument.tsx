@@ -94,7 +94,7 @@ export default function SummaryDocument({ selectedDocument }: { selectedDocument
     
     return (
         <>
-        <h3>Page Summary</h3>
+
         <div className="summary-container">
         {loading && <p>Loading summary...</p>}
         {!loading && !pageSummary && <p>No summary available for this page.</p>}

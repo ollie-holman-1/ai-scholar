@@ -5,8 +5,6 @@ export default function GetDocuments({ documents, onDocumentSelect, selectedDocu
 
     return <>
     <div className="document-list-container">
-        <span className="secondary-text">YOUR DOCUMENTS</span>
-
         <div className="document-list">
             {documents.map((document: any) => (
             <div className=

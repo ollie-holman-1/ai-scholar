@@ -27,7 +27,7 @@ type TextSelection = {
 }
 
 // Component to display the selected PDF document and allow page navigation
-export default function DisplayPDF({selectedPdf, onNumberChange}: {selectedPdf: DocumentSelection | null, onNumberChange: (pdf: DocumentSelection) => void}) {
+export default function DisplayPDF({selectedPdf, onNumberChange, onClarify}: {selectedPdf: DocumentSelection | null, onNumberChange: (pdf: DocumentSelection) => void, onClarify: (text: string) => void}) {
 
     // Stores a reference to the container for width retreival
     const containerRef = useRef<HTMLDivElement>(null);
@@ -109,7 +109,7 @@ export default function DisplayPDF({selectedPdf, onNumberChange}: {selectedPdf: 
         <>
 
         {textSelection && (
-            <SelectionToolbar textSelection={textSelection} />
+            <SelectionToolbar selectedDocument={selectedPdf} textSelection={textSelection} onClarify={onClarify} />
         )}
 
         {selectedPdf && (
