@@ -9,6 +9,8 @@ import { useState, useEffect } from 'react';
 import { getStudyDeckFromId } from '../api/flashcards.ts';
 import type { StudyDeck } from '../types.ts';
 
+import { ArrowLeft, PlayCircle, Shuffle, RotateCcw, ChevronLeft, ChevronRight } from 'lucide-react';
+
 // Important markdown and latex libraries
 import Markdown from 'react-markdown';
 import rehypeKatex from 'rehype-katex'
@@ -67,7 +69,8 @@ export default function StudyDeck() {
         <div className="page-container">
             <div className="content">
                 <div className="navigation-links">
-                    <NavLink to="/flashcards">
+                    <NavLink to="/flashcards" className="back-link">
+                        <ArrowLeft width={18} strokeWidth={1.75}/>
                         All decks
                     </NavLink>
                 </div>
@@ -78,11 +81,23 @@ export default function StudyDeck() {
                     </div>
                 </div>
 
+                <div className="flashcard-actions">
+                    <button className="action-button">
+                        <PlayCircle width={18} strokeWidth={1.75} />
+                        Test Yourself
+                    </button>
+
+                    <button className="action-button shuffle-button">
+                        <Shuffle width={18} strokeWidth={1.75} />
+                        Shuffle
+                    </button>
+                </div>
+
                 { flashcardCount > 0 ? (
                 <>
                 <div className="deck-progress">
                     <div className="deck-progress-details">
-                        <p>Study session</p>
+                        <p className="panel-subtitle">Study session</p>
                         <p className="flashcard-count">{selectedFlashcard} of {flashcardCount}</p>
                     </div>
                     <div className="progress-bar">
@@ -90,7 +105,7 @@ export default function StudyDeck() {
                     </div>
                 </div>
 
-                <div className="flashcard">
+                <div className="flashcard" onClick={flipFlashcard}>
                     <div className="flashcard-top">
                         <span>{isFlipped ? "ANSWER" : "QUESTION"}</span>
                     </div>
@@ -102,14 +117,19 @@ export default function StudyDeck() {
                     </div>
 
                     <div className="flashcard-bottom">
+                        <RotateCcw width={15} strokeWidth={1.75} />
                         <span onClick={flipFlashcard}>Click to flip</span>
                     </div>
                 </div>
 
                 <div className="flashcard-navigation">
-                    <button onClick={prevFlashcard}>Back</button>
+                    <button onClick={prevFlashcard} disabled={ selectedFlashcard == 1 }>
+                        <ChevronLeft width={22} strokeWidth={2} />
+                    </button>
                     <span>{selectedFlashcard} / {flashcardCount}</span>
-                    <button onClick={nextFlashcard}>Next</button>
+                    <button onClick={nextFlashcard} disabled={ selectedFlashcard == flashcardCount }>
+                        <ChevronRight width={22} strokeWidth={2} />
+                    </button>
                 </div>
                 </>
                  ) : (

@@ -1,3 +1,5 @@
+import { Sparkles } from 'lucide-react';
+
 // Important markdown and latex libraries
 import Markdown from 'react-markdown';
 import rehypeKatex from 'rehype-katex'
@@ -11,7 +13,9 @@ export default function ClarificationPanel({clarification} : {clarification: str
             {clarification != '' ? (
                 <div className="clarification-result">
                     <div className="clarification-header">
-                        <div className="clarification-icon"></div>
+                        <div className="clarification-icon">
+                            
+                        </div>
                         <span>AI explanation</span>
                     </div>
 
@@ -22,13 +26,15 @@ export default function ClarificationPanel({clarification} : {clarification: str
                     </div>
                 </div>
             ) : (
-                <div className="no-clarification">
-                    <div className="no-clarification-header">
-                        <div className="no-clarification-icon"></div>
+                <div className="empty-state">
+                    <div className="empty-state-header">
+                        <div className="empty-state-icon">
+                            <Sparkles size={20} strokeWidth={1.75} />
+                        </div>
                         <span>No clarification yet</span>
                     </div>
 
-                    <span className="no-clarification-text">
+                    <span className="empty-state-text">
                         Highlight text in your document and click Clarify to receive an AI-generated explanation.
                     </span>
                 </div>

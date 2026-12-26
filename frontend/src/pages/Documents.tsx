@@ -17,6 +17,9 @@ import ClarificationPanel from '../components/documents/ClarificationPanel';
 import { getDocuments } from '../api/documents';
 import { generateClarification } from '../api/clarification';
 
+// Icons
+import { Sparkles } from 'lucide-react';
+
 // Entry point of application
 function Documents() {
   // Stores the list of PDFs fetched from the backend
@@ -129,9 +132,10 @@ function Documents() {
                     </button>
 
                     <button 
-                        className={`tab ${activeTab == 'clarify' ? 'active' : ''}`}
+                        className={`icon tab ${activeTab == 'clarify' ? 'active' : ''}`}
                         onClick={() => setActiveTab('clarify')}
                     >
+                        <Sparkles width={16} strokeWidth={1.75}/>
                         Clarify
                     </button>
                 </div>
@@ -151,10 +155,12 @@ function Documents() {
                     <ClarificationPanel clarification={clarification} />
                 </div>
 
-                {/* TODO: Create a component */}
-                <div className="flashcard-actions">
-                    <button className="action-button" onClick={() => flashcardModalRef.current?.showModal()}>Generate Flashcards</button>
-                </div>
+                {documentSelection && (
+                    <div className="flashcard-actions-home">
+                        <button className="action-button" onClick={() => flashcardModalRef.current?.showModal()}>Generate Flashcards</button>
+                    </div>
+                )}
+                
             </div>
           
         </div>

@@ -4,6 +4,8 @@ import type { UploadDocumentProps } from '../../types';
 
 import { uploadDocument } from '../../api/documents';
 
+import { Upload, FileText } from 'lucide-react';
+
 // Component to handle the upload of PDF files to the backend
 export default function UploadDocument({onUploadSuccess}: UploadDocumentProps) {
 
@@ -49,14 +51,16 @@ export default function UploadDocument({onUploadSuccess}: UploadDocumentProps) {
 
                 {!selectedFile && 
                 <button className="action-button" onClick={() => fileInputRef.current?.click()}>
-                    Upload Document
+                    <Upload width={16} strokeWidth={1.75}/> Upload Document
                 </button>
                 }
 
                 { selectedFile && 
                 <>
                 <div className="selected-page" id="selected-document">
-                    <div className="selected-page-icon"></div>
+                    <div className="icon selected-page-icon">
+                        <FileText width={18} strokeWidth={1.75}/>
+                    </div>
                     <div className="selected-page-details">
                         <span className="selected-page-title">{selectedFileText}</span>
                         <span className="selected-page-number">Ready for upload</span>

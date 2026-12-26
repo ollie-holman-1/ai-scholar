@@ -8,6 +8,8 @@ import { Document, Page, pdfjs } from 'react-pdf';
 import { getDocumentUrl } from '../../api/documents';
 import  SelectionToolbar  from './SelectionToolbar';
 
+import { FileText } from 'lucide-react';
+
 pdfjs.GlobalWorkerOptions.workerSrc = workerUrl;
 
 // Custom Types
@@ -112,7 +114,7 @@ export default function DisplayPDF({selectedPdf, onNumberChange, onClarify}: {se
             <SelectionToolbar selectedDocument={selectedPdf} textSelection={textSelection} onClarify={onClarify} />
         )}
 
-        {selectedPdf && (
+        {selectedPdf ? (
             <div className="pdf-container">
                 <div className="pdf-display" ref={containerRef}>
                     <ErrorBoundary fallback={<p>Error loading PDF.</p>}>
@@ -128,6 +130,19 @@ export default function DisplayPDF({selectedPdf, onNumberChange, onClarify}: {se
                         <button className="next-button" onClick={incrementPage}>Next</button>
                 </div>
                 
+            </div>
+        ) : (
+            <div className="empty-state display-pdf">
+                <div className="empty-state-header">
+                    <div className="empty-state-icon">
+                        <FileText size={20} strokeWidth={1.75} />
+                    </div>
+                    <span>No document selected</span>
+                </div>
+
+                <span className="empty-state-text">
+                    Select a document from your library or upload a new one to get started.
+                </span>
             </div>
         )}
         </>

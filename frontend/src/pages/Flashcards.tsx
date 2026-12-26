@@ -12,6 +12,8 @@ import CreateDeckModal from '../components/flashcards/CreateDeckModal.tsx';
 import type { FlashcardDeck } from '../types';
 import { getFlashcardDecks } from '../api/flashcards';
 
+import { Search, Plus } from 'lucide-react';
+
 function Flashcards() {
 
   const [flashcardDecks, setFlashcardDecks] = useState<FlashcardDeck[]>()
@@ -39,11 +41,15 @@ function Flashcards() {
           </div>
 
           <div className="actions">
-            <button className="action-button" onClick={() => createDeckModal.current?.showModal()}>+ New Deck</button>
+            <button className="action-button" onClick={() => createDeckModal.current?.showModal()}>
+              <Plus width={18} strokeWidth={1.75} />
+              New Deck
+            </button>
           </div>
         </div>
 
         <div className="search">
+          <Search width={18} strokeWidth={1.75} />
           <input placeholder="Search your decks" />
         </div>
 

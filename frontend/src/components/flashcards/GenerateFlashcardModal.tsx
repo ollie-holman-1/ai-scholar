@@ -7,6 +7,9 @@ import { useEffect, useState } from 'react';
 import type { FlashcardDeck, DocumentSelection } from '../../types';
 import { generateFlashcards, getFlashcardDecks } from '../../api/flashcards';
 
+import { FileText, X } from 'lucide-react';
+
+
 export default function GenerateFlashcardModal({ref, selectedPdf} : {ref: RefObject<HTMLDialogElement | null>, selectedPdf: DocumentSelection | null}) {
     
     const [flashcardDecks, setFlashcardDecks] = useState<FlashcardDeck[]>()
@@ -68,7 +71,9 @@ export default function GenerateFlashcardModal({ref, selectedPdf} : {ref: RefObj
             <div className="modal-content">
                 <div className="modal-top">
                     <h3 className="modal-title">Generate flashcards</h3>
-                    <div className="modal-close-icon" onClick={() => {ref?.current?.close()}}></div>
+                    <div className="modal-close-icon icon" onClick={() => {ref?.current?.close()}}>
+                        <X width={16} strokeWidth={1.75}/>
+                    </div>
                 </div>
 
                 <div className="modal-middle">
@@ -80,7 +85,9 @@ export default function GenerateFlashcardModal({ref, selectedPdf} : {ref: RefObj
                                 <div className="form-section">
                                     <label>Source Material</label>
                                     <div className="selected-page">
-                                        <div className="selected-page-icon"></div>
+                                        <div className="selected-page-icon">
+                                            <FileText width={18} strokeWidth={1.75}/>
+                                        </div>
                                         <div className="selected-page-details">
                                             <span className="selected-page-title">{selectedPdf?.document.name}</span>
                                             <span className="selected-page-number">Current Page - Page {selectedPdf?.pageNumber}</span>

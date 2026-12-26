@@ -25,10 +25,14 @@
 }
 
 .nav-container > .nav-header > .nav-logo {
+    display: flex;
+    justify-content: center;
+    align-items: center;
     width: 35px;
     height: 35px;
     border-radius: 10px;
     background: rgb(73, 62, 174);
+    color: white;
 }
 
 .nav-container > .nav-header > span {
@@ -60,9 +64,9 @@
 
 
 .nav-icon {
-  width: 15px;
-  height: 15px;
-  background: #ccc;
-  border-radius: 10px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
   flex-shrink: 0;
 }
+
