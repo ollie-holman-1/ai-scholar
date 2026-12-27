@@ -78,3 +78,27 @@ async def get_flashcards_from_deck(deck_id: int, request: Request):
     }
 
     return response_data
+
+# Deletes a flashcard deck
+@flashcard_router.delete('/flashcard-decks/{deck_id}/flashcards')
+async def delete_flashcard_from_deck(deck_id: int, request: Request):
+    db = request.app.state.db
+
+    attempt_flashcard_delete = db.delete_flashcard_deck(deck_id)
+
+    if (attempt_flashcard_delete == 0):
+        raise HTTPException(status_code=404, detail='Deck ID does not exist')
+
+    return attempt_flashcard_delete
+
+# Renames a flashcard deck
+@flashcard_router.patch('/flashcard-decks/{deck_id}/flashcards')
+async def rename_flashcard_from_deck(deck_id: int, name: str, request: Request):
+    db = request.app.state.db
+
+    attempt_flashcard_rename = db.rename_flashcard_deck(deck_id, name)
+
+    if (attempt_flashcard_rename == 0):
+        raise HTTPException(status_code=404, detail='Deck ID does not exist')
+
+    return attempt_flashcard_rename

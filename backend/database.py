@@ -43,6 +43,13 @@ class Database:
 
                 return results;
 
+            if (method == 'update'):
+                results = cursor.rowcount
+
+                connection.commit()
+
+                return results
+
             connection.commit()
 
             # Returns the ID of created item
@@ -188,6 +195,26 @@ class Database:
         """
 
         return self.query_database(add_flashcard_deck_query, flashcard_deck_data, 'Add flashcard deck')
+
+    def delete_flashcard_deck(self, flashcard_deck_id):
+        flashcard_deck_data = (flashcard_deck_id, )
+
+        delete_flashcard_deck_query = """
+            DELETE FROM flashcard_deck WHERE id = ?
+        """
+
+        return self.query_database(delete_flashcard_deck_query, flashcard_deck_data, 'Delete Flashcard Deck', method='update')
+
+    def rename_flashcard_deck(self, flashcard_deck_id, name):
+        flashcard_deck_data = (name, flashcard_deck_id)
+
+        rename_flashcard_deck_query = """
+            UPDATE flashcard_deck
+            SET name = ?
+            WHERE id = ?
+        """
+
+        return self.query_database(rename_flashcard_deck_query, flashcard_deck_data, 'Rename Flashcard Deck', method='update')
 
     def get_all_flashcard_decks(self):
         # This query selects all flashcard decks as well as flashcards with matching ids

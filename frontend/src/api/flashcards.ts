@@ -15,6 +15,20 @@ export function createFlashcardDeck(name: string) {
     return apiRequest<CreatedFlashcardDeck>(endpoint, options);
 }
 
+export function deleteFlashcardDeck(deckId: number) {
+    const endpoint = `/flashcard-decks/${deckId}/flashcards`;
+    const options = {method: "DELETE"};
+
+    return apiRequest<number>(endpoint, options);
+}
+
+export function renameFlashcardDeck(deckId: number, name: string) {
+    const endpoint = `/flashcard-decks/${deckId}/flashcards?name=${name}`;
+    const options = {method: "PATCH" };
+
+    return apiRequest<number>(endpoint, options);
+}
+
 export function getStudyDeckFromId(deckId: string) {
     const endpoint = `/flashcard-decks/${deckId}/flashcards`;
     return apiRequest<StudyDeck>(endpoint);

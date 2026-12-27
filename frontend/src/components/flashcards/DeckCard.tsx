@@ -2,11 +2,13 @@ import type { FlashcardDeck } from '../../types';
 
 import { NavLink } from 'react-router';
 
-import { useState, useEffect, useRef} from 'react';
+import type { Dispatch } from 'react';
+
+import { useState, useEffect, useRef, type RefObject, type SetStateAction} from 'react';
 
 import { Layers, Ellipsis, PlayCircle, ArrowRight, Edit2, Trash } from 'lucide-react';
 
-export default function DeckCard({ deck }: { deck: FlashcardDeck }) {
+export default function DeckCard({ deck, deleteFlashcard, renameDeckModal, setSelectedDeck }: { deck: FlashcardDeck, deleteFlashcard: (id: number) => Promise<void>, renameDeckModal: RefObject<HTMLDialogElement | null>, setSelectedDeck: Dispatch<SetStateAction<FlashcardDeck | undefined>> }) {
 
     // Ensures correct plural for flashcard amount    
     const flashcard_count_text = deck.flashcard_count == 1 ? 'flashcard' : 'flashcards'
@@ -14,6 +16,12 @@ export default function DeckCard({ deck }: { deck: FlashcardDeck }) {
     const [isMenuOpen, setIsMenuOpen] = useState<boolean>(false);
 
     const menuRef = useRef<HTMLDivElement>(null);
+
+    function selectDeck() {
+        setIsMenuOpen(false);
+        setSelectedDeck(deck);
+        renameDeckModal?.current?.showModal();
+    }
 
     useEffect(() => {
         if (!isMenuOpen) return;
@@ -47,11 +55,11 @@ export default function DeckCard({ deck }: { deck: FlashcardDeck }) {
 
                     { isMenuOpen && (
                         <div className="deck-options-menu">
-                            <button className="deck-option">
-                                <Edit2 width={16} strokeWidth={1.75} />
+                            <button className="deck-option" onClick={selectDeck}> 
+                                <Edit2 width={16} strokeWidth={1.75}/>
                                 Rename
                             </button>
-                            <button className="deck-option delete">
+                            <button className="deck-option delete" onClick={() => deleteFlashcard(deck.id)}>
                                 <Trash width={16} strokeWidth={1.75} />
                                 Delete
                             </button>

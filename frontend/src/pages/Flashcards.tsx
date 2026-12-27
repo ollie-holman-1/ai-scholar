@@ -8,20 +8,38 @@ import { useEffect, useState, useRef } from 'react';
 
 import DeckCard from '../components/flashcards/DeckCard.tsx';
 import CreateDeckModal from '../components/flashcards/CreateDeckModal.tsx';
+import RenameDeckModal from '../components/flashcards/RenameDeckModal.tsx';
 
 import type { FlashcardDeck } from '../types';
-import { getFlashcardDecks } from '../api/flashcards';
+
+import { getFlashcardDecks, deleteFlashcardDeck } from '../api/flashcards';
 
 import { Search, Plus } from 'lucide-react';
 
 function Flashcards() {
 
   const [flashcardDecks, setFlashcardDecks] = useState<FlashcardDeck[]>()
+  const [selectedDeck, setSelectedDeck] = useState<FlashcardDeck>()
+
   const createDeckModal = useRef<HTMLDialogElement>(null);
+  const renameDeckModal = useRef<HTMLDialogElement>(null);
 
   async function refreshFlashcardDecks() {
     const data = await getFlashcardDecks();
     setFlashcardDecks(data);
+  }
+
+  async function deleteFlashcard(id: number) {
+    try {
+      const has_deleted = await deleteFlashcardDeck(id);
+
+      if (has_deleted == 1) {
+        refreshFlashcardDecks();
+      }
+    } catch (error) {
+      console.error(`Unable to delete deck with error ${error}`);
+      return;
+    }
   }
 
   useEffect(() => {
@@ -30,6 +48,7 @@ function Flashcards() {
 
   return (
     <>
+    <RenameDeckModal renameDeckModal={renameDeckModal} refreshFlashcardDecks={refreshFlashcardDecks} selectedDeck={selectedDeck}/>
     <CreateDeckModal createDeckModal={createDeckModal} refreshFlashcardDecks={refreshFlashcardDecks}/>
 
     <div className="page-container">
@@ -58,7 +77,7 @@ function Flashcards() {
 
           <div className="flashcard-deck-grid">
             {flashcardDecks?.map((fDeck: any) => {
-              return <DeckCard key={fDeck.id} deck={fDeck} />
+              return <DeckCard key={fDeck.id} deck={fDeck} deleteFlashcard={deleteFlashcard} renameDeckModal={renameDeckModal} setSelectedDeck={setSelectedDeck} />
             })}
           </div>
         </div>
