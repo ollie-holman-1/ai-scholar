@@ -1,5 +1,5 @@
 import apiRequest from './client.ts';
-import type { Flashcard, CreatedFlashcardDeck, FlashcardDeck, StudyDeck } from '../types.ts';
+import type { Flashcard, CreatedFlashcardDeck, FlashcardDeck, StudyDeck, FlashcardUpdate } from '../types.ts';
 
 export function getFlashcardDecks() {
     const endpoint = "/all-flashcard-decks"
@@ -25,6 +25,28 @@ export function deleteFlashcardDeck(deckId: number) {
 export function renameFlashcardDeck(deckId: number, name: string) {
     const endpoint = `/flashcard-decks/${deckId}/flashcards?name=${name}`;
     const options = {method: "PATCH" };
+
+    return apiRequest<number>(endpoint, options);
+}
+
+export function editFlashcard(flashcardId: number, changes: FlashcardUpdate) {
+    const endpoint = `/flashcards/${flashcardId}`;
+
+    // Passes the updated headers over the request body
+    const options = {
+        method: "PATCH",
+        headers: {
+            "Content-Type": "application/json"
+        },
+        body: JSON.stringify(changes)
+    };
+
+    return apiRequest<number>(endpoint, options);
+}
+
+export function deleteFlashcard(flashcardId: number) {
+    const endpoint = `/flashcards/${flashcardId}`;
+    const options = {method: "DELETE"};
 
     return apiRequest<number>(endpoint, options);
 }

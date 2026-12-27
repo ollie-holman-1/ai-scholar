@@ -1,6 +1,5 @@
 // TODO:
 // Better and consistent design and styling pattern
-// Proper input logo and placeholder design
 
 import '../App.css'
 

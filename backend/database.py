@@ -3,7 +3,7 @@ import sqlite3
 # Todo:
 # Update all get queries to return id for consistency
 
-from models import FlashcardList
+from models import FlashcardList, FlashcardUpdate
 
 class Database:
     def __init__(self, db_file):
@@ -254,6 +254,35 @@ class Database:
         """
 
         return self.query_database(add_flashcard_query, add_flashcard_data, 'Add flashcard')
+
+    def delete_flashcard(self, flashcard_id):
+            flashcard_data = (flashcard_id, )
+    
+            delete_flashcard_query = """
+                DELETE FROM flashcard WHERE id = ?
+            """
+    
+            return self.query_database(delete_flashcard_query, flashcard_data, 'Delete Flashcard', method='update')
+
+    def edit_flashcard(self, flashcard_id, flashcard_changes: FlashcardUpdate):
+            # Edits inputted in Pydantic form 
+            # { question: "question", answer: "answer" } 
+
+            # Dynamically creates the SET string of query based on what data is provided
+            changes = flashcard_changes.model_dump(exclude_unset=True)
+            set_string = ", ".join(f"{field} = ?" for field in changes)
+
+            # Creates the params from the flashcard changes data
+            edit_flashcard_data = (*changes.values(), flashcard_id)
+    
+            edit_flashcard_query = f"""
+                UPDATE flashcard
+                SET {set_string}
+                WHERE id = ?
+            """
+    
+            return self.query_database(edit_flashcard_query, edit_flashcard_data, 'Edit Flashcard', method='update')
+    
 
     # Adds multiple flashcards. 
     # TODO: Potentially makes add_flashcard and add_flashcard_source redundant

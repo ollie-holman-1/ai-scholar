@@ -4,12 +4,14 @@
 import '../App.css';
 
 import { useParams, NavLink } from 'react-router';
-import { useState, useEffect } from 'react';
+import { useState, useEffect, type MouseEvent, useRef } from 'react';
 
-import { getStudyDeckFromId } from '../api/flashcards.ts';
+import { getStudyDeckFromId, deleteFlashcard } from '../api/flashcards.ts';
 import type { StudyDeck } from '../types.ts';
 
-import { ArrowLeft, PlayCircle, Shuffle, RotateCcw, ChevronLeft, ChevronRight } from 'lucide-react';
+import EditFlashcardModal from '../components/flashcards/EditFlashcardModal.tsx';
+
+import { ArrowLeft, PlayCircle, Shuffle, RotateCcw, ChevronLeft, ChevronRight, Trash, Pencil } from 'lucide-react';
 
 // Important markdown and latex libraries
 import Markdown from 'react-markdown';
@@ -28,6 +30,9 @@ export default function StudyDeck() {
     const flashcardCount = studyDeck?.flashcards.length ?? 0;
     const currentFlashcard = studyDeck?.flashcards[selectedFlashcard - 1];
     const progress = flashcardCount > 0 ? (selectedFlashcard / flashcardCount) * 100 : 0
+
+    // Edit flashcard modal
+    const editFlashcardModal = useRef<HTMLDialogElement>(null);
 
     const flashcardText = isFlipped
         ? currentFlashcard?.answer
@@ -78,21 +83,51 @@ export default function StudyDeck() {
         setIsFlipped(false);
     }
 
+    // Delete flashcard
+
+    async function handleDeleteFlashcard(event: MouseEvent<HTMLButtonElement>) {
+        event.stopPropagation(); // prevents flashcard flip
+
+        if (!currentFlashcard) { return; }
+
+        try {
+            const has_deleted = await deleteFlashcard(currentFlashcard?.id);
+    
+            if (has_deleted == 1) {
+                loadStudyDeck();
+            }
+        } catch (error) {
+            console.error(`Unable to delete deck with error ${error}`);
+            return;
+        }
+    }
+
+    // Edit flashcard
+
+    function handleEditFlashcard(event: MouseEvent<HTMLButtonElement>) {
+        event.stopPropagation();
+
+        editFlashcardModal.current?.showModal()
+    }
+
+    async function loadStudyDeck() {
+        if (!deckId) return;
+
+        const data = await getStudyDeckFromId(deckId);
+        setStudyDeck(data);
+    }
+
     useEffect(() => {
         setIsFlipped(false);
         setSelectedFlashcard(1);
-
-        async function loadStudyDeck() {
-            if (!deckId) return;
-
-            const data = await getStudyDeckFromId(deckId);
-            setStudyDeck(data);
-        }
 
         loadStudyDeck();
     }, [deckId])
 
     return (
+        <>
+        <EditFlashcardModal editFlashcardModal={editFlashcardModal} refreshStudyDeck={loadStudyDeck} currentFlashcard={currentFlashcard} />
+
         <div className="page-container">
             <div className="content">
                 <div className="navigation-links">
@@ -135,6 +170,16 @@ export default function StudyDeck() {
                 <div className="flashcard" onClick={flipFlashcard}>
                     <div className="flashcard-top">
                         <span>{isFlipped ? "ANSWER" : "QUESTION"}</span>
+
+                        <div className="flashcard-options">
+                            <button onClick={(event) => handleDeleteFlashcard(event)}>
+                                <Trash width={22} strokeWidth={.75} />
+                            </button>
+                            <button onClick={(event) => handleEditFlashcard(event)}>
+                                <Pencil width={22} strokeWidth={.75} />
+                            </button>
+                        </div>
+                        
                     </div>
 
                     <div className="flashcard-middle">
@@ -164,5 +209,6 @@ export default function StudyDeck() {
                  )}
             </div>
         </div>
+        </>
     )
 }

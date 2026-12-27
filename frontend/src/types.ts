@@ -39,6 +39,9 @@ export type Flashcard = {
     answer: string 
 }
 
+// Stores flashcard updates
+export type FlashcardUpdate = Partial<Pick<Flashcard, "question" | "answer">>;
+
 export type StudyDeck = {
     id: number,
     name: string

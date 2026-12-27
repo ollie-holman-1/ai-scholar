@@ -671,6 +671,35 @@ fieldset {
     transform: scale(1.05);
 }
 
+.flashcard-top {
+  width: 100%;
+  display: flex;
+  flex-direction: row;
+}
+
+.flashcard-top > .flashcard-options {
+  display: flex;
+  flex-direction: row;
+  gap: 10px;
+  margin-left: auto;
+}
+
+.flashcard-options > button {
+  width: 35px;
+  height: 35px;
+  background: none;
+  border: none;
+  z-index: 100;
+  cursor: pointer;
+}
+
+.flashcard-options > button {
+  color: rgb(124, 124, 124);
+}
+.flashcard-options > button:first-child:hover {
+  color: rgb(255, 71, 71);
+}
+
 .flashcard-top > span {
   color: var(--secondary-text);
   letter-spacing: 2px;
@@ -795,7 +824,7 @@ form > fieldset {
   font-size: 16px;
 }
 
-.form-section > input, select {
+.form-section > input, select, textarea {
   width: 100%;
   height: 50px;
   border-radius: 5px;

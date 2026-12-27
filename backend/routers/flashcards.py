@@ -2,12 +2,13 @@ from fastapi import APIRouter, HTTPException, Request
 
 from services.generation import create_flashcards
 
+from models import FlashcardUpdate
+
 import uuid
 
 flashcard_router = APIRouter()
 
 # Todo:
-# Automatic errors if parameters not given?
 # Consistent return messages across the board
 
 # Creates a flashcard deck
@@ -59,6 +60,39 @@ async def generate_flashcard(deck_id: int, document_id: uuid.UUID, page_number: 
 
     return new_flashcards
 
+# Edits a flashcard
+@flashcard_router.patch('/flashcards/{flashcard_id}')
+async def edit_flashcard(flashcard_id: int, flashcard_changes: FlashcardUpdate, request: Request):
+    db = request.app.state.db
+
+    flashcard_update = flashcard_changes.model_dump(exclude_unset=True)
+
+    if not flashcard_update:
+        raise HTTPException(status_code=422, detail="No changes provided.")
+
+    if any(value is None or not value.strip() for value in flashcard_update.values()):
+        raise HTTPException(status_code=422, detail="Invalid flashcard content.")
+
+    # Pass PyDantic model of changes to the DB
+    attempt_flashcard_edit = db.edit_flashcard(flashcard_id, flashcard_changes)
+
+    if (attempt_flashcard_edit == 0):
+        raise HTTPException(status_code=404, detail='Flashcard does not exist')
+
+    return attempt_flashcard_edit
+
+# Deletes a flashcard
+@flashcard_router.delete('/flashcards/{flashcard_id}')
+async def delete_flashcard_deck(flashcard_id: int, request: Request):
+    db = request.app.state.db
+
+    attempt_flashcard_delete = db.delete_flashcard(flashcard_id)
+
+    if (attempt_flashcard_delete == 0):
+        raise HTTPException(status_code=404, detail='Flashcard ID does not exist')
+
+    return attempt_flashcard_delete
+
 # Get flashcards belonging to deck
 @flashcard_router.get('/flashcard-decks/{deck_id}/flashcards')
 async def get_flashcards_from_deck(deck_id: int, request: Request):
@@ -81,15 +115,15 @@ async def get_flashcards_from_deck(deck_id: int, request: Request):
 
 # Deletes a flashcard deck
 @flashcard_router.delete('/flashcard-decks/{deck_id}/flashcards')
-async def delete_flashcard_from_deck(deck_id: int, request: Request):
+async def delete_flashcard_deck(deck_id: int, request: Request):
     db = request.app.state.db
 
-    attempt_flashcard_delete = db.delete_flashcard_deck(deck_id)
+    attempt_deck_delete = db.delete_flashcard_deck(deck_id)
 
-    if (attempt_flashcard_delete == 0):
+    if (attempt_deck_delete == 0):
         raise HTTPException(status_code=404, detail='Deck ID does not exist')
 
-    return attempt_flashcard_delete
+    return attempt_deck_delete
 
 # Renames a flashcard deck
 @flashcard_router.patch('/flashcard-decks/{deck_id}/flashcards')
