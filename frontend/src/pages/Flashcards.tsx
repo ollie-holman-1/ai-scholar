@@ -18,9 +18,14 @@ import { Search, Plus } from 'lucide-react';
 
 function Flashcards() {
 
+  // Holds deck data states
   const [flashcardDecks, setFlashcardDecks] = useState<FlashcardDeck[]>()
   const [selectedDeck, setSelectedDeck] = useState<FlashcardDeck>()
 
+  // Search state
+  const [deckSearchField, setDeckSearchField] = useState<string>('');
+
+  // Deck Modals
   const createDeckModal = useRef<HTMLDialogElement>(null);
   const renameDeckModal = useRef<HTMLDialogElement>(null);
 
@@ -29,7 +34,7 @@ function Flashcards() {
     setFlashcardDecks(data);
   }
 
-  async function deleteFlashcard(id: number) {
+  async function deleteDeck(id: number) {
     try {
       const has_deleted = await deleteFlashcardDeck(id);
 
@@ -45,6 +50,14 @@ function Flashcards() {
   useEffect(() => {
       refreshFlashcardDecks();
   }, []);
+
+  function handleDeckSearch(searchText: string) {
+    setDeckSearchField(searchText)
+
+    // const filteredFlashcardDecks = flashcardDecks?.filter((deck) => { 
+    //   deck.name.toLowerCase().includes(searchText.toLowerCase())
+    // })
+  }
 
   return (
     <>
@@ -69,15 +82,27 @@ function Flashcards() {
 
         <div className="search">
           <Search width={18} strokeWidth={1.75} />
-          <input placeholder="Search your decks" />
+          <input placeholder="Search your decks" onChange={(event) => handleDeckSearch(event.currentTarget.value)} />
+          <p>{deckSearchField}</p>
         </div>
 
         <div className="flashcard-decks">
           <span className="secondary-text">YOUR DECKS</span>
 
           <div className="flashcard-deck-grid">
-            {flashcardDecks?.map((fDeck: any) => {
+            {/* {flashcardDecks?.map((fDeck: any) => {
               return <DeckCard key={fDeck.id} deck={fDeck} deleteFlashcard={deleteFlashcard} renameDeckModal={renameDeckModal} setSelectedDeck={setSelectedDeck} />
+            })} */}
+            {flashcardDecks?.filter((deck) => {
+              return deck.name.toLowerCase().includes(deckSearchField.toLowerCase())
+            }).map((deck) => {
+              return <DeckCard 
+                      key={deck.id} 
+                      deck={deck} 
+                      deleteDeck={deleteDeck} 
+                      renameDeckModal={renameDeckModal} 
+                      setSelectedDeck={setSelectedDeck} 
+                    />
             })}
           </div>
         </div>

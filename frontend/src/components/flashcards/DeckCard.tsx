@@ -8,7 +8,7 @@ import { useState, useEffect, useRef, type RefObject, type SetStateAction} from 
 
 import { Layers, Ellipsis, PlayCircle, ArrowRight, Edit2, Trash } from 'lucide-react';
 
-export default function DeckCard({ deck, deleteFlashcard, renameDeckModal, setSelectedDeck }: { deck: FlashcardDeck, deleteFlashcard: (id: number) => Promise<void>, renameDeckModal: RefObject<HTMLDialogElement | null>, setSelectedDeck: Dispatch<SetStateAction<FlashcardDeck | undefined>> }) {
+export default function DeckCard({ deck, deleteDeck, renameDeckModal, setSelectedDeck }: { deck: FlashcardDeck, deleteDeck: (id: number) => Promise<void>, renameDeckModal: RefObject<HTMLDialogElement | null>, setSelectedDeck: Dispatch<SetStateAction<FlashcardDeck | undefined>> }) {
 
     // Ensures correct plural for flashcard amount    
     const flashcard_count_text = deck.flashcard_count == 1 ? 'flashcard' : 'flashcards'
@@ -59,7 +59,7 @@ export default function DeckCard({ deck, deleteFlashcard, renameDeckModal, setSe
                                 <Edit2 width={16} strokeWidth={1.75}/>
                                 Rename
                             </button>
-                            <button className="deck-option delete" onClick={() => deleteFlashcard(deck.id)}>
+                            <button className="deck-option delete" onClick={() => deleteDeck(deck.id)}>
                                 <Trash width={16} strokeWidth={1.75} />
                                 Delete
                             </button>
