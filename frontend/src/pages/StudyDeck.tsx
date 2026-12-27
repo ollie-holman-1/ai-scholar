@@ -51,6 +51,33 @@ export default function StudyDeck() {
         setIsFlipped(previous => !previous);
     }
 
+    // Fisher–Yates shuffle from Wiki
+    function shuffleDeck() {
+        if (!studyDeck) { return; }
+
+        const shuffledFlashcards = [...studyDeck.flashcards];
+
+        function randomIntFromInterval(min : number, max : number) { // min and max included 
+            return Math.floor(Math.random() * (max - min + 1) + min);
+        }
+
+        for (let i = 0; i < shuffledFlashcards.length; i++) {
+            let j = randomIntFromInterval(0, i);
+
+            let tmpVal = shuffledFlashcards[i];
+            shuffledFlashcards[i] = shuffledFlashcards[j];
+            shuffledFlashcards[j] = tmpVal
+        }
+
+        setStudyDeck({
+            ...studyDeck,
+            flashcards: shuffledFlashcards
+        });
+
+        setSelectedFlashcard(1);
+        setIsFlipped(false);
+    }
+
     useEffect(() => {
         setIsFlipped(false);
         setSelectedFlashcard(1);
@@ -87,7 +114,7 @@ export default function StudyDeck() {
                         Test Yourself
                     </button>
 
-                    <button className="action-button shuffle-button">
+                    <button className="action-button shuffle-button" onClick={shuffleDeck}>
                         <Shuffle width={18} strokeWidth={1.75} />
                         Shuffle
                     </button>
