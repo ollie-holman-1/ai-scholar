@@ -1,7 +1,7 @@
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware 
 
-from routers import documents, summaries, flashcards, clarifications
+from routers import documents, summaries, flashcards, clarifications, flashcard_tests
 
 from database import Database
 
@@ -22,3 +22,4 @@ app.include_router(documents.document_router)
 app.include_router(summaries.summary_router)
 app.include_router(flashcards.flashcard_router)
 app.include_router(clarifications.clarification_router)
+app.include_router(flashcard_tests.flashcard_tests_router)

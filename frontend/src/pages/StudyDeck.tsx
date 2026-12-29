@@ -10,6 +10,7 @@ import { getStudyDeckFromId, deleteFlashcard } from '../api/flashcards.ts';
 import type { StudyDeck } from '../types.ts';
 
 import EditFlashcardModal from '../components/flashcards/EditFlashcardModal.tsx';
+import CreateFlashcardTestModal from '../components/flashcards/CreateFlashcardTestModal.tsx';
 
 import { ArrowLeft, PlayCircle, Shuffle, RotateCcw, ChevronLeft, ChevronRight, Trash, Pencil } from 'lucide-react';
 
@@ -33,6 +34,7 @@ export default function StudyDeck() {
 
     // Edit flashcard modal
     const editFlashcardModal = useRef<HTMLDialogElement>(null);
+    const createFlashcardTestModal = useRef<HTMLDialogElement>(null);
 
     const flashcardText = isFlipped
         ? currentFlashcard?.answer
@@ -126,6 +128,7 @@ export default function StudyDeck() {
 
     return (
         <>
+        <CreateFlashcardTestModal ref={createFlashcardTestModal} initialDeckId={studyDeck?.id}/>
         <EditFlashcardModal editFlashcardModal={editFlashcardModal} refreshStudyDeck={loadStudyDeck} currentFlashcard={currentFlashcard} />
 
         <div className="page-container">
@@ -144,7 +147,7 @@ export default function StudyDeck() {
                 </div>
 
                 <div className="flashcard-actions">
-                    <button className="action-button">
+                    <button className="action-button" onClick={() => createFlashcardTestModal.current?.showModal()}>
                         <PlayCircle width={18} strokeWidth={1.75} />
                         Test Yourself
                     </button>

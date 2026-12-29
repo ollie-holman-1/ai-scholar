@@ -1,4 +1,6 @@
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
+
+# Flashcards
 
 class Flashcard(BaseModel):
     question: str
@@ -11,3 +13,9 @@ class FlashcardUpdate(BaseModel):
 
 class FlashcardList(BaseModel):
     flashcards: list[Flashcard]
+
+# Flashcard Testing
+
+class FlashcardTestOptions(BaseModel):
+    deckId: list[int] | None = Field(default=None, min_length=1)
+    question_count: int = Field(gt=0)

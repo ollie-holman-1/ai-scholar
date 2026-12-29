@@ -57,3 +57,24 @@ export type UploadDocumentProps = {
 export type Clarification = {
     text: string
 }
+
+// Flashcard Test
+
+export type FlashcardTestOptions = {
+    deckId?: number[];
+    question_count: number;
+}
+
+export type FlashcardTest = {
+    session_id: string;
+    flashcards: Flashcard[];
+}
+
+export type TestFlashcard = Flashcard & {
+    session_id: string;
+    flashcard_id: number;
+    position: number;
+    result: 0 | 1 | null;
+    response_time_ms: number | null;
+    answered_at: string | null;
+};

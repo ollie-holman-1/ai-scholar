@@ -3,7 +3,7 @@ import sqlite3
 # Todo:
 # Update all get queries to return id for consistency
 
-from models import FlashcardList, FlashcardUpdate
+from models import FlashcardList, FlashcardUpdate, FlashcardTestOptions
 
 class Database:
     def __init__(self, db_file):
@@ -361,6 +361,92 @@ class Database:
 
         return self.query_database(get_flashcard_source_query, get_flashcard_source_data, 'Get flashcard source', method='select_multiple')
 
+    # Flashcard Tests
+
+    # Creates a flashcard test session
+    def create_flashcard_test_session(self, options: FlashcardTestOptions, session_id):
+        # Split options into a dictionary
+        flashcard_test_options = options.model_dump(exclude_unset=True)
+
+        question_count = flashcard_test_options["question_count"]
+
+        # Determine if deckId is given
+        has_deck_id = "deckId" in flashcard_test_options
+
+        # Constructs param list and where string depending on deckId
+        get_flashcard_params = (*flashcard_test_options["deckId"], question_count) if has_deck_id else (question_count,)
+        where_string = f"WHERE flashcard_deck_id in ({', '.join('?' for _ in flashcard_test_options["deckId"])})" if has_deck_id else ""
+
+        # Constructs queries
+        get_flashcard_query = f"""
+            SELECT id
+            FROM flashcard
+            {where_string}
+            ORDER BY RANDOM()
+            LIMIT ?
+        """
+
+        add_flashcard_test_item_query = """
+            INSERT INTO flashcard_test_item (session_id, flashcard_id, position)
+            VALUES (?, ?, ?)
+        """
+
+        create_flashcard_test_session_query = """
+            INSERT INTO flashcard_test_sessions (id, question_count)
+            VALUES (?, ?)
+        """
+
+        connection = self.connect()
+
+        try:
+            cursor = connection.cursor()
+
+            # Return the randomly selected flashcards.
+            flashcards = cursor.execute(get_flashcard_query, get_flashcard_params).fetchall()
+
+            # Return quickly if no flashcards found for query
+            # No need to insert into DB otherwise
+            if not flashcards:
+                return 0
+
+            # Create session
+            cursor.execute(create_flashcard_test_session_query, (session_id, len(flashcards)))
+            
+
+            # Use execute many to populate flashcard test items
+            params = [
+                (session_id, flashcard["id"], position)
+                for position, flashcard in enumerate(flashcards)
+            ]
+
+            # Add flashcards
+            cursor.executemany(add_flashcard_test_item_query, params)
+
+            connection.commit()
+
+            return len(flashcards)
+        except sqlite3.Error as e:
+            connection.rollback()
+            print(f"Error committing changes to the database: {e}")
+            raise
+        finally:
+            connection.close()
+
+    def get_flashcards_for_test(self, session_id):
+        params = (session_id,)
+
+        query = """
+            SELECT *
+            FROM flashcard_test_item
+            INNER JOIN flashcard
+                ON flashcard_test_item.flashcard_id = flashcard.id
+            WHERE flashcard_test_item.session_id = ?
+            ORDER BY flashcard_test_item.position ASC;
+        """
+
+        return self.query_database(query, params, 'Get flashcard test item', method='select_multiple')
+
+
     # Creates the tables needed for the application
     def create_tables(self):
         connection = self.connect()
@@ -424,6 +510,30 @@ class Database:
 
                 FOREIGN KEY (flashcard_id) REFERENCES flashcard(id) ON DELETE CASCADE,     
                 FOREIGN KEY (page_id) REFERENCES pages(id) ON DELETE CASCADE      
+            );
+
+            CREATE TABLE IF NOT EXISTS flashcard_test_sessions (
+                id TEXT PRIMARY KEY,
+
+                started_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+                completed_at TIMESTAMP DEFAULT NULL,
+
+                question_count INTEGER NOT NULL
+            );
+
+            CREATE TABLE IF NOT EXISTS flashcard_test_item (
+                session_id TEXT NOT NULL,
+                flashcard_id INTEGER NOT NULL,
+                position INTEGER NOT NULL,
+
+                result BOOLEAN DEFAULT NULL,
+                response_time_ms INTEGER DEFAULT NULL,
+                answered_at TIMESTAMP DEFAULT NULL,
+
+                PRIMARY KEY (session_id, flashcard_id),
+
+                FOREIGN KEY (session_id) REFERENCES flashcard_test_sessions(id) ON DELETE CASCADE,
+                FOREIGN KEY (flashcard_id) REFERENCES flashcard(id) ON DELETE CASCADE
             );
             """)
 
