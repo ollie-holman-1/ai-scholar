@@ -43,7 +43,7 @@ export default function UploadDocument({onUploadSuccess}: UploadDocumentProps) {
     return (
         <>
             <div className="upload-pdf-container">
-                <input ref={fileInputRef} type="file" name="pdf" accept=".pdf" onChange={(e) => {
+                <input ref={fileInputRef} type="file" name="pdf" onChange={(e) => {
                     const file = e.target.files?.[0];
 
                     setSelectedFile(file);

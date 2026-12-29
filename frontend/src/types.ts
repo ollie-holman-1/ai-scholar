@@ -78,3 +78,8 @@ export type TestFlashcard = Flashcard & {
     response_time_ms: number | null;
     answered_at: string | null;
 };
+
+export type FlashcardTestResult = {
+    result: boolean;
+    response_time_ms: number;
+};

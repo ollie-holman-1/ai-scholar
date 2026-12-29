@@ -3,7 +3,7 @@ import sqlite3
 # Todo:
 # Update all get queries to return id for consistency
 
-from models import FlashcardList, FlashcardUpdate, FlashcardTestOptions
+from models import FlashcardList, FlashcardUpdate, FlashcardTestOptions, FlashcardTestResult
 
 class Database:
     def __init__(self, db_file):
@@ -445,6 +445,19 @@ class Database:
         """
 
         return self.query_database(query, params, 'Get flashcard test item', method='select_multiple')
+
+    # Adds a flashcard test result
+    def submit_flashcard_test_result(self, session_id, flashcard_id, result: FlashcardTestResult):
+        params = (result.result, result.response_time_ms, session_id, flashcard_id)
+
+        # Updates the flashcard item with matching session_Id, flashcard_id and null result to prevent overwriting
+        query = """
+            UPDATE flashcard_test_item
+            SET result = ?, response_time_ms = ?, answered_at = CURRENT_TIMESTAMP
+            WHERE session_id = ? AND flashcard_id = ? AND result IS NULL
+        """
+
+        return self.query_database(query, params, 'Add flashcard test result', method='update')
 
 
     # Creates the tables needed for the application

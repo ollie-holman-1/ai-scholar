@@ -1,5 +1,5 @@
 import apiRequest from './client.ts';
-import type { FlashcardTestOptions, FlashcardTest, TestFlashcard } from '../types.ts';
+import type { FlashcardTestOptions, FlashcardTest, TestFlashcard, FlashcardTestResult } from '../types.ts';
 
 // Creates a flashcard test
 // Returns a randomly seleted number of flashcards from the deckIds provided as well as a session id
@@ -19,6 +19,20 @@ export function createFlashcardTest(flashcard_options: FlashcardTestOptions) {
 export function getFlashcardTest(sessionId: string) {
     const endpoint = `/flashcard-test/${sessionId}`
     return apiRequest<TestFlashcard[]>(endpoint);
+}
+
+export function submitFlashcardTestResult(session_id: string, flashcard_id: number, result: FlashcardTestResult) {
+    const endpoint = `/flashcard-test/${session_id}/flashcards/${flashcard_id}`;
+
+    const options = {
+        method: "PATCH",
+        headers: {
+            "Content-Type": "application/json"
+        },
+        body: JSON.stringify(result)
+    }
+
+    return apiRequest<number>(endpoint, options);
 }
 
 // export function createFlashcardDeck(name: string) {

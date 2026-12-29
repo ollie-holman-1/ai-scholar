@@ -4,45 +4,43 @@
 import '../App.css';
 
 import { useParams, NavLink } from 'react-router';
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 
-import { getFlashcardTest } from '../api/flashcard_tests.ts';
-import type { TestFlashcard } from '../types.ts';
+import { getFlashcardTest, submitFlashcardTestResult } from '../api/flashcard_tests.ts';
+import type { TestFlashcard, FlashcardTestResult } from '../types.ts';
 
-// import EditFlashcardModal from '../components/flashcards/EditFlashcardModal.tsx';
-// import CreateFlashcardTestModal from '../components/flashcards/CreateFlashcardTestModal.tsx';
-
-import { ArrowLeft, RotateCcw, ChevronLeft, ChevronRight } from 'lucide-react';
+import { ArrowLeft, RotateCcw, CheckCircle2, XCircle } from 'lucide-react';
 
 // Important markdown and latex libraries
 import Markdown from 'react-markdown';
 import rehypeKatex from 'rehype-katex'
 import remarkMath from 'remark-math';
 import 'katex/dist/katex.min.css';
+import FlashcardTestResults from '../components/flashcards/FlashcardTestResults.tsx';
 
 export default function FlashcardTest() {
     const sessionId = useParams().sessionId;
-
+    
     const [selectedFlashcard, setSelectedFlashcard] = useState<number>(1)
 
     const [testFlashcards, setTestFlashcards] = useState<TestFlashcard[]>([]);
 
     const [isFlipped, setIsFlipped] = useState<boolean>(false);
+    const [isUploadingResult, setIsUploadingResult] = useState<boolean>(false);
+    const [allAnswered, setAllAnswered] = useState<boolean>(false);
 
-    const flashcardCount = testFlashcards.length ?? 0;
+    // Tracks time it takes to answer a question
+    const startTime = useRef<number>(0);
+    const responseTime = useRef<number | null>(null);
+
+    const flashcardCount = testFlashcards.length;
     const currentFlashcard = testFlashcards[selectedFlashcard - 1];
     const progress = flashcardCount > 0 ? (selectedFlashcard / flashcardCount) * 100 : 0
 
+    // Flashcard Settings
     const flashcardText = isFlipped
         ? currentFlashcard?.answer
         : currentFlashcard?.question;
-
-    function prevFlashcard() {
-        if ((selectedFlashcard) > 1) {
-            setSelectedFlashcard(selectedFlashcard - 1)
-            setIsFlipped(false);
-        }
-    }
 
     function nextFlashcard() {
         if ((selectedFlashcard) < flashcardCount) {
@@ -53,13 +51,35 @@ export default function FlashcardTest() {
 
     function flipFlashcard() {
         setIsFlipped(previous => !previous);
+
+        // Stores the response time on flashcard flip, on the FIRST flip
+        // Prevents exploitation
+        if (responseTime.current === null) {
+            responseTime.current = Math.round(
+                performance.now() - startTime.current
+            );
+        }
     }
 
+    // Loads the test flashcards
     async function loadTestFlashcards() {
         if (!sessionId) return;
 
         const data = await getFlashcardTest(sessionId);
         setTestFlashcards(data);
+
+        // Sets the first flashcard to the first flashcard that is answered
+        // Allows for tests to be paused and resumed
+        const firstUnansweredIndex = data.findIndex(
+            flashcard => flashcard.result === null
+        );
+
+        if (firstUnansweredIndex == -1) {
+            setAllAnswered(true);
+            return;
+        }
+
+        setSelectedFlashcard(firstUnansweredIndex + 1);
     }
 
     useEffect(() => {
@@ -69,6 +89,58 @@ export default function FlashcardTest() {
         loadTestFlashcards();
     }, [sessionId])
 
+    // Resets the timer when the currentFlashcard changes
+    useEffect(() => {
+        if (!currentFlashcard) return;
+
+        startTime.current = performance.now();
+        responseTime.current = null;
+    }, [currentFlashcard?.id]);
+
+    // Upload the test results
+    // TODO: also update the testFlashcard list
+    async function handleTestResult(result: boolean) {
+        if (!sessionId || !currentFlashcard || responseTime.current == null) return;
+
+        setIsUploadingResult(true);
+
+        const selectedFlashcardId = currentFlashcard.id;
+
+        const testResult : FlashcardTestResult = {
+            result: result,
+            response_time_ms: responseTime.current
+        }
+
+        try {
+            const response = await submitFlashcardTestResult(sessionId, selectedFlashcardId, testResult)
+
+            if (response === 1) {
+                // Updates the Test Flashcards with the result data, useful for result screen.
+                setTestFlashcards(previous =>
+                    previous.map(flashcard =>
+                        flashcard.id === selectedFlashcardId
+                            ? {
+                                ...flashcard,
+                                result: testResult.result ? 1 : 0,
+                                response_time_ms: testResult.response_time_ms
+                            }
+                            : flashcard
+                    )
+                );
+
+                if (selectedFlashcard === testFlashcards.length) {
+                    setAllAnswered(true);
+                } else {
+                    nextFlashcard();
+                }
+            }
+        } catch (error) {
+            console.error("Error whilst submitting flashcard test result " + error);
+        } finally {
+            setIsUploadingResult(false);
+        }
+    }
+
     return (
         <>
         <div className="page-container">
@@ -76,21 +148,22 @@ export default function FlashcardTest() {
                 <div className="navigation-links">
                     <NavLink to="/flashcards" className="back-link">
                         <ArrowLeft width={18} strokeWidth={1.75}/>
-                        All decks
+                        Quit test 
                     </NavLink>
                 </div>
 
+                { !allAnswered ? (
+                <>
                 <div className="header">
                     <div className="titles">
-                        <h2 className="title">TEST HEADER</h2>
+                        <h2 className="title">Test your knowledge</h2>
                     </div>
                 </div>
 
-                { flashcardCount > 0 ? (
-                <>
+                
                 <div className="deck-progress">
                     <div className="deck-progress-details">
-                        <p className="panel-subtitle">Test session</p>
+                        <p className="panel-subtitle">Your progress</p>
                         <p className="flashcard-count">{selectedFlashcard} of {flashcardCount}</p>
                     </div>
                     <div className="progress-bar">
@@ -112,22 +185,24 @@ export default function FlashcardTest() {
 
                     <div className="flashcard-bottom">
                         <RotateCcw width={15} strokeWidth={1.75} />
-                        <span onClick={flipFlashcard}>Click to flip</span>
+                        <span>Click to flip</span>
                     </div>
                 </div>
 
-                <div className="flashcard-navigation">
-                    <button onClick={prevFlashcard} disabled={ selectedFlashcard == 1 }>
-                        <ChevronLeft width={22} strokeWidth={2} />
+                <div className="flashcard-navigation answer-buttons">
+                    <button className="incorrect-button" onClick={() => handleTestResult(false)} disabled={!isFlipped || isUploadingResult}>
+                        <XCircle width={18} strokeWidth={1.75} />
+                        Incorrect
                     </button>
-                    <span>{selectedFlashcard} / {flashcardCount}</span>
-                    <button onClick={nextFlashcard} disabled={ selectedFlashcard == flashcardCount }>
-                        <ChevronRight width={22} strokeWidth={2} />
+
+                    <button className="correct-button" onClick={() => handleTestResult(true)} disabled={!isFlipped || isUploadingResult}>
+                        <CheckCircle2 width={18} strokeWidth={1.75} />
+                        Correct
                     </button>
                 </div>
                 </>
                  ) : (
-                    <p>No Flashcards in this deck.</p>
+                    <FlashcardTestResults />
                  )}
             </div>
         </div>

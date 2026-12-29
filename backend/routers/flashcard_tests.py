@@ -2,7 +2,7 @@ from fastapi import APIRouter, HTTPException, Request
 
 from services.generation import create_flashcards
 
-from models import FlashcardTestOptions
+from models import FlashcardTestOptions, FlashcardTestResult
 
 import uuid
 
@@ -48,6 +48,18 @@ async def flashcard_decks(request: Request, session_id: uuid.UUID):
         raise HTTPException(status_code=404, detail='Session does not exist')
 
     return flashcard_test_items
+
+# Adds a flashcard test result
+@flashcard_tests_router.patch('/flashcard-test/{session_id}/flashcards/{flashcard_id}')
+async def submit_flashcard_test_result(session_id: uuid.UUID, flashcard_id: int, result: FlashcardTestResult, request: Request):
+    db = request.app.state.db
+
+    updated_rows = db.submit_flashcard_test_result(str(session_id), flashcard_id, result)
+
+    if (updated_rows == 0):
+        raise HTTPException(status_code=404, detail='Flashcard does not exist')
+
+    return updated_rows
 
 # # Gets flashcard decks
 # @flashcard_router.get('/all-flashcard-decks',)
