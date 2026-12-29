@@ -446,7 +446,7 @@ class Database:
 
         return self.query_database(query, params, 'Get flashcard test item', method='select_multiple')
 
-    # Adds a flashcard test result
+    # Adds a flashcard test result and closes session if complete
     def submit_flashcard_test_result(self, session_id, flashcard_id, result: FlashcardTestResult):
         params = (result.result, result.response_time_ms, session_id, flashcard_id)
 
@@ -457,9 +457,49 @@ class Database:
             WHERE session_id = ? AND flashcard_id = ? AND result IS NULL
         """
 
-        return self.query_database(query, params, 'Add flashcard test result', method='update')
+        # Finishes the session if all flashcards answered
+        complete_session = """
+            UPDATE flashcard_test_sessions
+            SET completed_at = CURRENT_TIMESTAMP
+            WHERE id = ?
+            AND completed_at IS NULL
+            AND NOT EXISTS (
+                SELECT 1
+                FROM flashcard_test_item
+                WHERE session_id = ?
+                AND result IS NULL
+            )
+        """
 
+        connection = self.connect()
+        
+        try:
+            cursor = connection.cursor()
 
+            # Adds a flashcard result
+            cursor.execute(query, params)
+
+            updated_rows = cursor.rowcount
+
+            if updated_rows == 0:
+                connection.rollback()
+                return 0
+
+            # Complete the session if no unanswered flashcards remain
+            cursor.execute(complete_session, (session_id, session_id))
+
+            connection.commit()
+
+            return updated_rows
+
+        except sqlite3.Error as e:
+            connection.rollback()
+            print(f"Error committing changes to the database: {e}")
+            raise
+
+        finally:
+            connection.close()
+            
     # Creates the tables needed for the application
     def create_tables(self):
         connection = self.connect()

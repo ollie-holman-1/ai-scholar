@@ -98,7 +98,6 @@ export default function FlashcardTest() {
     }, [currentFlashcard?.id]);
 
     // Upload the test results
-    // TODO: also update the testFlashcard list
     async function handleTestResult(result: boolean) {
         if (!sessionId || !currentFlashcard || responseTime.current == null) return;
 
@@ -128,6 +127,7 @@ export default function FlashcardTest() {
                     )
                 );
 
+                // Checks if all questions are completed
                 if (selectedFlashcard === testFlashcards.length) {
                     setAllAnswered(true);
                 } else {
@@ -202,7 +202,7 @@ export default function FlashcardTest() {
                 </div>
                 </>
                  ) : (
-                    <FlashcardTestResults />
+                    <FlashcardTestResults testFlashcards={testFlashcards}/>
                  )}
             </div>
         </div>

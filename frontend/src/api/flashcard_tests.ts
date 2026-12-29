@@ -35,6 +35,13 @@ export function submitFlashcardTestResult(session_id: string, flashcard_id: numb
     return apiRequest<number>(endpoint, options);
 }
 
+// export function completeFlashcardTestResult(session_id: string) {
+//     const endpoint = `/flashcard-test/${session_id}`;
+//     const options = { method: "PATCH "};
+
+//     return apiRequest<number>(endpoint, options);
+// }
+
 // export function createFlashcardDeck(name: string) {
 //     const deckName = encodeURIComponent(name.trim());
 
