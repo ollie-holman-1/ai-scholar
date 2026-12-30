@@ -541,7 +541,7 @@ class Database:
 
             CREATE TABLE IF NOT EXISTS flashcard_deck (
                 id INTEGER PRIMARY KEY AUTOINCREMENT,
-                name TEXT NOT NULL COLLATE NOCASE UNIQUE,
+                name TEXT NOT NULL COLLATE NOCASE UNIQUE CHECK (length(trim(name)) > 0),
                 created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
             );
 
