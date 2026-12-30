@@ -4,7 +4,7 @@ import { useState } from 'react';
 
 import { editFlashcard } from '../../api/flashcards';
 
-import '../../styles/components/Modal.css';
+import Modal from '../Modal';
 
 
 export default function EditFlashcardModal({editFlashcardModal, refreshStudyDeck, currentFlashcard } : {editFlashcardModal: RefObject<HTMLDialogElement | null>, refreshStudyDeck: () => Promise<void>, currentFlashcard: Flashcard | undefined}) {
@@ -65,51 +65,37 @@ export default function EditFlashcardModal({editFlashcardModal, refreshStudyDeck
     }
 
     return (
-        <dialog className="modal" ref={editFlashcardModal}>
-            <div className="modal-content">
-                <div className="modal-top">
-                    <h3 className="modal-title">Edit flashcard</h3>
-                    <div className="modal-close-icon" onClick={() => {editFlashcardModal?.current?.close()}}></div>
-                </div>
-
-                <div className="modal-middle">
-                    <p className="modal-text">Update the question or answer of your flashcard.</p>
-
-                    <div className="modal-input">
-                        <form onSubmit={handleEditFlashcard}>
-                            <fieldset disabled={isEditing}>
-                                <div className="form-section">
-                                    <label>Question</label>
-                                    <textarea name="flashcardQuestion" defaultValue={currentFlashcard?.question}></textarea>
-                                </div>
-
-                                <div className="form-section">
-                                    <label>Answer</label>
-                                    <textarea name="flashcardAnswer" defaultValue={currentFlashcard?.answer}></textarea>
-                                </div>
-
-                                { error && (
-                                <div className="modal-error" role="alert">
-                                    <div className="modal-error-icon"></div>
-                                    <div className="modal-error-text">
-                                        { error }
-                                    </div>
-                                </div>
-                                )}
-
-                                <div className="modal-action-buttons">
-                                    <button type="button" className="action-button cancel-button" onClick={() => {editFlashcardModal?.current?.close()}}>Cancel</button>
-                                    <button type="submit" className="action-button">
-                                        {isEditing ? "Saving..." : "Save changes"}
-                                    </button>
-                                </div>
-                            </fieldset>
-                            
-                        </form>
+        <Modal modalRef={editFlashcardModal} title="Edit flashcard" text="Update the question or answer of your flashcard">
+            <form onSubmit={handleEditFlashcard}>
+                <fieldset disabled={isEditing}>
+                    <div className="form-section">
+                        <label>Question</label>
+                        <textarea name="flashcardQuestion" defaultValue={currentFlashcard?.question}></textarea>
                     </div>
-                </div>
-            </div>
-            
-        </dialog>
+
+                    <div className="form-section">
+                        <label>Answer</label>
+                        <textarea name="flashcardAnswer" defaultValue={currentFlashcard?.answer}></textarea>
+                    </div>
+
+                    { error && (
+                    <div className="modal-error" role="alert">
+                        <div className="modal-error-icon"></div>
+                        <div className="modal-error-text">
+                            { error }
+                        </div>
+                    </div>
+                    )}
+
+                    <div className="modal-action-buttons">
+                        <button type="button" className="action-button cancel-button" onClick={() => {editFlashcardModal?.current?.close()}}>Cancel</button>
+                        <button type="submit" className="action-button">
+                            {isEditing ? "Saving..." : "Save changes"}
+                        </button>
+                    </div>
+                </fieldset>
+                
+            </form>
+        </Modal>
     )
 }

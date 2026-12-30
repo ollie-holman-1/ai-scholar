@@ -12,7 +12,7 @@ import { getFlashcardDecks } from '../../api/flashcards';
 
 import { X } from 'lucide-react';
 
-import '../../styles/components/Modal.css';
+import Modal from '../Modal';
 
 
 export default function CreateFlashcardTestModal({ref, initialDeckId} : {ref: RefObject<HTMLDialogElement | null>, initialDeckId?: number}) {
@@ -35,46 +35,6 @@ export default function CreateFlashcardTestModal({ref, initialDeckId} : {ref: Re
     const [error, setError] = useState<string | null>(null);
 
     const navigate = useNavigate();
-
-    // async function beginGenerateFlashcards(event: SubmitEvent<HTMLFormElement>) {
-    //     event.preventDefault();
-
-    //     const form = event.currentTarget;
-    //     const formData = new FormData(form);
-
-    //     const deckId = Number(formData.get("deckId"));
-    //     const documentId = selectedPdf?.document.id;
-    //     const pageNumber = selectedPdf?.pageNumber;
-    //     const maxFlashcards = Number(formData.get("maxFlashcards"));
-
-    //     if (
-    //         !documentId ||
-    //         !pageNumber ||
-    //         !Number.isInteger(deckId) ||
-    //         deckId <= 0 ||
-    //         !Number.isInteger(maxFlashcards) ||
-    //         maxFlashcards <= 0
-    //     ) {
-    //         setIsGenerating(false);
-    //         setError('Please enter valid values.');
-    //         return;
-    //     }
-
-    //     setIsGenerating(true);
-    //     setError(null);
-
-    //     try {
-    //         await generateFlashcards(deckId, documentId, pageNumber, maxFlashcards);
-
-    //         form.reset();
-    //         ref?.current?.close()
-    //     } catch (error) {
-    //         setError("Unable to generate flashcards. Please try again.");
-    //         console.error(error);
-    //     } finally {
-    //         setIsGenerating(false);
-    //     }
-    // }
 
     async function refreshFlashcardDecks() {
         const data = await getFlashcardDecks();
@@ -147,70 +107,54 @@ export default function CreateFlashcardTestModal({ref, initialDeckId} : {ref: Re
     }
 
     return (
-        <dialog className="modal" ref={ref}>
-            <div className="modal-content">
-                <div className="modal-top">
-                    <h3 className="modal-title">Test yourself</h3>
-                    <div className="modal-close-icon icon" onClick={() => {ref?.current?.close()}}>
-                        <X width={16} strokeWidth={1.75}/>
+        <Modal modalRef={ref} title="Test yourself" text="Test yourself from a selection of random flashcards">
+            <form onSubmit={handleCreateFlashcardTest}>
+                <fieldset disabled={isCreating}>
+                    <div className="form-section">
+                        <label>Select Decks</label>
+                        <select name="deckId" defaultValue="" required onChange={(event) => selectFlashcardDeck(event)}>
+                            <option disabled={true} value="">Select a flashcard deck</option>
+                            { flashcardDecks?.map((deck) => {
+                                return <option disabled={selectedFlashcardIds.includes(deck.id)} key={deck.id} value={deck.id}>{deck.name}</option>
+                            })}
+                        </select>
+
+                        <div className="selected-decks">
+                            { selectedFlashcardIds.map((selectedDeckId) => {
+                                return <div className="selected-deck" key={selectedDeckId}>
+                                            <X onClick={() => deselectDeck(selectedDeckId)} className="remove" width={12} strokeWidth={1} />
+
+                                            { flashcardDecks?.find(deck => deck.id == selectedDeckId)?.name }
+                                        </div>
+                            })}
+                        </div>
+
+                        <label className="section-detail">Please select the decks you would like to choose questions from. Leave blank for all.</label>
                     </div>
-                </div>
 
-                <div className="modal-middle">
-                    <p className="modal-text">Test yourself from a selection of random flashcards</p>
-                   
-                    <div className="modal-input">
-                        <form onSubmit={handleCreateFlashcardTest}>
-                            <fieldset disabled={isCreating}>
-                                <div className="form-section">
-                                    <label>Select Decks</label>
-                                    <select name="deckId" defaultValue="" required onChange={(event) => selectFlashcardDeck(event)}>
-                                        <option disabled={true} value="">Select a flashcard deck</option>
-                                        { flashcardDecks?.map((deck) => {
-                                            return <option disabled={selectedFlashcardIds.includes(deck.id)} key={deck.id} value={deck.id}>{deck.name}</option>
-                                        })}
-                                    </select>
-
-                                    <div className="selected-decks">
-                                        { selectedFlashcardIds.map((selectedDeckId) => {
-                                            return <div className="selected-deck" key={selectedDeckId}>
-                                                        <X onClick={() => deselectDeck(selectedDeckId)} className="remove" width={12} strokeWidth={1} />
-
-                                                        { flashcardDecks?.find(deck => deck.id == selectedDeckId)?.name }
-                                                    </div>
-                                        })}
-                                    </div>
-
-                                    <label className="section-detail">Please select the decks you would like to choose questions from. Leave blank for all.</label>
-                                </div>
-
-                                <div className="form-section">
-                                    <label>Number of Questions</label>
-                                    <input type="number" min={1} name="questionCount" placeholder="e.g 15" required />
-                                    <label className="section-detail">Please choose the number of questions you would like.</label>
-                                </div>
-
-                                { error && (
-                                <div className="modal-error" role="alert">
-                                    <div className="modal-error-icon"></div>
-                                    <div className="modal-error-text">
-                                        { error }
-                                    </div>
-                                </div>
-                                )}
-                                   
-                                <div className="modal-action-buttons">
-                                    <button type="button" className="action-button cancel-button" onClick={() => {ref?.current?.close()}}>Cancel</button>
-                                    <button type="submit" className="action-button" disabled={isCreating}>
-                                        {isCreating ? "Waiting..." : "Start test"}
-                                    </button>
-                                </div>
-                            </fieldset>
-                        </form>
+                    <div className="form-section">
+                        <label>Number of Questions</label>
+                        <input type="number" min={1} name="questionCount" placeholder="e.g 15" required />
+                        <label className="section-detail">Please choose the number of questions you would like.</label>
                     </div>
-                </div>
-            </div>
-            
-        </dialog>
+
+                    { error && (
+                    <div className="modal-error" role="alert">
+                        <div className="modal-error-icon"></div>
+                        <div className="modal-error-text">
+                            { error }
+                        </div>
+                    </div>
+                    )}
+                        
+                    <div className="modal-action-buttons">
+                        <button type="button" className="action-button cancel-button" onClick={() => {ref?.current?.close()}}>Cancel</button>
+                        <button type="submit" className="action-button" disabled={isCreating}>
+                            {isCreating ? "Waiting..." : "Start test"}
+                        </button>
+                    </div>
+                </fieldset>
+            </form>
+        </Modal>
     )
 }

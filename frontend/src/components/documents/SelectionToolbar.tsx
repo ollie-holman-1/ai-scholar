@@ -1,6 +1,3 @@
-import { generateClarification } from "../../api/clarification"
-import type { DocumentSelection } from "../../types"
-
 import '../../styles/components/documents/SelectionToolbar.css';
 
 type TextSelection = {
@@ -8,7 +5,7 @@ type TextSelection = {
     coordinates: DOMRect
 }
 
-export default function SelectionToolbar( { textSelection, selectedDocument, onClarify }: { textSelection : TextSelection, selectedDocument: DocumentSelection | null, onClarify: (text: string) => void }) {
+export default function SelectionToolbar( { textSelection, onClarify }: { textSelection : TextSelection, onClarify: (text: string) => void }) {
     const leftPos = textSelection.coordinates.x + (textSelection.coordinates.width / 2)
 
     function beginGenerateClarification() {

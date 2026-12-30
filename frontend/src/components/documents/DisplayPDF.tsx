@@ -113,7 +113,7 @@ export default function DisplayPDF({selectedPdf, onNumberChange, onClarify}: {se
         <>
 
         {textSelection && (
-            <SelectionToolbar selectedDocument={selectedPdf} textSelection={textSelection} onClarify={onClarify} />
+            <SelectionToolbar textSelection={textSelection} onClarify={onClarify} />
         )}
 
         {selectedPdf ? (

@@ -2,7 +2,7 @@ import type { RefObject, SubmitEvent } from 'react';
 import { useState } from 'react';
 import { createFlashcardDeck } from '../../api/flashcards';
 
-import '../../styles/components/Modal.css';
+import Modal from '../Modal';
 
 export default function CreateDeckModal({createDeckModal, refreshFlashcardDecks} : {createDeckModal: RefObject<HTMLDialogElement | null>, refreshFlashcardDecks: () => Promise<void>}) {
     
@@ -40,46 +40,32 @@ export default function CreateDeckModal({createDeckModal, refreshFlashcardDecks}
     }
 
     return (
-        <dialog className="modal" ref={createDeckModal}>
-            <div className="modal-content">
-                <div className="modal-top">
-                    <h3 className="modal-title">Create a new deck</h3>
-                    <div className="modal-close-icon" onClick={() => {createDeckModal?.current?.close()}}></div>
-                </div>
-
-                <div className="modal-middle">
-                    <p className="modal-text">Organise your flashcards into a revision deck.</p>
-
-                    <div className="modal-input">
-                        <form onSubmit={createDeck}>
-                            <fieldset disabled={isCreating}>
-                                <div className="form-section">
-                                    <label>Deck Name</label>
-                                    <input name="deckName" placeholder="e.g Linear Algebra" />
-                                </div>
-
-                                { error && (
-                                <div className="modal-error" role="alert">
-                                    <div className="modal-error-icon"></div>
-                                    <div className="modal-error-text">
-                                        { error }
-                                    </div>
-                                </div>
-                                )}
-
-                                <div className="modal-action-buttons">
-                                    <button type="button" className="action-button cancel-button" onClick={() => {createDeckModal?.current?.close()}}>Cancel</button>
-                                    <button type="submit" className="action-button">
-                                        {isCreating ? "Creating..." : "Create Deck"}
-                                    </button>
-                                </div>
-                            </fieldset>
-                            
-                        </form>
+        <Modal modalRef={createDeckModal} title="Create a new deck" text="Organise your flashcards into a revision deck.">
+            <form onSubmit={createDeck}>
+                <fieldset disabled={isCreating}>
+                    <div className="form-section">
+                        <label>Deck Name</label>
+                        <input name="deckName" placeholder="e.g Linear Algebra" />
                     </div>
-                </div>
-            </div>
-            
-        </dialog>
+
+                    { error && (
+                    <div className="modal-error" role="alert">
+                        <div className="modal-error-icon"></div>
+                        <div className="modal-error-text">
+                            { error }
+                        </div>
+                    </div>
+                    )}
+
+                    <div className="modal-action-buttons">
+                        <button type="button" className="action-button cancel-button" onClick={() => {createDeckModal?.current?.close()}}>Cancel</button>
+                        <button type="submit" className="action-button">
+                            {isCreating ? "Creating..." : "Create Deck"}
+                        </button>
+                    </div>
+                </fieldset>
+                
+            </form>
+        </Modal>
     )
 }

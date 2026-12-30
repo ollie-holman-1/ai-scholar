@@ -4,12 +4,12 @@
 import type { RefObject, SubmitEvent } from 'react';
 import { useEffect, useState } from 'react';
 
-import '../../styles/components/Modal.css';
+import Modal from '../Modal';
 
 import type { FlashcardDeck, DocumentSelection } from '../../types';
 import { generateFlashcards, getFlashcardDecks } from '../../api/flashcards';
 
-import { FileText, X } from 'lucide-react';
+import { FileText } from 'lucide-react';
 
 
 export default function GenerateFlashcardModal({ref, selectedPdf} : {ref: RefObject<HTMLDialogElement | null>, selectedPdf: DocumentSelection | null}) {
@@ -69,71 +69,55 @@ export default function GenerateFlashcardModal({ref, selectedPdf} : {ref: RefObj
     }, []);
 
     return (
-        <dialog className="modal" ref={ref}>
-            <div className="modal-content">
-                <div className="modal-top">
-                    <h3 className="modal-title">Generate flashcards</h3>
-                    <div className="modal-close-icon icon" onClick={() => {ref?.current?.close()}}>
-                        <X width={16} strokeWidth={1.75}/>
+        <Modal modalRef={ref} title="Generate flashcards" text="Generate revision material from your document.">
+            <form onSubmit={beginGenerateFlashcards}>
+                <fieldset disabled={isGenerating}>
+                    <div className="form-section">
+                        <label>Source Material</label>
+                        <div className="selected-page">
+                            <div className="selected-page-icon">
+                                <FileText width={18} strokeWidth={1.75}/>
+                            </div>
+                            <div className="selected-page-details">
+                                <span className="selected-page-title">{selectedPdf?.document.name}</span>
+                                <span className="selected-page-number">Current Page - Page {selectedPdf?.pageNumber}</span>
+                            </div>
+                        </div>
                     </div>
-                </div>
 
-                <div className="modal-middle">
-                    <p className="modal-text">Generate revision material from your document.</p>
-                   
-                    <div className="modal-input">
-                        <form onSubmit={beginGenerateFlashcards}>
-                            <fieldset disabled={isGenerating}>
-                                <div className="form-section">
-                                    <label>Source Material</label>
-                                    <div className="selected-page">
-                                        <div className="selected-page-icon">
-                                            <FileText width={18} strokeWidth={1.75}/>
-                                        </div>
-                                        <div className="selected-page-details">
-                                            <span className="selected-page-title">{selectedPdf?.document.name}</span>
-                                            <span className="selected-page-number">Current Page - Page {selectedPdf?.pageNumber}</span>
-                                        </div>
-                                    </div>
-                                </div>
-
-                                <div className="form-section">
-                                    <label>Destination Deck</label>
-                                    <select name="deckId" defaultValue="" required>
-                                        <option disabled>Select a flashcard deck</option>
-                                        { flashcardDecks?.map((deck) => {
-                                            return <option key={deck.id} value={deck.id}>{deck.name}</option>
-                                        })}
-                                    </select>
-                                </div>
-
-                                <div className="form-section">
-                                    <label>Maximum Flashcards</label>
-                                    <input type="number" min={1} name="maxFlashcards" placeholder="e.g 5" required />
-                                    <label className="section-detail">AI may generate fewer cards depending on the content.</label>
-                                </div>
-
-                                { error && (
-                                <div className="modal-error" role="alert">
-                                    <div className="modal-error-icon"></div>
-                                    <div className="modal-error-text">
-                                        { error }
-                                    </div>
-                                </div>
-                                )}
-                                   
-                                <div className="modal-action-buttons">
-                                    <button type="button" className="action-button cancel-button" onClick={() => {ref?.current?.close()}}>Cancel</button>
-                                    <button type="submit" className="action-button" disabled={isGenerating}>
-                                        {isGenerating ? "Generating..." : "Generate"}
-                                    </button>
-                                </div>
-                            </fieldset>
-                        </form>
+                    <div className="form-section">
+                        <label>Destination Deck</label>
+                        <select name="deckId" defaultValue="" required>
+                            <option disabled>Select a flashcard deck</option>
+                            { flashcardDecks?.map((deck) => {
+                                return <option key={deck.id} value={deck.id}>{deck.name}</option>
+                            })}
+                        </select>
                     </div>
-                </div>
-            </div>
-            
-        </dialog>
+
+                    <div className="form-section">
+                        <label>Maximum Flashcards</label>
+                        <input type="number" min={1} name="maxFlashcards" placeholder="e.g 5" required />
+                        <label className="section-detail">AI may generate fewer cards depending on the content.</label>
+                    </div>
+
+                    { error && (
+                    <div className="modal-error" role="alert">
+                        <div className="modal-error-icon"></div>
+                        <div className="modal-error-text">
+                            { error }
+                        </div>
+                    </div>
+                    )}
+                        
+                    <div className="modal-action-buttons">
+                        <button type="button" className="action-button cancel-button" onClick={() => {ref?.current?.close()}}>Cancel</button>
+                        <button type="submit" className="action-button" disabled={isGenerating}>
+                            {isGenerating ? "Generating..." : "Generate"}
+                        </button>
+                    </div>
+                </fieldset>
+            </form>
+        </Modal>
     )
 }
