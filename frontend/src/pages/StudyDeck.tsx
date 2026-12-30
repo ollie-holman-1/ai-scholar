@@ -1,7 +1,4 @@
-// TODO:
-// Begin refactor
 
-;
 import '../styles/pages/StudyDeck.css';
 
 import { useParams, NavLink } from 'react-router';
@@ -12,14 +9,9 @@ import type { StudyDeck } from '../types.ts';
 
 import EditFlashcardModal from '../components/flashcards/EditFlashcardModal.tsx';
 import CreateFlashcardTestModal from '../components/flashcards/CreateFlashcardTestModal.tsx';
+import Flashcard from '../components/flashcards/Flashcard.tsx';
 
-import { ArrowLeft, PlayCircle, Shuffle, RotateCcw, ChevronLeft, ChevronRight, Trash, Pencil } from 'lucide-react';
-
-// Important markdown and latex libraries
-import Markdown from 'react-markdown';
-import rehypeKatex from 'rehype-katex'
-import remarkMath from 'remark-math';
-import 'katex/dist/katex.min.css';
+import { ArrowLeft, PlayCircle, Shuffle, ChevronLeft, ChevronRight, Trash, Pencil } from 'lucide-react';
 
 export default function StudyDeck() {
     const deckId = useParams().deckId;
@@ -36,10 +28,6 @@ export default function StudyDeck() {
     // Edit flashcard modal
     const editFlashcardModal = useRef<HTMLDialogElement>(null);
     const createFlashcardTestModal = useRef<HTMLDialogElement>(null);
-
-    const flashcardText = isFlipped
-        ? currentFlashcard?.answer
-        : currentFlashcard?.question;
 
     function prevFlashcard() {
         if ((selectedFlashcard) > 1) {
@@ -132,6 +120,8 @@ export default function StudyDeck() {
         <CreateFlashcardTestModal ref={createFlashcardTestModal} initialDeckId={studyDeck?.id}/>
         <EditFlashcardModal editFlashcardModal={editFlashcardModal} refreshStudyDeck={loadStudyDeck} currentFlashcard={currentFlashcard} />
 
+        
+
         <div className="page-container">
             <div className="content">
                 <div className="navigation-links">
@@ -171,32 +161,16 @@ export default function StudyDeck() {
                     </div>
                 </div>
 
-                <div className="flashcard" onClick={flipFlashcard}>
-                    <div className="flashcard-top">
-                        <span>{isFlipped ? "ANSWER" : "QUESTION"}</span>
-
-                        <div className="flashcard-options">
-                            <button onClick={(event) => handleDeleteFlashcard(event)}>
-                                <Trash width={22} strokeWidth={.75} />
-                            </button>
-                            <button onClick={(event) => handleEditFlashcard(event)}>
-                                <Pencil width={22} strokeWidth={.75} />
-                            </button>
-                        </div>
-                        
-                    </div>
-
-                    <div className="flashcard-middle">
-                        <Markdown remarkPlugins={[remarkMath]} rehypePlugins={[rehypeKatex]}>
-                            { flashcardText }
-                        </Markdown>
-                    </div>
-
-                    <div className="flashcard-bottom">
-                        <RotateCcw width={15} strokeWidth={1.75} />
-                        <span onClick={flipFlashcard}>Click to flip</span>
-                    </div>
-                </div>
+                <Flashcard flashcard={currentFlashcard} isFlipped={isFlipped} onFlip={flipFlashcard}>
+                    <div className="flashcard-options">
+                        <button onClick={handleDeleteFlashcard}>
+                            <Trash width={22} strokeWidth={.75} />
+                        </button>
+                        <button onClick={handleEditFlashcard}>
+                            <Pencil width={22} strokeWidth={.75} />
+                        </button>
+                    </div> 
+                </Flashcard>
 
                 <div className="flashcard-navigation">
                     <button onClick={prevFlashcard} disabled={ selectedFlashcard == 1 }>

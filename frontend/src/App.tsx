@@ -1,14 +1,12 @@
-// import './App.css'
-
 import { Routes, Route} from "react-router";
 
 import { Navigation } from './components/Navigation.tsx';
 
+// Components 
 import Documents from './pages/Documents.tsx';
 import Flashcards from './pages/Flashcards.tsx';
 import StudyDeck from './pages/StudyDeck.tsx';
 import FlashcardTest from './pages/FlashcardTest.tsx'
-
 
 // Entry point of application
 function App() {

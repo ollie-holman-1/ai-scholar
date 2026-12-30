@@ -1,3 +1,5 @@
+// Contains custom types for data validation 
+
 // Documents 
 
 export type Document = {

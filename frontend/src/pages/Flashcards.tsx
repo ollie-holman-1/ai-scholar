@@ -90,9 +90,6 @@ function Flashcards() {
           <span className="secondary-text">YOUR DECKS</span>
 
           <div className="flashcard-deck-grid">
-            {/* {flashcardDecks?.map((fDeck: any) => {
-              return <DeckCard key={fDeck.id} deck={fDeck} deleteFlashcard={deleteFlashcard} renameDeckModal={renameDeckModal} setSelectedDeck={setSelectedDeck} />
-            })} */}
             {flashcardDecks?.filter((deck) => {
               return deck.name.toLowerCase().includes(deckSearchField.toLowerCase())
             }).map((deck) => {

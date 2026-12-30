@@ -1,7 +1,3 @@
-// TODO:
-// Fix markdown/latex styling and content glitches
-
-;
 
 import { useParams, NavLink } from 'react-router';
 import { useState, useEffect, useRef } from 'react';
@@ -9,13 +5,9 @@ import { useState, useEffect, useRef } from 'react';
 import { getFlashcardTest, submitFlashcardTestResult } from '../api/flashcard_tests.ts';
 import type { TestFlashcard, FlashcardTestResult } from '../types.ts';
 
-import { ArrowLeft, RotateCcw, CheckCircle2, XCircle } from 'lucide-react';
+import { ArrowLeft, CheckCircle2, XCircle } from 'lucide-react';
 
-// Important markdown and latex libraries
-import Markdown from 'react-markdown';
-import rehypeKatex from 'rehype-katex'
-import remarkMath from 'remark-math';
-import 'katex/dist/katex.min.css';
+import Flashcard from '../components/flashcards/Flashcard.tsx';
 import FlashcardTestResults from '../components/flashcards/FlashcardTestResults.tsx';
 
 export default function FlashcardTest() {
@@ -36,11 +28,6 @@ export default function FlashcardTest() {
     const flashcardCount = testFlashcards.length;
     const currentFlashcard = testFlashcards[selectedFlashcard - 1];
     const progress = flashcardCount > 0 ? (selectedFlashcard / flashcardCount) * 100 : 0
-
-    // Flashcard Settings
-    const flashcardText = isFlipped
-        ? currentFlashcard?.answer
-        : currentFlashcard?.question;
 
     function nextFlashcard() {
         if ((selectedFlashcard) < flashcardCount) {
@@ -171,23 +158,7 @@ export default function FlashcardTest() {
                     </div>
                 </div>
 
-                <div className="flashcard" onClick={flipFlashcard}>
-                    <div className="flashcard-top">
-                        <span>{isFlipped ? "ANSWER" : "QUESTION"}</span>
-                        
-                    </div>
-
-                    <div className="flashcard-middle">
-                        <Markdown remarkPlugins={[remarkMath]} rehypePlugins={[rehypeKatex]}>
-                            { flashcardText }
-                        </Markdown>
-                    </div>
-
-                    <div className="flashcard-bottom">
-                        <RotateCcw width={15} strokeWidth={1.75} />
-                        <span>Click to flip</span>
-                    </div>
-                </div>
+                <Flashcard flashcard={currentFlashcard} isFlipped={isFlipped} onFlip={flipFlashcard}  />
 
                 <div className="flashcard-navigation answer-buttons">
                     <button className="incorrect-button" onClick={() => handleTestResult(false)} disabled={!isFlipped || isUploadingResult}>
