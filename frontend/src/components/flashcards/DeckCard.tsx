@@ -1,5 +1,7 @@
 import type { FlashcardDeck } from '../../types';
 
+import '../../styles/components/flashcards/DeckCard.css';
+
 import { NavLink } from 'react-router';
 
 import type { Dispatch } from 'react';

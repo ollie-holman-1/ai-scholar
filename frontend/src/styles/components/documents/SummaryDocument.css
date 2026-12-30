@@ -1,0 +1,33 @@
+.summary-container {
+  background: var(--gray-background);
+    border: 1px solid var(--border-colour);
+    border-radius: 4px;
+    padding: 20px;
+    font-size: 14px;
+    line-height: 1.65;
+    overflow-wrap: break-word;
+}
+
+.summary-container > :first-child {
+  margin-top: 0;
+}
+
+.summary-container > :last-child {
+  margin-bottom: 0;
+}
+
+.summary-container h1 {
+    font-size: 20px;
+}
+
+.summary-container h2 {
+    font-size: 18px;
+}
+
+.summary-container li {
+    margin-bottom: 10px;
+}
+
+.summary-container .katex-display {
+    overflow-x: auto;
+}

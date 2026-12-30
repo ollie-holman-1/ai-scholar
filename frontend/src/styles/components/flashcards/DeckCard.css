@@ -1,0 +1,135 @@
+.deck {
+  background: white;
+  border: 1px solid var(--border-colour);
+  border-radius: 5px;
+  padding: 15px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding-bottom: 0;
+}
+
+.deck > .deck-top {
+  display: flex;
+  flex-direction: row;
+  width: 100%;
+}
+
+.deck-top > .deck-icon {
+  width: 40px;
+  height: 40px;
+  background: #EEEBFA;
+  color: #493EAE;
+  border-radius: 8px;
+}
+
+.deck-top > .deck-options {
+  position: relative;
+  margin-left: auto;
+  width: 30px;
+  height: 30px;
+  color: #898383;
+  border-radius: 8px;
+  transition: 0.2s color ease-in-out;
+}
+
+.deck-top > .deck-options:hover {
+  cursor: pointer;
+  color: #756f6f;
+}
+
+.deck-options-menu {
+    position: absolute;
+    top: calc(100% + 6px);
+    right: 0;
+    z-index: 10;
+    width: 120px;
+    background: white;
+    border: 1px solid var(--border-colour);
+    border-radius: 8px;
+    padding: 4px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.deck-option {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 10px;
+    width: 100%;
+    padding: 10px 12px;
+    background: transparent;
+    border: none;
+    border-radius: 5px;
+    color: #333333;
+    font-size: 13px;
+    font-weight: 400;
+    cursor: pointer;
+    text-align: left;
+    transition: background-color 0.15s ease;
+}
+
+.deck-option:hover {
+    background-color: #F3F3F5;
+}
+
+.deck-option.delete {
+    color: #B91C1C;
+}
+
+.deck-option.delete:hover {
+    background-color: #FEF2F2;
+}
+
+.deck-option svg {
+    flex-shrink: 0;
+}
+
+.deck-middle {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.deck-middle > p {
+  margin: 0;
+}
+
+.deck-middle > .deck-title {
+  font-weight: medium;
+  font-size: 18px;
+}
+
+.deck-middle > .deck-subtitle {
+  color: var(--secondary-text);
+}
+
+.deck-bottom {
+  border-top: 1px solid var(--border-colour);
+  color: #493EAE;
+}
+
+.deck-bottom .deck-actions {
+  height: 70px;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 10px;
+}
+
+.deck-actions > .open-icon {
+  margin-left: auto;
+}
+
+.deck-actions > span {
+  font-size: 14px;
+}
+
+.deck-bottom a {
+  text-decoration: none;
+  color: #493EAE;
+}

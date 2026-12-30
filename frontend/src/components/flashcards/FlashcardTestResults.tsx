@@ -1,6 +1,8 @@
 import { NavLink } from 'react-router';
 import { ArrowLeft, CheckCircle2, XCircle, Trophy, Clock, Timer } from 'lucide-react';
 
+import '../../styles/components/flashcards/FlashcardTestResults.css';
+
 import type { TestFlashcard } from '../../types';
 
 // Important markdown and latex libraries

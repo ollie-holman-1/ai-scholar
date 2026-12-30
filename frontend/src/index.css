@@ -1,17 +1,17 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
-
+/* @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+ */
 
 /* Main */
 
-:root {
+/* :root {
   --gray-background: #f8f9fa;
   --border-colour: #e5e7eb;
   --input-border-colour: #cacbcf;
   --input-border-colour-focus: #afb0b4;
   --secondary-text: #898383;
-}
+} */
 
-* {
+/* * {
     box-sizing: border-box;
 }
 
@@ -29,19 +29,11 @@ fieldset {
   padding: 0;
   margin: 0;
   min-width: 0;
-}
+} */
 
 /* App.tsx */
 
-
-
-.page-container {
-  display: flex;
-  flex-direction: column;
-  background: #fafafa;
-}
-
-.panel-container {
+/* .panel-container {
   display: flex;
   flex-direction: row;
 }
@@ -133,11 +125,11 @@ fieldset {
 .assistant-tabs > .tab {
   padding: 0 10px;
   background: transparent;
-}
+} */
 
 /* UploadPDF.tsx */
 
-.upload-pdf-container > button {
+/* .upload-pdf-container > button {
   width: 100%;
 }
 
@@ -179,10 +171,10 @@ fieldset {
 
 #selected-document > .selected-page-details > .selected-page-title {
   font-weight: normal;
-}
+} */
 
 /* GetPDFs.tsx */
-
+/* 
 .document {
   display: flex;
   align-items: center;
@@ -236,11 +228,11 @@ fieldset {
   min-width: 0;
   text-align: left;
   cursor: pointer;
-}
+} */
 
 /* DisplayPDF.tsx */
 
-.pdf-container {
+/* .pdf-container {
   display: flex;
   flex-direction: column;
   padding: 15px;
@@ -259,11 +251,11 @@ fieldset {
   width: 100%;
   margin-top: 10px;
   border-radius: 4px;
-}
+} */
 
 /* SummaryPDF.tsx */ 
 
-.assistant-tabs {
+/* .assistant-tabs {
   display: flex;
   flex-direction: row; 
   gap: 5px;
@@ -292,9 +284,9 @@ fieldset {
 .assistant-tabs > .tab.active {
   background: #FFFFFF;
   color: #493EAE;
-}
+} */
 
-.summary-container {
+/* .summary-container {
   background: var(--gray-background);
     border: 1px solid var(--border-colour);
     border-radius: 4px;
@@ -326,11 +318,11 @@ fieldset {
 
 .summary-container .katex-display {
     overflow-x: auto;
-}
+} */
 
 /* flashcard.tsx  */
 
-.content {
+/* .content {
   padding: 28px;
   min-height: 100dvh;
   display: flex;
@@ -357,9 +349,9 @@ fieldset {
 
 .header > .actions {
   margin-left: auto;
-}
+} */
 
-.action-button {
+/* .action-button {
   padding: 15px 12px;
   border-radius: 5px;
   background:rgb(73, 62, 174);
@@ -376,9 +368,9 @@ fieldset {
 
 .action-button:hover {
   background:rgb(61, 51, 145);
-}
+} */
 
-.search {
+/* .search {
   width: 100%;
   height: 50px;
   border-radius: 5px;
@@ -404,7 +396,6 @@ fieldset {
     color: #493eae;
 }
 
-/* Overwrite default input style */
 .search > input:focus-visible {
   outline: 0 !important;
   border: 0 !important;
@@ -413,25 +404,27 @@ fieldset {
 .search > input:focus input:active input:focus-visible {
   outline: 0 !important;
   border: 0 !important;
-}
+} */
 
 .flashcard-decks {
   margin-top: 5px;
 }
 
-.secondary-text {
+/* .secondary-text {
   color: #898383;
   font-size: 12px;
-}
+} */
 
-.flashcard-decks > .flashcard-deck-grid {
+/* .flashcard-decks > .flashcard-deck-grid {
   margin-top: 10px;
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 16px;
-}
+} */
 
-.deck {
+/* deck card  */
+
+/* .deck {
   background: white;
   border: 1px solid var(--border-colour);
   border-radius: 5px;
@@ -565,11 +558,11 @@ fieldset {
 .deck-bottom a {
   text-decoration: none;
   color: #493EAE;
-}
+} */
 
 /* studydeck.tsx  */
 
-.back-link {
+/* .back-link {
     display: inline-flex;
     align-items: center;
     gap: 6px;
@@ -588,9 +581,9 @@ fieldset {
 
 .back-link svg {
     flex-shrink: 0;
-}
+} */
 
-.flashcard-actions {
+/* .flashcard-actions {
   display: flex;
   flex-direction: row;
   gap: 15px;
@@ -802,11 +795,11 @@ fieldset {
 
 .flashcard-navigation > span {
   color: var(--secondary-text);
-}
+} */
 
 /* Create Deck Modal  */
 
-.modal {
+/* .modal {
   width: 500px;
   padding: 30px 20px;
   border: 2px solid var(--border-colour);
@@ -894,9 +887,9 @@ form > fieldset {
 
 .cancel-button:hover {
   background: rgb(188, 188, 188);
-}
+} */
 
-.selected-page {
+/* .selected-page {
   padding: 15px;
   background: var(--gray-background);
   border-radius: 10px;
@@ -927,9 +920,9 @@ form > fieldset {
 .selected-page-details > .selected-page-number {
   color: var(--secondary-text);
   font-size: 14px;
-}
+} */
 
-.modal-error {
+/* .modal-error {
   padding: 10px;
   display: flex;
   flex-direction: row;
@@ -949,21 +942,21 @@ form > fieldset {
 .modal-error > .modal-error-text {
   font-size: 15px;
   color: #B91C1C;
-}
+} */
 
 /* Flashcard Actions  */
 
-.flashcard-actions-home {
+/* .flashcard-actions-home {
   width: 100%;
 }
 
 .flashcard-actions-home > button {
   width: 100%;
-}
+} */
 
 /* selection toolbar.tsx  */
 
-.selection-toolbar {
+/* .selection-toolbar {
   display: flex;
   padding: 5px;
   border-radius: 10px;
@@ -987,15 +980,15 @@ form > fieldset {
 
 .selection-toolbar button:hover {
     background: #484848;
-}
+} */
 
 /* clarification panel  */
 
-.display-pdf {
+/* .display-pdf {
   width: 250px;
-}
+} */
 
-.empty-state {
+/* .empty-state {
   display: flex;
   flex-direction: column;
   gap: 15px;
@@ -1087,10 +1080,10 @@ form > fieldset {
 
 .clarification-body .katex-display {
     overflow-x: auto;
-}
+} */
 
 /* test yourself modal  */
-.selected-decks {
+/* .selected-decks {
     display: flex;
     flex-wrap: wrap;
     gap: 8px;
@@ -1127,11 +1120,11 @@ form > fieldset {
 
 .selected-deck .remove:hover {
     color: #B91C1C;
-}
+} */
 
 /* flashcard test results */
 
-.result-summary {
+/* .result-summary {
   display: flex;
   flex-direction: column;
   gap: 25px;
@@ -1261,7 +1254,7 @@ form > fieldset {
     color: #777777;
 }
 
-/* Correct */
+
 .statistic-card.correct .statistic-icon {
     background: #DCFCE7;
     color: #15803D;
@@ -1271,7 +1264,7 @@ form > fieldset {
     color: #15803D;
 }
 
-/* Incorrect */
+
 .statistic-card.incorrect .statistic-icon {
     background: #FEE2E2;
     color: #B91C1C;
@@ -1378,4 +1371,4 @@ form > fieldset {
     display: flex;
     justify-content: center;
     padding: 24px 0;
-}
+} */

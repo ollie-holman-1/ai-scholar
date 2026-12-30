@@ -12,6 +12,8 @@ import { getFlashcardDecks } from '../../api/flashcards';
 
 import { X } from 'lucide-react';
 
+import '../../styles/components/Modal.css';
+
 
 export default function CreateFlashcardTestModal({ref, initialDeckId} : {ref: RefObject<HTMLDialogElement | null>, initialDeckId?: number}) {
     

@@ -1,0 +1,43 @@
+.upload-document-container > button {
+  width: 100%;
+}
+
+.upload-document-container > input {
+  display: none;
+}
+
+.upload-document-container > span {
+  font-size: 16px;
+  color: var(--secondary-text);
+}
+
+.upload-document-container > .upload-pdf-button {
+  margin-top: 10px;
+  border-radius: 15px;
+}
+
+.upload-document-container > .upload-pdf-button:hover {
+  background-color: #d6d6d6;
+}
+
+.upload-document-container > .action-buttons {
+  margin-top: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  justify-content: space-between;
+}
+
+.upload-document-container > .action-buttons > button:hover {
+  cursor: pointer;
+}
+
+.upload-document-container > .action-buttons > #cancel-upload-button {
+  background: none;
+  border: 1px solid #ccc;
+  color: black;
+}
+
+#selected-document > .selected-page-details > .selected-page-title {
+  font-weight: normal;
+}

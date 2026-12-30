@@ -1,4 +1,6 @@
-import '../App.css'
+// ;
+
+import '../styles/pages/Documents.css';
 
 import { useState, useEffect, useRef } from 'react';
 

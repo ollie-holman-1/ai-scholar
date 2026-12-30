@@ -3,6 +3,8 @@ import type { FlashcardDeck } from '../../types';
 import { useState } from 'react';
 import { renameFlashcardDeck } from '../../api/flashcards';
 
+import '../../styles/components/Modal.css';
+
 export default function RenameDeckModal({renameDeckModal, refreshFlashcardDecks, selectedDeck } : {renameDeckModal: RefObject<HTMLDialogElement | null>, refreshFlashcardDecks: () => Promise<void>, selectedDeck: FlashcardDeck | undefined}) {
     
     const [error, setError] = useState<string | null>(null);

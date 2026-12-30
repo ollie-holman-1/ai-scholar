@@ -10,6 +10,8 @@ import  SelectionToolbar  from './SelectionToolbar';
 
 import { FileText } from 'lucide-react';
 
+import '../../styles/components/documents/DisplayPDF.css';
+
 pdfjs.GlobalWorkerOptions.workerSrc = workerUrl;
 
 // Custom Types
@@ -124,7 +126,7 @@ export default function DisplayPDF({selectedPdf, onNumberChange, onClarify}: {se
                     </ErrorBoundary>
                 </div>
 
-                <div className="page-navigation">
+                <div className="pdf-page-navigation">
                         <button className="prev-button" onClick={decrementPage}>Previous</button>
                          <p>Page {selectedPdf.pageNumber} of {numPages}</p>
                         <button className="next-button" onClick={incrementPage}>Next</button>

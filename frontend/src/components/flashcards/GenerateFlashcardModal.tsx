@@ -4,6 +4,8 @@
 import type { RefObject, SubmitEvent } from 'react';
 import { useEffect, useState } from 'react';
 
+import '../../styles/components/Modal.css';
+
 import type { FlashcardDeck, DocumentSelection } from '../../types';
 import { generateFlashcards, getFlashcardDecks } from '../../api/flashcards';
 

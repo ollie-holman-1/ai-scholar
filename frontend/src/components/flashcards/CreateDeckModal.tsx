@@ -2,6 +2,8 @@ import type { RefObject, SubmitEvent } from 'react';
 import { useState } from 'react';
 import { createFlashcardDeck } from '../../api/flashcards';
 
+import '../../styles/components/Modal.css';
+
 export default function CreateDeckModal({createDeckModal, refreshFlashcardDecks} : {createDeckModal: RefObject<HTMLDialogElement | null>, refreshFlashcardDecks: () => Promise<void>}) {
     
     const [error, setError] = useState<string | null>(null);

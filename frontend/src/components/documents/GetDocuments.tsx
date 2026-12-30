@@ -2,6 +2,8 @@ import type {Document, DocumentSelection} from '../../types';
 
 import { FileText } from 'lucide-react';
 
+import '../../styles/components/documents/GetDocuments.css';
+
 // Retrieves and displays all PDFs from the backend
 export default function GetDocuments({ documents, onDocumentSelect, selectedDocumentId }: {documents: Document[], onDocumentSelect: (document: DocumentSelection) => void, selectedDocumentId: string | undefined}) {
 

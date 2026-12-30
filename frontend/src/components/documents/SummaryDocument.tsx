@@ -9,6 +9,8 @@ import rehypeKatex from 'rehype-katex'
 import remarkMath from 'remark-math';
 import 'katex/dist/katex.min.css';
 
+import '../../styles/components/documents/SummaryDocument.css';
+
 // Component to display the summary of the selected PDF page
 export default function SummaryDocument({ selectedDocument }: { selectedDocument: DocumentSelection | null }) {
     

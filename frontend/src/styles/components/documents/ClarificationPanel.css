@@ -1,0 +1,93 @@
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  align-items: center;
+  justify-content: center;
+}
+
+.empty-state-header {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  align-items: center;
+  text-align: center;
+}
+
+ .empty-state-icon {
+    width: 40px;
+    height: 40px;
+    background: #EEEBFA;
+    color: #493EAE;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.empty-state-header > span {
+  font-weight: 500;
+  font-size: 16px;
+}
+
+.empty-state > .empty-state-text {
+  text-align: center;
+  font-size: 14px;
+  color: var(--secondary-text);
+  line-height: 21px;
+}
+
+.clarification-result {
+    background: var(--gray-background);
+    border: 1px solid var(--border-colour);
+    border-radius: 8px;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.clarification-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #493eae;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.clarification-icon {
+    width: 30px;
+    height: 30px;
+    background: #eeebfa;
+    border-radius: 6px;
+    flex-shrink: 0;
+}
+
+.clarification-body {
+    font-size: 14px;
+    line-height: 1.65;
+    color: #333333;
+    overflow-wrap: break-word;
+}
+
+.clarification-body > :first-child {
+    margin-top: 0;
+}
+
+.clarification-body > :last-child {
+    margin-bottom: 0;
+}
+
+.clarification-body h1,
+.clarification-body h2 {
+    font-size: 18px;
+}
+
+.clarification-body h3 {
+    font-size: 16px;
+}
+
+.clarification-body .katex-display {
+    overflow-x: auto;
+}

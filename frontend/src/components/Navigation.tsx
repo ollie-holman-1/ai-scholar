@@ -1,4 +1,4 @@
-import '../navigation.css';
+import '../styles/components/Navigation.css';
 
 import { NavLink } from "react-router";
 import { GraduationCap, Files, Layers } from 'lucide-react';

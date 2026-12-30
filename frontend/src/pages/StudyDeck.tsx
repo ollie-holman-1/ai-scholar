@@ -1,7 +1,8 @@
 // TODO:
 // Begin refactor
 
-import '../App.css';
+;
+import '../styles/pages/StudyDeck.css';
 
 import { useParams, NavLink } from 'react-router';
 import { useState, useEffect, type MouseEvent, useRef } from 'react';

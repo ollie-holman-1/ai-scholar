@@ -1,6 +1,8 @@
 import { generateClarification } from "../../api/clarification"
 import type { DocumentSelection } from "../../types"
 
+import '../../styles/components/documents/SelectionToolbar.css';
+
 type TextSelection = {
     text: string;
     coordinates: DOMRect

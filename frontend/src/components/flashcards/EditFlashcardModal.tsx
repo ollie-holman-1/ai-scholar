@@ -4,6 +4,8 @@ import { useState } from 'react';
 
 import { editFlashcard } from '../../api/flashcards';
 
+import '../../styles/components/Modal.css';
+
 
 export default function EditFlashcardModal({editFlashcardModal, refreshStudyDeck, currentFlashcard } : {editFlashcardModal: RefObject<HTMLDialogElement | null>, refreshStudyDeck: () => Promise<void>, currentFlashcard: Flashcard | undefined}) {
     

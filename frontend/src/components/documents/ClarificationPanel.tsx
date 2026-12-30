@@ -1,5 +1,7 @@
 import { Sparkles } from 'lucide-react';
 
+import '../../styles/components/documents/ClarificationPanel.css';
+
 // Important markdown and latex libraries
 import Markdown from 'react-markdown';
 import rehypeKatex from 'rehype-katex'

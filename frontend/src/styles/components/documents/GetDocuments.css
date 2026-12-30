@@ -1,0 +1,47 @@
+
+.document {
+  display: flex;
+  align-items: center;
+  padding: 10px;
+  height: 50px;
+  flex-direction: row;
+  gap: 5px;
+  border-radius: 8px;
+}
+
+.document:hover {
+  transition: 0.2s all ease-in-out;
+  background: #F5F5F5;
+  cursor: pointer;
+}
+
+.document.selected-document > .icon {
+  color: #493eae;
+}
+
+.selected-document {
+  background: #EEEBFA;
+}
+
+.selected-document > button {
+  color: #493EAE !important;
+}
+
+.document-icon {
+  width: 15px;
+  height: 15px;
+  color: #555555;
+}
+
+.document > button {
+  border: none;
+  background: none;
+  color: #555555;
+  font-size: 14px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  min-width: 0;
+  text-align: left;
+  cursor: pointer;
+} */

@@ -1,0 +1,25 @@
+.selection-toolbar {
+  display: flex;
+  padding: 5px;
+  border-radius: 10px;
+  background: black;
+  opacity: 0.8;
+  position: fixed;
+  transform: translateY(-100%);
+  z-index: 1000;
+}
+
+.selection-toolbar button {
+    background: transparent;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    padding: 8px 12px;
+    cursor: pointer;
+    font-size: 14px;
+    transition: background 0.15s ease;
+}
+
+.selection-toolbar button:hover {
+    background: #484848;
+}

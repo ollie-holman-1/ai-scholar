@@ -1,0 +1,24 @@
+.pdf-container {
+  display: flex;
+  flex-direction: column;
+  padding: 15px;
+  background-color: var(--gray-background);
+  border: 1px solid var(--border-colour);
+  border-radius: 4px;
+}
+
+.pdf-page-navigation {
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  align-items: center;
+  gap: 15px;
+  background:#eee;
+  width: 100%;
+  margin-top: 10px;
+  border-radius: 4px;
+}
+
+.display-pdf {
+  width: 250px;
+}

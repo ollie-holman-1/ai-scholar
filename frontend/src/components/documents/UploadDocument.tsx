@@ -6,6 +6,8 @@ import { uploadDocument } from '../../api/documents';
 
 import { Upload, FileText } from 'lucide-react';
 
+import '../../styles/components/documents/UploadDocument.css';
+
 // Component to handle the upload of PDF files to the backend
 export default function UploadDocument({onUploadSuccess}: UploadDocumentProps) {
 
@@ -42,7 +44,7 @@ export default function UploadDocument({onUploadSuccess}: UploadDocumentProps) {
 
     return (
         <>
-            <div className="upload-pdf-container">
+            <div className="upload-document-container">
                 <input ref={fileInputRef} type="file" name="pdf" onChange={(e) => {
                     const file = e.target.files?.[0];
 

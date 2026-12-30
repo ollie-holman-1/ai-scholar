@@ -1,7 +1,7 @@
 // TODO:
 // Fix markdown/latex styling and content glitches
 
-import '../App.css';
+;
 
 import { useParams, NavLink } from 'react-router';
 import { useState, useEffect, useRef } from 'react';

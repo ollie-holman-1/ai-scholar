@@ -1,7 +1,8 @@
 // TODO:
 // Better and consistent design and styling pattern
 
-import '../App.css'
+
+import '../styles/pages/Flashcards.css';
 
 import { useEffect, useState, useRef } from 'react';
 
