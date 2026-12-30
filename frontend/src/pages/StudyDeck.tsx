@@ -1,5 +1,5 @@
 // TODO:
-// Fix markdown/latex styling and content glitches
+// Begin refactor
 
 import '../App.css';
 
