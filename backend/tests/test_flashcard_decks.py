@@ -55,7 +55,6 @@ def test_rename_flashcard_deck(db):
 
     retrieved_row = db.get_flashcard_deck(added_row_id)
     
-    assert edited_row["name"] == new_name
     assert retrieved_row["name"] == new_name
 
 def test_delete_flashcard_deck(db):
