@@ -45,3 +45,19 @@ class SemanticSearchMixin:
         """
 
         return self.query_database(query, params, 'Add embedding')
+
+    # Ger all embeddings based on model
+    def get_all_embeddings(self, model: str):
+        params = (model,)
+
+        query = """
+            SELECT * FROM embedding 
+            WHERE model = ?
+            AND EXISTS (
+                SELECT 1
+                FROM chunk
+                WHERE chunk.embedding_id = embedding.id
+            )
+        """
+
+        return self.query_database(query, params, "Get all embeddings", method="select_multiple");

@@ -5,6 +5,8 @@ from .generation import generate_embedding
 
 from models import Embedding, Chunk
 
+import json
+
 # Creates and inserts a chunk and embedding per page given
 # Weakness in that, what if content spans multiple pages?
 def index_page(db : Database, page_id: int, model: str = "embeddinggemma"):
@@ -65,3 +67,47 @@ def index_all_pages(db: Database, model: str = "embeddinggemma"):
     print(f"Indexing finished. {len(failed_pages)} pages failed.")
 
     return failed_pages
+
+# Performs a dot product calculation
+def dot_product(u: list[float], v: list[float]) -> float:
+    # u, v are vectors
+
+    # 1: check dimensions
+    if len(u) != len(v): 
+        raise ValueError("Vectors must have equal dimensions")
+
+    # 2: perform calculations
+    
+    combined_vector_pairs = zip(u, v)
+    vector_multiples = []
+
+    for vector_pair in combined_vector_pairs:
+        vector_multiples.append(
+            vector_pair[0] * vector_pair[1]
+        )
+
+    dot_product = sum(vector_multiples)
+
+    return dot_product
+
+def rank_embeddings(query_vector: list[float], embeddings, top_k: int = 5, min_similarity: float = -1.0):
+    scored_embeddings = []
+
+    for embedding in embeddings:
+        embedding_vector = json.loads(embedding["vector"])
+
+        similarity = dot_product(query_vector, embedding_vector)
+
+        if (similarity >= min_similarity):
+            scored_embeddings.append({
+                "embedding_id": embedding["id"],
+                "score": similarity
+            })
+
+    ranked_embeddings = sorted(
+        scored_embeddings,
+        key=lambda embedding: embedding["score"],
+        reverse=True
+    )
+
+    return ranked_embeddings[:top_k]
