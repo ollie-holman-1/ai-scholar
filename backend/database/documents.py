@@ -98,3 +98,10 @@ class DocumentMixin:
         """
 
         return self.query_database(get_page_from_id_query, page_from_id_data, 'Get page from ID', method='select_single')
+
+    def get_all_page_ids(self):
+        query = """
+            SELECT id FROM pages
+        """
+
+        return self.query_database(query, (), "Get all page ids", method="select_multiple")

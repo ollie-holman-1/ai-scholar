@@ -48,6 +48,20 @@ def index_page(db : Database, page_id: int, model: str = "embeddinggemma"):
         db.add_chunk(chunk_data)
 
 
+def index_all_pages(db: Database, model: str = "embeddinggemma"):
+    page_list = db.get_all_page_ids()
 
+    failed_pages = []
 
-        
+    for position, page in enumerate(page_list, start=1):
+        print(f"Indexing page {position} of {len(page_list)} with id {page["id"]}")
+
+        try:
+            index_page(db, page["id"], model)
+        except Exception as e:
+            print(f"Failed to index page {page["id"]}: {e}")
+            failed_pages.append(page["id"])
+
+    print(f"Indexing finished. {len(failed_pages)} pages failed.")
+
+    return failed_pages

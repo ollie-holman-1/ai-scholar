@@ -22,9 +22,11 @@ class SemanticSearchMixin:
             chunk.embedding_id
         )
 
+        # Conflict query does nothing if page_id, position already exist
         query = """
             INSERT INTO chunk (page_id, position, text, embedding_id)
-            VALUES (?, ?, ?, ?)
+            VALUES (?, ?, ?, ?) 
+            ON CONFLICT (page_id, position) DO NOTHING
         """
 
         return self.query_database(query, params, 'Add chunk')

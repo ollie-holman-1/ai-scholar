@@ -91,17 +91,27 @@ def test_add_chunk(db, embedding_id, page_id):
     assert retrieved_chunk["text"] == chunk_data.text
     assert retrieved_chunk["embedding_id"] == embedding_id
 
-def test_prevent_duplicate_chunk_position(db, embedding_id, page_id, chunk_id):
+def test_ignore_duplicate_chunk_position(db, embedding_id, page_id, chunk_id):
     # Position 0 already occupied by chunk made in chunk_id
     chunk_data = Chunk(
         page_id=page_id,
         position=0,
-        text="This is a test chunk",
+        text="This chunk should not be inserted",
         embedding_id=embedding_id
     )
 
-    with pytest.raises(sqlite3.IntegrityError):
-        db.add_chunk(chunk_data)
+    db.add_chunk(chunk_data)
+
+    with closing(db.connect()) as connection:
+        retrieved_chunks = connection.execute(
+            "SELECT * FROM chunk WHERE page_id = ? AND position = ?",
+            (page_id, 0)
+        ).fetchall()
+
+    assert len(retrieved_chunks) == 1
+    assert retrieved_chunks[0]["id"] == chunk_id
+    assert retrieved_chunks[0]["embedding_id"] == embedding_id
+    assert retrieved_chunks[0]["text"] == "This is a test chunk"
 
 def test_multiple_chunks_share_embedding(db, embedding_id, page_id, chunk_id):
     # Create another chunk referencing the same embedding
