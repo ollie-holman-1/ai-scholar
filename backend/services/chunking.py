@@ -1,0 +1,30 @@
+import hashlib
+
+# Handles different chunking algorithms to split up files
+
+# Default chunking option
+def chunk_page(text: str, chunk_size: int = 200):
+    # Returns a list of text split up by *chunk_size* words
+    word_list = text.split(" ")
+    chunk_list = []
+
+    for i in range(0, len(word_list), chunk_size):
+        words = word_list[i : i + chunk_size]
+        chunk_list.append(" ".join(words))
+
+    return chunk_list
+
+# Returns a hash for a given chunk
+def hash_chunk(chunk: str):
+    # Strings must be encoded before hashing 
+    encoded_chunk = chunk.encode("utf-8")
+    hash = hashlib.sha256(encoded_chunk)
+
+    # Returns in a format suitable for sqlite3
+    return hash.hexdigest()
+
+
+
+
+# chunk_page("hello my name is steven", 3)
+# print(hash_chunk("hello hello"))

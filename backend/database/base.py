@@ -139,6 +139,34 @@ class BaseDatabase:
                 FOREIGN KEY (session_id) REFERENCES flashcard_test_sessions(id) ON DELETE CASCADE,
                 FOREIGN KEY (flashcard_id) REFERENCES flashcard(id) ON DELETE CASCADE
             );
+
+            CREATE TABLE IF NOT EXISTS chunk (
+                id INTEGER PRIMARY KEY AUTOINCREMENT,
+
+                page_id INTEGER NOT NULL,
+                position INTEGER NOT NULL,
+
+                text TEXT NOT NULL,
+                embedding_id INTEGER NOT NULL,
+
+                UNIQUE (page_id, position),
+
+                FOREIGN KEY (page_id) REFERENCES pages(id) 
+                    ON DELETE CASCADE,
+
+                FOREIGN KEY (embedding_id) REFERENCES embedding(id)
+            );
+
+            CREATE TABLE IF NOT EXISTS embedding (
+                id INTEGER PRIMARY KEY AUTOINCREMENT,
+
+                model TEXT NOT NULL,
+                vector TEXT NOT NULL,
+                content_hash TEXT NOT NULL,
+
+                UNIQUE (model, content_hash)
+
+            );
             """)
 
             connection.commit()

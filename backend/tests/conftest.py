@@ -1,7 +1,7 @@
 import pytest
 from database import Database
 from uuid import uuid4
-from models import FlashcardTestOptions
+from models import FlashcardTestOptions, Embedding, Chunk
 
 # Creates a test database to be used to test features 
 # Every test will receive a fresh database 
@@ -84,3 +84,30 @@ def session_id(db, populated_deck_id):
     assert created_count == 3
 
     return session_id
+
+# Create an embedding
+@pytest.fixture
+def embedding_id(db):
+    dummy_vector = [0.1, 0.2, 0.3]
+    dummy_hash = 'a1b2c3'
+    dummy_model = 'testmodel'
+
+    embedding_data = Embedding(
+        model = dummy_model,
+        vector = dummy_vector,
+        content_hash = dummy_hash
+    )
+
+    return db.add_embedding(embedding_data)
+
+# Create a chunk
+@pytest.fixture
+def chunk_id(db, embedding_id, page_id):
+    chunk_data = Chunk(
+        page_id=page_id,
+        position=0,
+        text="This is a test chunk",
+        embedding_id=embedding_id
+    )
+
+    return db.add_chunk(chunk_data)

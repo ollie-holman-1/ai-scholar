@@ -1,7 +1,4 @@
-from ollama import chat
-
-# Todo:
-# turn summary into its own class similar to how it is done for flashcard
+from ollama import chat, embed
 
 from models import FlashcardList
 
@@ -99,3 +96,16 @@ def create_clarification_of_text(page_content: str, highlighted_text: str):
 
     for chunk in clarification_stream_response:
         yield chunk['message']['content']
+
+# Generates an embedding for a given string
+# Default model is 'embeddinggemma'
+# Returns normalised vectors, so cosine similarity is reduced to:
+# similarity = vi · q
+# Where q = search vector, vi = returned chunk vector
+def generate_embedding(text: str, model: str = 'embeddinggemma') -> list[float]:
+    embedding_response = embed(
+        model = model,
+        input = text,
+    )
+
+    return embedding_response['embeddings'][0]

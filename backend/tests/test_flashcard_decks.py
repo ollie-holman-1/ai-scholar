@@ -97,3 +97,4 @@ def test_create_empty_flashcard_deck_name(db):
         db.add_flashcard_deck(empty_name_2)
 
     assert len(db.get_all_flashcard_decks()) == 0
+

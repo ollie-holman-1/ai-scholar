@@ -24,3 +24,16 @@ class FlashcardTestOptions(BaseModel):
 class FlashcardTestResult(BaseModel):
     result: bool
     response_time_ms: int = Field(ge=0)
+
+# Semantic Search
+
+class Chunk(BaseModel):
+    page_id: int
+    position: int
+    text: str
+    embedding_id: int
+
+class Embedding(BaseModel):
+    model: str
+    vector: list[float]
+    content_hash: str
