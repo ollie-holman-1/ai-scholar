@@ -1,0 +1,7 @@
+{
+    "questions_evaluated": 15,
+    "precision_at_k": 0.22666666666666668,
+    "hit_rate_at_k": 0.8,
+    "mrr": 0.6166666666666667,
+    "average_search_time_ms": 74.45261936324337
+}

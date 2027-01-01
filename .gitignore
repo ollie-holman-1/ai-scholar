@@ -1,6 +1,19 @@
+# Python
 .venv/
 __pycache__/
+.pytest_cache/
+
+# Environment
 .env
+
+# macOS
 .DS_Store
+
+# Uploaded documents
 backend/pdfs/
+
+# SQLite databases
 *.db
+*.db-wal
+*.db-shm
+*.db-journal

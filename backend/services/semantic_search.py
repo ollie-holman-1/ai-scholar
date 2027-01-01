@@ -49,7 +49,7 @@ def index_page(db : Database, page_id: int, model: str = "embeddinggemma"):
 
         db.add_chunk(chunk_data)
 
-
+# Indexes all the current pages within the database
 def index_all_pages(db: Database, model: str = "embeddinggemma"):
     page_list = db.get_all_page_ids()
 
@@ -90,6 +90,7 @@ def dot_product(u: list[float], v: list[float]) -> float:
 
     return dot_product
 
+# Ranks embeddings based on cosine similarity
 def rank_embeddings(query_vector: list[float], embeddings, top_k: int = 5, min_similarity: float = -1.0):
     scored_embeddings = []
 
@@ -111,3 +112,57 @@ def rank_embeddings(query_vector: list[float], embeddings, top_k: int = 5, min_s
     )
 
     return ranked_embeddings[:top_k]
+
+# Performs search
+# TODO: Benchmark
+def perform_search(
+        db: Database, 
+        search_query: str, 
+        model: str = "embeddinggemma",
+        top_k: int = 5,
+        min_similarity: float = -1.0):
+    # Generate embedding from the search query
+    search_embedding = generate_embedding(search_query, model)
+
+    # Collect all embeddings that match the model
+    content_embeddings = db.get_all_embeddings(model)
+
+    # Rank and return the top_k results
+    # TODO: find good values for top_k and similarity
+    ranked_results = rank_embeddings(
+        search_embedding,
+        content_embeddings,
+        top_k,
+        min_similarity
+    )
+
+    # Fetch the chunk content from the returned embedding_ids
+    search_results = []
+
+    for result in ranked_results:
+        # TODO: make this into a function that results all chunks given a list of ids in one transaction
+        chunks = db.get_chunks_by_embedding_id(result["embedding_id"])
+
+        if not chunks: 
+            continue
+
+        sources = [
+            {
+                "document_id": chunk["document_id"],
+                "document_name": chunk["document_name"],
+                "page_id": chunk["page_id"],
+                "page_number": chunk["page_number"],
+                "chunk_id": chunk["chunk_id"],
+            }
+            for chunk in chunks
+        ]
+
+        search_results.append({
+            "embedding_id": result["embedding_id"],
+            "score": result["score"],
+            "text": chunks[0]["text"],
+            "sources": sources
+        })
+
+
+    return search_results

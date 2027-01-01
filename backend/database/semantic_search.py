@@ -61,3 +61,27 @@ class SemanticSearchMixin:
         """
 
         return self.query_database(query, params, "Get all embeddings", method="select_multiple");
+
+    # TODO: create a bulk query that collects from a list of embedding ids
+    def get_chunks_by_embedding_id(self, embedding_id: int):
+        params = (embedding_id,)
+
+        query = """
+            SELECT 
+                chunk.id as chunk_id,
+                chunk.text,
+                chunk.position,
+                chunk.embedding_id,
+                pages.id AS page_id,
+                pages.page_number,
+                documents.id AS document_id,
+                documents.name AS document_name
+            FROM chunk
+            INNER JOIN pages
+                ON chunk.page_id = pages.id
+            INNER JOIN documents
+                on pages.document_id = documents.id
+            WHERE embedding_id = ?
+        """
+
+        return self.query_database(query, params, "Get chunk by embedding id", method="select_multiple")
