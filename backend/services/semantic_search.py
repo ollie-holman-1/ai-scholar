@@ -1,6 +1,6 @@
 from database import Database
 
-from .chunking import chunk_page, hash_chunk
+from .chunking import chunk_page, chunk_page_overlap, hash_chunk
 from .generation import generate_embedding
 
 from models import Embedding, Chunk
@@ -16,7 +16,8 @@ def index_page(db : Database, page_id: int, model: str = "embeddinggemma"):
         raise ValueError("Page does not exist")
 
     # Splits page into chunks defined by chunk_page function
-    page_chunks = chunk_page(page["text"])
+    # page_chunks = chunk_page(page["text"]) # regular fixed-size chunking
+    page_chunks = chunk_page_overlap(page["text"]) # overlapping function
 
     # Loops through each chunk, using position to understand order
     for position, chunk in enumerate(page_chunks):

@@ -46,7 +46,7 @@ def analyse_results(path: str, top_k: int = 5):
 
 
 metrics = analyse_results(
-    "experiments/semantic_search/results/fixed_chunking.json"
+    "experiments/semantic_search/results/overlapping_chunking.json"
 )
 
 print("\n--- BENCHMARK RESULTS ---\n")

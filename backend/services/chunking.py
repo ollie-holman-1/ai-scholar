@@ -14,6 +14,24 @@ def chunk_page(text: str, chunk_size: int = 200):
 
     return chunk_list
 
+# Fixed chunking with a default 50 word overlap
+def chunk_page_overlap(text: str, chunk_size: int = 200, overlap: int = 50):
+    word_list = text.split(" ")
+    chunk_list = []
+    step_size = chunk_size - overlap
+
+    for i in range(0, len(word_list), step_size):
+
+        words = word_list[i : i + chunk_size]
+        chunk_list.append(" ".join(words))
+
+         # Stops if all words are covered to prevent incorrect chunking
+        if i + chunk_size >= len(word_list):
+            break
+        
+    return chunk_list
+
+
 # Returns a hash for a given chunk
 def hash_chunk(chunk: str):
     # Strings must be encoded before hashing 

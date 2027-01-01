@@ -6,7 +6,7 @@ from services.semantic_search import perform_search
 from database import Database
 from time import perf_counter
 
-db = Database("scholar.db")
+db = Database("experiments/semantic_search/overlapping.db")
 
 # Loads test questions and converts to json
 def load_test_questions(path: str):
@@ -63,5 +63,5 @@ for question in test_questions:
 
     evaluated_questions.append(comparison_object)
 
-    with open("experiments/semantic_search/results/fixed_chunking.json", "w") as file:
+    with open("experiments/semantic_search/results/overlapping_chunking.json", "w") as file:
         json.dump(evaluated_questions, file, indent=4)
