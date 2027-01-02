@@ -1,4 +1,6 @@
 import hashlib
+import pymupdf
+import re
 
 # Handles different chunking algorithms to split up files
 
@@ -13,6 +15,18 @@ def chunk_page(text: str, chunk_size: int = 200):
         chunk_list.append(" ".join(words))
 
     return chunk_list
+
+# Contains a regexp of headings that we should identify to split chunks
+HEADING = r"(?m)^(?=(?:Definition|Theorem|Lemma|Proposition)\s+\d)"
+
+def chunk_by_heading(text: str) -> list[str]:
+    chunks = []
+
+    for section in re.split(HEADING, text):
+        if section.strip():
+            chunks.extend(chunk_page_overlap(section))
+
+    return chunks
 
 # Fixed chunking with a default 50 word overlap
 def chunk_page_overlap(text: str, chunk_size: int = 200, overlap: int = 50):
@@ -40,9 +54,3 @@ def hash_chunk(chunk: str):
 
     # Returns in a format suitable for sqlite3
     return hash.hexdigest()
-
-
-
-
-# chunk_page("hello my name is steven", 3)
-# print(hash_chunk("hello hello"))

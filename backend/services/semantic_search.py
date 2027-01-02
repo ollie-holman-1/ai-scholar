@@ -1,7 +1,7 @@
 from database import Database
 
-from .chunking import chunk_page, chunk_page_overlap, hash_chunk
-from .generation import generate_embedding
+from .chunking import chunk_page, chunk_page_overlap, hash_chunk, chunk_by_heading
+from .generation import generate_embedding, format_document, format_query
 
 from models import Embedding, Chunk
 
@@ -15,19 +15,21 @@ def index_page(db : Database, page_id: int, model: str = "embeddinggemma"):
     if page is None:
         raise ValueError("Page does not exist")
 
-    # Splits page into chunks defined by chunk_page function
-    # page_chunks = chunk_page(page["text"]) # regular fixed-size chunking
-    page_chunks = chunk_page_overlap(page["text"]) # overlapping function
+    # Splits page into chunks defined by chunk_page_overlap function
+    # View experiments for details on why I chose this method
+    # page_chunks = chunk_page_overlap(page["text"]) # overlapping function
+    page_chunks = chunk_by_heading(page["text"]) # overlapping function
 
     # Loops through each chunk, using position to understand order
     for position, chunk in enumerate(page_chunks):
-        chunk_hash = hash_chunk(chunk) # Generates hash per chunk to prevent duplication
+        formatted_chunk = format_document(chunk)
+        chunk_hash = hash_chunk(formatted_chunk) # Generates hash per chunk to prevent duplication
 
         retrieved_embedding = db.get_embedding_by_hash(chunk_hash, model) # Checks to see if an embedding exists
 
         if retrieved_embedding is None:
             # Generates and adds vector embedding per page if no embedding exists
-            vector = generate_embedding(chunk, model)
+            vector = generate_embedding(formatted_chunk, model)
 
             embedding_data = Embedding(
                 model = model,

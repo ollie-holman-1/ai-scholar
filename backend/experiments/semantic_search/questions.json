@@ -1,208 +1,746 @@
 [
-    {
-        "id": 1,
-        "query": "What is a mathematical proposition?",
-        "expected_content": "A statement that is either true or false; questions and commands are not propositions.",
-        "source_document": "proofs-page-1.pdf",
-        "source_pages": [
-            4
-        ],
-        "category": "definition"
-    },
-    {
-        "id": 2,
-        "query": "How do mathematicians establish that a statement must be true, rather than relying on experiments?",
-        "expected_content": "A proof is a chain of logical deductions from axioms.",
-        "source_document": "proofs-page-1.pdf",
-        "source_pages": [
-            4
-        ],
-        "category": "paraphrased"
-    },
-    {
-        "id": 3,
-        "query": "What distinguishes a theorem, a lemma and a corollary?",
-        "expected_content": "A theorem is an important result, a lemma helps establish a theorem, and a corollary follows readily from another result.",
-        "source_document": "proofs-page-1.pdf",
-        "source_pages": [
-            4
-        ],
-        "category": "definition"
-    },
-    {
-        "id": 4,
-        "query": "Can both alternatives in a mathematical OR statement be true at once?",
-        "expected_content": "Inclusive OR is true when at least one operand is true, including when both are true.",
-        "source_document": "proofs-page-1.pdf",
-        "source_pages": [
-            5,
-            6
-        ],
-        "category": "cross-page"
-    },
-    {
-        "id": 5,
-        "query": "When is an if-then statement false?",
-        "expected_content": "An implication is false precisely when its antecedent is true and its consequent is false.",
-        "source_document": "proofs-page-1.pdf",
-        "source_pages": [
-            6
-        ],
-        "category": "conceptual"
-    },
-    {
-        "id": 6,
-        "query": "Why is divisibility by 5 necessary but not sufficient for divisibility by 100?",
-        "expected_content": "Divisibility by 100 implies divisibility by 5; the former is sufficient and the latter necessary, not conversely.",
-        "source_document": "proofs-page-1.pdf",
-        "source_pages": [
-            6
-        ],
-        "category": "example"
-    },
-    {
-        "id": 7,
-        "query": "What does if and only if mean in terms of truth values?",
-        "expected_content": "Both propositions must have the same truth value.",
-        "source_document": "proofs-page-1.pdf",
-        "source_pages": [
-            7
-        ],
-        "category": "definition"
-    },
-    {
-        "id": 8,
-        "query": "How can an implication be rewritten using only negation and disjunction?",
-        "expected_content": "P implies Q is logically equivalent to not P or Q, with truth-table justification.",
-        "source_document": "proofs-page-1.pdf",
-        "source_pages": [
-            8
-        ],
-        "category": "conceptual"
-    },
-    {
-        "id": 9,
-        "query": "How do I negate a statement claiming that two conditions both hold?",
-        "expected_content": "De Morgan’s law: not (P and Q) is equivalent to (not P) or (not Q).",
-        "source_document": "proofs-page-1.pdf",
-        "source_pages": [
-            9
-        ],
-        "category": "paraphrased"
-    },
-    {
-        "id": 10,
-        "query": "Why is reversing an implication different from reversing it and negating both parts?",
-        "expected_content": "The contrapositive not Q implies not P is equivalent to P implies Q; the converse Q implies P is not generally equivalent.",
-        "source_document": "proofs-page-1.pdf",
-        "source_pages": [
-            9,
-            10
-        ],
-        "category": "cross-page"
-    },
-    {
-        "id": 11,
-        "query": "What is an equivalence relation?",
-        "expected_content": "A relation on a set that is reflexive, symmetric and transitive, with the meaning of each property.",
-        "source_document": "equiv-relations-1.pdf",
-        "source_pages": [
-            1
-        ],
-        "category": "definition"
-    },
-    {
-        "id": 12,
-        "query": "Why does having the same remainder modulo n define an equivalence relation on the integers?",
-        "expected_content": "Congruence means the difference is a multiple of n; the proof checks reflexivity, symmetry and transitivity using differences.",
-        "source_document": "equiv-relations-1.pdf",
-        "source_pages": [
-            1,
-            2
-        ],
-        "category": "proof"
-    },
-    {
-        "id": 13,
-        "query": "How can dividing a set into disjoint groups define a relation between its elements?",
-        "expected_content": "A partition covers the set with pairwise disjoint subsets; relating elements in the same subset yields an equivalence relation.",
-        "source_document": "equiv-relations-1.pdf",
-        "source_pages": [
-            2,
-            3
-        ],
-        "category": "cross-page"
-    },
-    {
-        "id": 14,
-        "query": "What is the quotient of a set by an equivalence relation?",
-        "expected_content": "The collection of all equivalence classes; each class consists of elements related to its representative.",
-        "source_document": "equiv-relations-1.pdf",
-        "source_pages": [
-            3
-        ],
-        "category": "definition"
-    },
-    {
-        "id": 15,
-        "query": "Why does adding residue classes give the same answer regardless of the representatives chosen?",
-        "expected_content": "Addition is defined by [k]+[m]=[k+m]; changing representatives changes their sum by an integer multiple of n.",
-        "source_document": "equiv-relations-1.pdf",
-        "source_pages": [
-            3,
-            4
-        ],
-        "category": "cross-page"
-    },
-    {
-        "id": 16,
-        "query": "How can we show that two equivalence classes are identical whenever their representatives are related?",
-        "expected_content": "Theorem 1.3 uses transitivity and symmetry to establish both subset inclusions.",
-        "source_document": "equiv-relations-1.pdf",
-        "source_pages": [
-            4
-        ],
-        "category": "proof"
-    },
-    {
-        "id": 17,
-        "query": "What conditions must a relation satisfy to assign exactly one output to every input?",
-        "expected_content": "Every domain element has an output and any two outputs associated with the same input must be equal.",
-        "source_document": "equiv-relations-1.pdf",
-        "source_pages": [
-            5
-        ],
-        "category": "paraphrased"
-    },
-    {
-        "id": 18,
-        "query": "Does applying a function to a set difference always give the difference of the images?",
-        "expected_content": "The image of the difference contains the difference of the images; inclusion can be strict, as shown using x squared and positive/negative half-lines.",
-        "source_document": "equiv-relations-1.pdf",
-        "source_pages": [
-            5,
-            6
-        ],
-        "category": "conceptual"
-    },
-    {
-        "id": 19,
-        "query": "Why is squaring real numbers neither one-to-one nor onto the real numbers?",
-        "expected_content": "Opposite inputs can have equal outputs, and negative real numbers are not attained.",
-        "source_document": "equiv-relations-1.pdf",
-        "source_pages": [
-            7
-        ],
-        "category": "example"
-    },
-    {
-        "id": 20,
-        "query": "If applying two functions in succession never maps distinct inputs to the same output, why must the first function also have this property?",
-        "expected_content": "Injectivity of g composed with f implies injectivity of f: equal f outputs imply equal composite outputs and therefore equal inputs.",
-        "source_document": "equiv-relations-1.pdf",
-        "source_pages": [
-            8
-        ],
-        "category": "proof"
-    }
+  {
+    "id": 1,
+    "query": "What is a mathematical proposition?",
+    "expected_content": "A statement that is either true or false; questions and commands are not propositions.",
+    "source_document": "proofs-page-1.pdf",
+    "source_pages": [
+      4
+    ],
+    "category": "definition",
+    "split": "dev"
+  },
+  {
+    "id": 2,
+    "query": "How do mathematicians establish that a statement must be true, rather than relying on experiments?",
+    "expected_content": "A proof is a chain of logical deductions from axioms.",
+    "source_document": "proofs-page-1.pdf",
+    "source_pages": [
+      4
+    ],
+    "category": "paraphrased",
+    "split": "dev"
+  },
+  {
+    "id": 3,
+    "query": "What distinguishes a theorem, a lemma and a corollary?",
+    "expected_content": "A theorem is an important result, a lemma helps establish a theorem, and a corollary follows readily from another result.",
+    "source_document": "proofs-page-1.pdf",
+    "source_pages": [
+      4
+    ],
+    "category": "definition",
+    "split": "dev"
+  },
+  {
+    "id": 4,
+    "query": "Can both alternatives in a mathematical OR statement be true at once?",
+    "expected_content": "Inclusive OR is true when at least one operand is true, including when both are true.",
+    "source_document": "proofs-page-1.pdf",
+    "source_pages": [
+      5,
+      6
+    ],
+    "category": "cross-page",
+    "split": "dev"
+  },
+  {
+    "id": 5,
+    "query": "When is an if-then statement false?",
+    "expected_content": "An implication is false precisely when its antecedent is true and its consequent is false.",
+    "source_document": "proofs-page-1.pdf",
+    "source_pages": [
+      6
+    ],
+    "category": "conceptual",
+    "split": "dev"
+  },
+  {
+    "id": 6,
+    "query": "Why is divisibility by 5 necessary but not sufficient for divisibility by 100?",
+    "expected_content": "Divisibility by 100 implies divisibility by 5; the former is sufficient and the latter necessary, not conversely.",
+    "source_document": "proofs-page-1.pdf",
+    "source_pages": [
+      6
+    ],
+    "category": "example",
+    "split": "dev"
+  },
+  {
+    "id": 7,
+    "query": "What does if and only if mean in terms of truth values?",
+    "expected_content": "Both propositions must have the same truth value.",
+    "source_document": "proofs-page-1.pdf",
+    "source_pages": [
+      7
+    ],
+    "category": "definition",
+    "split": "dev"
+  },
+  {
+    "id": 8,
+    "query": "How can an implication be rewritten using only negation and disjunction?",
+    "expected_content": "P implies Q is logically equivalent to not P or Q, with truth-table justification.",
+    "source_document": "proofs-page-1.pdf",
+    "source_pages": [
+      8
+    ],
+    "category": "conceptual",
+    "split": "dev"
+  },
+  {
+    "id": 9,
+    "query": "How do I negate a statement claiming that two conditions both hold?",
+    "expected_content": "De Morgan’s law: not (P and Q) is equivalent to (not P) or (not Q).",
+    "source_document": "proofs-page-1.pdf",
+    "source_pages": [
+      9
+    ],
+    "category": "paraphrased",
+    "split": "dev"
+  },
+  {
+    "id": 10,
+    "query": "Why is reversing an implication different from reversing it and negating both parts?",
+    "expected_content": "The contrapositive not Q implies not P is equivalent to P implies Q; the converse Q implies P is not generally equivalent.",
+    "source_document": "proofs-page-1.pdf",
+    "source_pages": [
+      9,
+      10
+    ],
+    "category": "cross-page",
+    "split": "dev"
+  },
+  {
+    "id": 11,
+    "query": "What is an equivalence relation?",
+    "expected_content": "A relation on a set that is reflexive, symmetric and transitive, with the meaning of each property.",
+    "source_document": "equiv-relations-1.pdf",
+    "source_pages": [
+      1
+    ],
+    "category": "definition",
+    "split": "dev"
+  },
+  {
+    "id": 12,
+    "query": "Why does having the same remainder modulo n define an equivalence relation on the integers?",
+    "expected_content": "Congruence means the difference is a multiple of n; the proof checks reflexivity, symmetry and transitivity using differences.",
+    "source_document": "equiv-relations-1.pdf",
+    "source_pages": [
+      1,
+      2
+    ],
+    "category": "proof",
+    "split": "dev"
+  },
+  {
+    "id": 13,
+    "query": "How can dividing a set into disjoint groups define a relation between its elements?",
+    "expected_content": "A partition covers the set with pairwise disjoint subsets; relating elements in the same subset yields an equivalence relation.",
+    "source_document": "equiv-relations-1.pdf",
+    "source_pages": [
+      2,
+      3
+    ],
+    "category": "cross-page",
+    "split": "dev"
+  },
+  {
+    "id": 14,
+    "query": "What is the quotient of a set by an equivalence relation?",
+    "expected_content": "The collection of all equivalence classes; each class consists of elements related to its representative.",
+    "source_document": "equiv-relations-1.pdf",
+    "source_pages": [
+      3
+    ],
+    "category": "definition",
+    "split": "dev"
+  },
+  {
+    "id": 15,
+    "query": "Why does adding residue classes give the same answer regardless of the representatives chosen?",
+    "expected_content": "Addition is defined by [k]+[m]=[k+m]; changing representatives changes their sum by an integer multiple of n.",
+    "source_document": "equiv-relations-1.pdf",
+    "source_pages": [
+      3,
+      4
+    ],
+    "category": "cross-page",
+    "split": "dev"
+  },
+  {
+    "id": 16,
+    "query": "How can we show that two equivalence classes are identical whenever their representatives are related?",
+    "expected_content": "Theorem 1.3 uses transitivity and symmetry to establish both subset inclusions.",
+    "source_document": "equiv-relations-1.pdf",
+    "source_pages": [
+      4
+    ],
+    "category": "proof",
+    "split": "held_out"
+  },
+  {
+    "id": 17,
+    "query": "What conditions must a relation satisfy to assign exactly one output to every input?",
+    "expected_content": "Every domain element has an output and any two outputs associated with the same input must be equal.",
+    "source_document": "equiv-relations-1.pdf",
+    "source_pages": [
+      5
+    ],
+    "category": "paraphrased",
+    "split": "held_out"
+  },
+  {
+    "id": 18,
+    "query": "Does applying a function to a set difference always give the difference of the images?",
+    "expected_content": "The image of the difference contains the difference of the images; inclusion can be strict, as shown using x squared and positive/negative half-lines.",
+    "source_document": "equiv-relations-1.pdf",
+    "source_pages": [
+      5,
+      6
+    ],
+    "category": "conceptual",
+    "split": "held_out"
+  },
+  {
+    "id": 19,
+    "query": "Why is squaring real numbers neither one-to-one nor onto the real numbers?",
+    "expected_content": "Opposite inputs can have equal outputs, and negative real numbers are not attained.",
+    "source_document": "equiv-relations-1.pdf",
+    "source_pages": [
+      7
+    ],
+    "category": "example",
+    "split": "held_out"
+  },
+  {
+    "id": 20,
+    "query": "If applying two functions in succession never maps distinct inputs to the same output, why must the first function also have this property?",
+    "expected_content": "Injectivity of g composed with f implies injectivity of f: equal f outputs imply equal composite outputs and therefore equal inputs.",
+    "source_document": "equiv-relations-1.pdf",
+    "source_pages": [
+      8
+    ],
+    "category": "proof",
+    "split": "held_out"
+  },
+  {
+    "id": 21,
+    "query": "When are two integers congruent modulo n?",
+    "expected_content": "Their difference is an integer multiple of n.",
+    "source_document": "equiv-relations-1.pdf",
+    "source_pages": [
+      1
+    ],
+    "category": "definition",
+    "split": "dev"
+  },
+  {
+    "id": 22,
+    "query": "reflexive",
+    "expected_content": "The reflexive property: every element is related to itself.",
+    "source_document": "equiv-relations-1.pdf",
+    "source_pages": [
+      1
+    ],
+    "category": "keyword",
+    "split": "dev"
+  },
+  {
+    "id": 23,
+    "query": "Definition 1.1",
+    "expected_content": "The definition of an equivalence relation.",
+    "source_document": "equiv-relations-1.pdf",
+    "source_pages": [
+      1
+    ],
+    "category": "keyword",
+    "split": "dev"
+  },
+  {
+    "id": 24,
+    "query": "Is having the same number of elements an equivalence relation on subsets?",
+    "expected_content": "Yes: it is reflexive, symmetric and transitive on the power set.",
+    "source_document": "equiv-relations-1.pdf",
+    "source_pages": [
+      2
+    ],
+    "category": "example",
+    "split": "dev"
+  },
+  {
+    "id": 25,
+    "query": "partition of a set",
+    "expected_content": "Pairwise disjoint subsets whose union is the whole set.",
+    "source_document": "equiv-relations-1.pdf",
+    "source_pages": [
+      2
+    ],
+    "category": "keyword",
+    "split": "held_out"
+  },
+  {
+    "id": 26,
+    "query": "What are all the elements related to a given x called?",
+    "expected_content": "The equivalence class of x.",
+    "source_document": "equiv-relations-1.pdf",
+    "source_pages": [
+      3
+    ],
+    "category": "paraphrased",
+    "split": "dev"
+  },
+  {
+    "id": 27,
+    "query": "List the integers in the class of zero under congruence",
+    "expected_content": "All multiples of n.",
+    "source_document": "equiv-relations-1.pdf",
+    "source_pages": [
+      3
+    ],
+    "category": "example",
+    "split": "held_out"
+  },
+  {
+    "id": 28,
+    "query": "What does X/R stand for?",
+    "expected_content": "The set of equivalence classes, the quotient of X modulo R.",
+    "source_document": "equiv-relations-1.pdf",
+    "source_pages": [
+      3
+    ],
+    "category": "notation",
+    "split": "dev"
+  },
+  {
+    "id": 29,
+    "query": "Do the equivalence classes always split up the whole set?",
+    "expected_content": "Theorem 1.5: X/R is a partition of X.",
+    "source_document": "equiv-relations-1.pdf",
+    "source_pages": [
+      5
+    ],
+    "category": "paraphrased",
+    "split": "dev"
+  },
+  {
+    "id": 30,
+    "query": "How is a function defined using sets?",
+    "expected_content": "A relation where each x in X has exactly one related y.",
+    "source_document": "equiv-relations-1.pdf",
+    "source_pages": [
+      5
+    ],
+    "category": "definition",
+    "split": "dev"
+  },
+  {
+    "id": 31,
+    "query": "What is the graph of a function?",
+    "expected_content": "The relation made of the pairs (x, f(x)).",
+    "source_document": "equiv-relations-1.pdf",
+    "source_pages": [
+      5
+    ],
+    "category": "conceptual",
+    "split": "held_out"
+  },
+  {
+    "id": 32,
+    "query": "What is the difference between the domain and the image?",
+    "expected_content": "The domain is X; the image is the set of values f(X).",
+    "source_document": "equiv-relations-1.pdf",
+    "source_pages": [
+      7
+    ],
+    "category": "definition",
+    "split": "dev"
+  },
+  {
+    "id": 33,
+    "query": "surjective",
+    "expected_content": "Every element of Y is f(x) for at least one x.",
+    "source_document": "equiv-relations-1.pdf",
+    "source_pages": [
+      7
+    ],
+    "category": "keyword",
+    "split": "dev"
+  },
+  {
+    "id": 34,
+    "query": "When is a map called bijective?",
+    "expected_content": "When it is both injective and surjective.",
+    "source_document": "equiv-relations-1.pdf",
+    "source_pages": [
+      7
+    ],
+    "category": "definition",
+    "split": "held_out"
+  },
+  {
+    "id": 35,
+    "query": "In what order are functions applied in g after f?",
+    "expected_content": "First f, then g.",
+    "source_document": "equiv-relations-1.pdf",
+    "source_pages": [
+      7
+    ],
+    "category": "notation",
+    "split": "dev"
+  },
+  {
+    "id": 36,
+    "query": "Example of a function that is one-to-one and onto",
+    "expected_content": "x cubed on the real numbers.",
+    "source_document": "equiv-relations-1.pdf",
+    "source_pages": [
+      7
+    ],
+    "category": "example",
+    "split": "held_out"
+  },
+  {
+    "id": 37,
+    "query": "If a composition is onto, which of the two functions must be onto?",
+    "expected_content": "The outer function g.",
+    "source_document": "equiv-relations-1.pdf",
+    "source_pages": [
+      8
+    ],
+    "category": "paraphrased",
+    "split": "dev"
+  },
+  {
+    "id": 38,
+    "query": "Theorem 1.11",
+    "expected_content": "Injectivity and surjectivity of compositions.",
+    "source_document": "equiv-relations-1.pdf",
+    "source_pages": [
+      8
+    ],
+    "category": "keyword",
+    "split": "held_out"
+  },
+  {
+    "id": 39,
+    "query": "Exercise about pairs of natural numbers with equal ratios",
+    "expected_content": "Exercise 1: the relation m/n = r/s.",
+    "source_document": "equiv-relations-1.pdf",
+    "source_pages": [
+      9
+    ],
+    "category": "exercise",
+    "split": "dev"
+  },
+  {
+    "id": 40,
+    "query": "How many relations can be defined on a three element set?",
+    "expected_content": "Exercise 5.",
+    "source_document": "equiv-relations-1.pdf",
+    "source_pages": [
+      9
+    ],
+    "category": "exercise",
+    "split": "dev"
+  },
+  {
+    "id": 41,
+    "query": "Is the union of two equivalence relations also one?",
+    "expected_content": "Exercise 6.",
+    "source_document": "equiv-relations-1.pdf",
+    "source_pages": [
+      9
+    ],
+    "category": "exercise",
+    "split": "held_out"
+  },
+  {
+    "id": 42,
+    "query": "Is the image of an intersection equal to the intersection of the images?",
+    "expected_content": "Exercise 7: only inclusion holds in general.",
+    "source_document": "equiv-relations-1.pdf",
+    "source_pages": [
+      9
+    ],
+    "category": "exercise",
+    "split": "dev"
+  },
+  {
+    "id": 43,
+    "query": "Taking the preimage of the image of a set",
+    "expected_content": "Exercise 8: it contains the original set.",
+    "source_document": "equiv-relations-1.pdf",
+    "source_pages": [
+      9
+    ],
+    "category": "exercise",
+    "split": "held_out"
+  },
+  {
+    "id": 44,
+    "query": "For a finite set mapped to itself, does injective imply surjective?",
+    "expected_content": "Exercise 10.",
+    "source_document": "equiv-relations-1.pdf",
+    "source_pages": [
+      10
+    ],
+    "category": "exercise",
+    "split": "dev"
+  },
+  {
+    "id": 45,
+    "query": "Counting the one-to-one functions between two finite sets",
+    "expected_content": "Exercise 12.",
+    "source_document": "equiv-relations-1.pdf",
+    "source_pages": [
+      10
+    ],
+    "category": "exercise",
+    "split": "held_out"
+  },
+  {
+    "id": 46,
+    "query": "What is Fermat's Last Theorem?",
+    "expected_content": "No distinct positive integers satisfy a^n + b^n = c^n for n > 2.",
+    "source_document": "proofs-page-1.pdf",
+    "source_pages": [
+      2
+    ],
+    "category": "example",
+    "split": "dev"
+  },
+  {
+    "id": 47,
+    "query": "Why is everyday language a problem in mathematics?",
+    "expected_content": "It can be ambiguous; statements must be precise.",
+    "source_document": "proofs-page-1.pdf",
+    "source_pages": [
+      3
+    ],
+    "category": "conceptual",
+    "split": "dev"
+  },
+  {
+    "id": 48,
+    "query": "Definition 1.2",
+    "expected_content": "Definition of a proposition.",
+    "source_document": "proofs-page-1.pdf",
+    "source_pages": [
+      4
+    ],
+    "category": "keyword",
+    "split": "dev"
+  },
+  {
+    "id": 49,
+    "query": "Is a question or a command a proposition?",
+    "expected_content": "No: it is not true or false.",
+    "source_document": "proofs-page-1.pdf",
+    "source_pages": [
+      4
+    ],
+    "category": "paraphrased",
+    "split": "held_out"
+  },
+  {
+    "id": 50,
+    "query": "axioms",
+    "expected_content": "A proof is a chain of deductions from a base set of axioms.",
+    "source_document": "proofs-page-1.pdf",
+    "source_pages": [
+      4
+    ],
+    "category": "keyword",
+    "split": "dev"
+  },
+  {
+    "id": 51,
+    "query": "Truth table for NOT",
+    "expected_content": "NOT swaps true and false.",
+    "source_document": "proofs-page-1.pdf",
+    "source_pages": [
+      5
+    ],
+    "category": "notation",
+    "split": "dev"
+  },
+  {
+    "id": 52,
+    "query": "When is P AND Q true?",
+    "expected_content": "Only when both P and Q are true.",
+    "source_document": "proofs-page-1.pdf",
+    "source_pages": [
+      5
+    ],
+    "category": "definition",
+    "split": "held_out"
+  },
+  {
+    "id": 53,
+    "query": "exclusive or",
+    "expected_content": "Exercise 1.4: exactly one of the two is true.",
+    "source_document": "proofs-page-1.pdf",
+    "source_pages": [
+      6
+    ],
+    "category": "keyword",
+    "split": "dev"
+  },
+  {
+    "id": 54,
+    "query": "What is the difference between a necessary and a sufficient condition?",
+    "expected_content": "In P implies Q, P is sufficient for Q and Q is necessary for P.",
+    "source_document": "proofs-page-1.pdf",
+    "source_pages": [
+      6
+    ],
+    "category": "definition",
+    "split": "dev"
+  },
+  {
+    "id": 55,
+    "query": "Why is a statement with a false if-part counted as true?",
+    "expected_content": "An implication is true when the if-part is false.",
+    "source_document": "proofs-page-1.pdf",
+    "source_pages": [
+      6
+    ],
+    "category": "paraphrased",
+    "split": "held_out"
+  },
+  {
+    "id": 56,
+    "query": "What symbol should I use instead of the three dots for therefore?",
+    "expected_content": "Use the implies arrow.",
+    "source_document": "proofs-page-1.pdf",
+    "source_pages": [
+      8
+    ],
+    "category": "notation",
+    "split": "dev"
+  },
+  {
+    "id": 57,
+    "query": "What is a tautology?",
+    "expected_content": "A statement true whatever the truth values of its components.",
+    "source_document": "proofs-page-1.pdf",
+    "source_pages": [
+      8
+    ],
+    "category": "definition",
+    "split": "dev"
+  },
+  {
+    "id": 58,
+    "query": "double negation",
+    "expected_content": "P is equivalent to not not P.",
+    "source_document": "proofs-page-1.pdf",
+    "source_pages": [
+      8
+    ],
+    "category": "keyword",
+    "split": "held_out"
+  },
+  {
+    "id": 59,
+    "query": "De Morgan's Laws",
+    "expected_content": "The negation of AND is OR of the negations, and the reverse.",
+    "source_document": "proofs-page-1.pdf",
+    "source_pages": [
+      9
+    ],
+    "category": "keyword",
+    "split": "dev"
+  },
+  {
+    "id": 60,
+    "query": "Can I swap the order of brackets when everything is joined by and?",
+    "expected_content": "Associativity.",
+    "source_document": "proofs-page-1.pdf",
+    "source_pages": [
+      9
+    ],
+    "category": "paraphrased",
+    "split": "held_out"
+  },
+  {
+    "id": 61,
+    "query": "distributivity",
+    "expected_content": "AND distributes over OR, and the reverse.",
+    "source_document": "proofs-page-1.pdf",
+    "source_pages": [
+      9
+    ],
+    "category": "keyword",
+    "split": "dev"
+  },
+  {
+    "id": 62,
+    "query": "What is the contrapositive?",
+    "expected_content": "not Q implies not P, equivalent to P implies Q.",
+    "source_document": "proofs-page-1.pdf",
+    "source_pages": [
+      9,
+      10
+    ],
+    "category": "definition",
+    "split": "dev"
+  },
+  {
+    "id": 63,
+    "query": "What is the converse of an implication?",
+    "expected_content": "Q implies P, which is not equivalent to P implies Q.",
+    "source_document": "proofs-page-1.pdf",
+    "source_pages": [
+      10
+    ],
+    "category": "definition",
+    "split": "held_out"
+  },
+  {
+    "id": 64,
+    "query": "How are two implications combined to give if and only if?",
+    "expected_content": "Theorem 1.11.",
+    "source_document": "proofs-page-1.pdf",
+    "source_pages": [
+      10
+    ],
+    "category": "proof",
+    "split": "dev"
+  },
+  {
+    "id": 65,
+    "query": "Exercise on which conditions make n divisible by 4",
+    "expected_content": "Exercises 2 and 3.",
+    "source_document": "proofs-page-1.pdf",
+    "source_pages": [
+      11
+    ],
+    "category": "exercise",
+    "split": "held_out"
+  },
+  {
+    "id": 66,
+    "query": "Who is telling the truth puzzle with liars",
+    "expected_content": "Exercise 7.",
+    "source_document": "proofs-page-1.pdf",
+    "source_pages": [
+      12
+    ],
+    "category": "exercise",
+    "split": "dev"
+  },
+  {
+    "id": 67,
+    "query": "Building every logical connective from NAND",
+    "expected_content": "Exercise 8.",
+    "source_document": "proofs-page-1.pdf",
+    "source_pages": [
+      12
+    ],
+    "category": "exercise",
+    "split": "held_out"
+  }
 ]

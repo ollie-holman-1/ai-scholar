@@ -109,3 +109,12 @@ def generate_embedding(text: str, model: str = 'embeddinggemma') -> list[float]:
     )
 
     return embedding_response['embeddings'][0]
+
+# Embedding Gemma formats for embedding context:
+# Documents
+def format_document(text: str, title: str = "none") -> str:
+    return f"title: {title} | text: {text}"
+
+# Queries
+def format_query(query: str, task: str = "search result") -> str:
+    return f"task: {task} | query: {query}"
