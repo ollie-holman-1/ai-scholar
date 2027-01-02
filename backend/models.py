@@ -1,4 +1,5 @@
 from pydantic import BaseModel, Field
+from typing import Literal
 
 # Flashcards
 
@@ -37,3 +38,5 @@ class Embedding(BaseModel):
     model: str
     vector: list[float]
     content_hash: str
+
+IndexStatus = Literal["pending", "indexing", "indexed", "failed"]

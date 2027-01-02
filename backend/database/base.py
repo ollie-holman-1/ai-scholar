@@ -65,6 +65,7 @@ class BaseDatabase:
                 path TEXT NOT NULL,
                 page_count INTEGER NOT NULL,
                 file_type TEXT NOT NUll,
+                is_index TEXT DEFAULT 'pending',
                 created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
             );
 

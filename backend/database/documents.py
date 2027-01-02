@@ -1,4 +1,5 @@
 import sqlite3
+from models import IndexStatus
 
 class DocumentMixin:
     def get_all_documents(self):
@@ -66,6 +67,38 @@ class DocumentMixin:
             raise
         finally:
             connection.close()
+
+    def get_document_index_status(self, document_id):
+        params = (document_id,)
+
+        query = """
+            SELECT index_status FROM documents
+            WHERE id = ?
+        """
+
+        return self.query_database(query, params, "Get document index status", method="select_single")
+
+    def update_document_index_status(self, document_id, status: IndexStatus):
+        params = (status, document_id)
+
+        query = """
+            UPDATE documents
+            SET index_status = ?
+            WHERE id = ?
+        """
+
+        return self.query_database(query, params, "Update document index status", method="update")
+
+    def get_document_page_ids(self, document_id):
+        params = (document_id,)
+
+        query = """
+            SELECT id FROM pages
+            WHERE document_id = ?
+            ORDER BY pages.page_number ASC
+        """
+
+        return self.query_database(query, params, "Get document page ids", method="select_multiple")
 
     # Add document page
     def add_document_page(self, document_id, page_number, text): 

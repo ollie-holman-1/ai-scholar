@@ -6,15 +6,15 @@ from fastapi.responses import FileResponse
 
 from services.validation import validate_file
 from services.conversion import convert_to_pdf
+from services.indexing_queue import indexing_queue
 
 document_router = APIRouter()
 
 # File Uploads
 @document_router.post("/upload_document")
 
-# To-do:
-# 1) Proper file validation (check if it's a PDF)
-# 2) Better logging
+# TODO:
+# 1) Better logging
 
 async def upload_document(file: UploadFile, request: Request):
     file_type = await validate_file(file)
@@ -44,6 +44,9 @@ async def upload_document(file: UploadFile, request: Request):
    
     # Imports to db
     db.import_document(document_dict)
+
+    # Queue document_id here for indexing
+    indexing_queue.put(document_id)
 
     return {
         "detail": "File uploaded successfully",

@@ -3,7 +3,7 @@ from database import Database
 from .chunking import chunk_page, chunk_page_overlap, hash_chunk, chunk_by_heading
 from .generation import generate_embedding, format_document, format_query
 
-from models import Embedding, Chunk
+from models import Embedding, Chunk, IndexStatus
 
 import json
 
@@ -51,6 +51,31 @@ def index_page(db : Database, page_id: int, model: str = "embeddinggemma"):
         )
 
         db.add_chunk(chunk_data)
+
+# Indexes a document from a document_id
+def index_document(db : Database, document_id, model: str = "embeddinggemma"):
+    # Checks document exists
+    if db.get_document(document_id) is None: return
+
+    # Update index status
+    db.update_document_index_status(document_id, "indexing")
+
+    # Get page ids
+    page_ids = db.get_document_page_ids(document_id)
+
+    for page in page_ids:
+        try:
+            index_page(db, page["id"], model)
+        except Exception as e:
+            # Update index status
+            db.update_document_index_status(document_id, "failed")
+
+            # Log error
+            print(f"Error whilst indexing page with id {page["id"]}: {e}")
+            return
+
+    # Update index status
+    db.update_document_index_status(document_id, "indexed")
 
 # Indexes all the current pages within the database
 def index_all_pages(db: Database, model: str = "embeddinggemma"):
